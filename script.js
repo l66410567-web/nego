@@ -678,5 +678,5 @@ function rvbToggle(btn){
   if(!w) return;
   var open = w.classList.toggle('open');
   btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  var sp = btn.querySelector('span'); if(sp) sp.textContent = open ? '접기' : '후기 전문 보기';
+  var sp = btn.querySelector('span'); if(sp) sp.textContent = open ? '접기' : '더 보기';
 }
