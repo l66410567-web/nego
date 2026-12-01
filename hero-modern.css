@@ -4729,3 +4729,60 @@ a.pmq-item:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(24,52,45
 @keyframes luxTwinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}40%,55%{opacity:1;transform:scale(1) rotate(18deg)}}
 @media(prefers-reduced-motion:reduce){.lux-name,.lux-spk{animation:none}.lux-name{background-position:50% 0}.lux-spk{opacity:.9}}
 .cfg-ul i.cfg-alt{font-size:11px;font-weight:500;color:#9a8f76}
+
+/* ───── 이용후기: BEST 후기 + 핵심 포인트 ───── */
+.rvb{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:stretch;margin-top:6px}
+.rvb-best{position:relative;background:#fff;border:1px solid #E2D9C2;border-radius:20px;padding:34px 38px 26px;box-shadow:0 22px 44px -28px rgba(20,38,28,.4);overflow:hidden}
+.rvb-best::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#1E4534,#C9A24F 60%,#E3C98F)}
+.rvb-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.rvb-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px 6px 11px;border-radius:999px;background:linear-gradient(180deg,#2C5D47,#1E4534);color:#F5EACB;font-size:12.5px;font-weight:800;letter-spacing:.05em}
+.rvb-badge svg{width:14px;height:14px;color:#EBCB78}
+.rvb-tag{font-size:13px;font-weight:600;color:#7A7766}
+.rvb-best h3{position:relative;margin:20px 0 0;font-family:'Noto Serif KR',serif;font-size:27px;line-height:1.5;font-weight:900;letter-spacing:-.025em;color:#1E4534;word-break:keep-all}
+.rvb-qm{position:absolute;left:-3px;top:-30px;font-size:64px;line-height:1;color:rgba(201,162,79,.38);font-family:'Noto Serif KR',serif;pointer-events:none}
+.rvb-meta{margin:14px 0 0;font-size:14px;line-height:1.8;color:#6A6A5C;word-break:keep-all}
+.rvb-meta b{color:#1E4534}
+.rvb-meta a{color:#8A6420;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.rvb-bodywrap{position:relative;margin-top:18px;max-height:11.2em;overflow:hidden;transition:max-height .35s ease}
+.rvb-bodywrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5.2em;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 85%);pointer-events:none}
+.rvb-bodywrap.open{max-height:90em}
+.rvb-bodywrap.open::after{display:none}
+.rvb-body{margin:0;padding:0 0 0 18px;border-left:3px solid #E3C98F}
+.rvb-body p{margin:0 0 .85em;font-size:15.5px;line-height:1.95;color:#2B322A;word-break:keep-all}
+.rvb-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:9px 18px;border:1.5px solid #1E4534;border-radius:999px;background:#fff;color:#1E4534;font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:800;cursor:pointer;transition:background .15s,color .15s}
+.rvb-toggle:hover{background:#1E4534;color:#fff}
+.rvb-toggle svg{width:16px;height:16px;transition:transform .25s}
+.rvb-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.rvb-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:20px 0 0;padding-top:16px;border-top:1px solid #ECE4CF;font-size:13.5px;color:#7A7766}
+.rvb-foot b{color:#1E4534;font-weight:800}
+.rvb-foot span{font-size:12px;color:#9A9680}
+.rvb-side{position:relative;display:flex;flex-direction:column;padding:32px 28px 26px;border-radius:20px;border:1px solid #D8B877;background:radial-gradient(120% 90% at 50% 0%,#24503F 0%,#173B2E 55%,#0F2A21 100%);color:#F4ECD6;box-shadow:0 22px 44px -28px rgba(15,42,33,.7)}
+.rvb-s-eye{font-size:12px;font-weight:800;letter-spacing:.14em;color:#E3C98F}
+.rvb-side h3{margin:8px 0 0;font-family:'Noto Serif KR',serif;font-size:21px;line-height:1.45;font-weight:900;letter-spacing:-.02em;color:#fff}
+.rvb-pts{list-style:none;counter-reset:rp;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.rvb-pts li{counter-increment:rp;position:relative;display:flex;flex-direction:column;gap:3px;padding-left:40px}
+.rvb-pts li::before{content:counter(rp);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#F3DFA8,#D2AC64);color:#2A1E0A;font-family:'Noto Serif KR',serif;font-size:13px;font-weight:900}
+.rvb-pts b{font-size:15.5px;font-weight:800;color:#fff;word-break:keep-all}
+.rvb-pts span{font-size:13.5px;line-height:1.65;color:#D9D1BA;word-break:keep-all}
+.rvb-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;padding:0 22px;min-height:52px;border:0;border-radius:12px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;font-size:16.5px;font-weight:900;color:#2A1E0A;background:linear-gradient(180deg,#FBE9B2,#E3BD6C);box-shadow:0 10px 22px -10px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.6)}
+.rvb-side .rvb-cta{margin-top:24px}
+.rvb-cta svg{width:18px;height:18px}
+.rvb-s-note{margin:10px 0 0;text-align:center;font-size:12px;color:#C3D2BE}
+.rvb-lab{margin:38px 0 14px;text-align:center;font-size:13px;font-weight:800;letter-spacing:.1em;color:#8A6420}
+@media(max-width:900px){
+.rvb{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media(max-width:640px){
+.rvb-best{padding:26px 20px 20px;border-radius:16px}
+.rvb-best h3{font-size:21px;margin-top:18px}
+.rvb-qm{font-size:50px;top:-24px}
+.rvb-meta{font-size:13px}
+.rvb-bodywrap{max-height:12.5em}
+.rvb-body{padding-left:14px}
+.rvb-body p{font-size:14.5px;line-height:1.9}
+.rvb-side{padding:26px 20px 22px;border-radius:16px}
+.rvb-side h3{font-size:19px}
+.rvb-cta{width:100%}
+.rvb-lab{margin-top:30px}
+}
+@media(prefers-reduced-motion:reduce){.rvb-bodywrap,.rvb-toggle svg{transition:none}}

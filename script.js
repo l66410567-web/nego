@@ -671,3 +671,12 @@ var REVIEW_SEED = [
     .then(function(res){ if(res && res.ok && res.reviews && res.reviews.length) render(res.reviews); })
     .catch(function(){});
 })();
+
+/* BEST 후기 전문 보기 */
+function rvbToggle(btn){
+  var w = document.getElementById('rvbBody');
+  if(!w) return;
+  var open = w.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  var sp = btn.querySelector('span'); if(sp) sp.textContent = open ? '접기' : '후기 전문 보기';
+}
