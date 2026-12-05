@@ -578,6 +578,12 @@ window.__patchHall = function(hall, X){
     return m;
   }
   /* 머리색: 원본 질감은 살리고 흰머리 섞기 */
+  /* 머리색: 원래 결은 살리고 검게(dark), 필요하면 흰머리(gray)를 결 따라 섞음 */
+  function darkHair(mesh, dark, gray){
+    if (!mesh) return; gray = gray || 0; var mat = mesh.material.clone(); mesh.material = mat;
+    mat.onBeforeCompile = function(sh){ sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n { vec3 o = diffuseColor.rgb; vec3 d = mix(o, o * vec3(.10,.095,.09), ' + dark.toFixed(2) + '); float st = .55 + .45 * smoothstep(.2, .8, fract(o.r * 23.0 + o.g * 7.0)); diffuseColor.rgb = mix(d, vec3(.46,.45,.44) * (.7 + o.r * 2.0), ' + gray.toFixed(2) + ' * st); }'); };
+    mat.customProgramCacheKey = function(){ return 'hair' + dark + '_' + gray; }; mat.needsUpdate = true;
+  }
   function grayHair(mesh, amt){
     if (!mesh) return; var mat = mesh.material.clone(); mesh.material = mat;
     mat.onBeforeCompile = function(sh){ sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.42,.41,.40) * (.65 + diffuseColor.r * 4.0), ' + amt.toFixed(2) + ');'); };
@@ -603,9 +609,9 @@ window.__patchHall = function(hall, X){
 
   (function(){
     try {
-      /* 청년 여성: 얼굴을 가리던 단발 → 단정한 쪽머리 (중년 여성의 쪽머리를 옮김) */
+      /* 청년 여성: 옆으로 내린 단발 그대로, 아주 검은 머리색 */
       var fHair = find(G.f, 'hair-'), fmHair = find(G.fm, 'hair-');
-      var bun = rebind(fmHair, G.f); if (bun && fHair) { fHair.visible = false; var bm = bun.material.clone(); bm.color.setRGB(.16, .14, .13); bun.material = bm; }
+      darkHair(fHair, .88);
       /* 중년 여성: 넥타이 정장 → 치마 정장으로, 흰머리 섞인 단발, 팔에 작은 손가방 */
       /* 원래 바지 정장 모델은 바지 아래 다리가 없어서, 다리가 있는 여성 몸·치마 정장을 통째로 옮겨 입힘 */
       ['body', 'eyes-', 'eyebrows-', 'eyelashes-', 'teeth-', 'clothes-shoes', 'clothes-toigo_female_suit'].forEach(function(pre){
@@ -613,7 +619,8 @@ window.__patchHall = function(hall, X){
         var own = []; G.fm.traverse(function(o){ if (o.isMesh && o.name.indexOf(pre) === 0) own.push(o); });
         if (src && rebind(src, G.fm)) own.forEach(function(o){ o.visible = false; });
       });
-      var bob = rebind(fHair, G.fm); if (bob && fmHair) { fmHair.visible = false; grayHair(bob, .5); }
+      /* 중년 여성: 쪽머리, 약간 희끗희끗한 머리색 */
+      darkHair(fmHair, .7, .28);
       /* 중년 남성: 희끗한 머리 + 얇은 금속테 안경 */
       grayHair(find(G.mm, 'hair-'), .5);
       var eyes = centerOf(G.mm, 'eyes-');
@@ -806,7 +813,37 @@ window.__patchHall = function(hall, X){
   window.__patchHall = function(hall, X){
     if (prev) prev(hall, X);
     try { mourners(X); } catch (err) { console.warn('mourner patch', err); }
+    try { femaleGait(X); } catch (err) { console.warn('gait patch', err); }
   };
+  /* 여성 걸음: 발을 한 줄에 가깝게 모으고, 보폭·팔 흔들림은 작게, 골반은 살짝 좌우로 */
+  function femaleGait(X){
+    var BG = X.e; if (!BG || BG.__femGait) return; BG.__femGait = 1;
+    var orig = BG.applyPose;
+    BG.applyPose = function(a){
+      var o = a && a.userData;
+      if (o && (o.id === 'f' || o.id === 'fm') && !o.__femWrap && o.retarget) {
+        var rt = o.retarget; o.__femWrap = 1;
+        o.retarget = function(){ shape(a); return rt.apply(this, arguments); };
+      }
+      return orig.apply(this, arguments);
+    };
+    function shape(a){
+      var o = a.userData, c = o.J, l = o.pose || {}, h = o.walking || 0;
+      var bend = Math.abs(l.lh || 0) + Math.abs(l.rh || 0) + (l.lk || 0) + (l.rk || 0);
+      var k = Math.max(0, 1 - bend / .5);             /* 무릎 꿇는 절 동작에서는 적용하지 않음 */
+      var add = (.03 + .035 * h) * k;
+      c.L.hip.rotation.z = add; c.R.hip.rotation.z = -add;
+      c.L.ankle.rotation.z = -add; c.R.ankle.rotation.z = add;
+      if (h) {
+        c.L.hip.rotation.x = (l.lh || 0) + (c.L.hip.rotation.x - (l.lh || 0)) * .78;
+        c.R.hip.rotation.x = (l.rh || 0) + (c.R.hip.rotation.x - (l.rh || 0)) * .78;
+        c.aL.sh.rotation.x = (l.la || 0) + (c.aL.sh.rotation.x - (l.la || 0)) * .5;
+        c.aR.sh.rotation.x = (l.ra || 0) + (c.aR.sh.rotation.x - (l.ra || 0)) * .5;
+        var sw = Math.sin(o.walk) * h;
+        c.pelvis.rotation.z = sw * .05; c.pelvis.rotation.y = sw * .045; c.spine.rotation.z = -sw * .035;
+      } else { c.pelvis.rotation.z = 0; c.pelvis.rotation.y = 0; c.spine.rotation.z = 0; }
+    }
+  }
   function mourners(X){
     var T = X.s, G = X.guests;
     function find(root, pre){ var r = null; root.traverse(function(o){ if (!r && o.isMesh && o.name.indexOf(pre) === 0 && o.name.indexOf('-moved') < 0) r = o; }); return r; }
