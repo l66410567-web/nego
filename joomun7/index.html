@@ -683,7 +683,7 @@ window.__patchHall = function(hall, X){
   /* 매 프레임: 직원 자세 · 가방 · 말풍선 */
   window.__extraPose = function(){
     if (staff.visible && staff.parent && X.hall.visible) X.e.applyPose(staff);
-    var showBag = G.fm.visible && fmForearm;
+    var showBag = false; /* 중년 여성 손가방 사용 안 함 */
     bag.visible = !!showBag;
     if (showBag) {
       fmForearm.getWorldPosition(tmp); var el = fmForearm.children[0]; if (el) { el.getWorldPosition(v3); tmp.lerp(v3, .35); }
@@ -947,11 +947,12 @@ window.__patchHall = function(hall, X){
     if (parent) parent.appendChild(n);
     return n;
   }
+  function PC(){ return (window.kakao && window.kakao.Postcode) || (window.daum && window.daum.Postcode) || null; }
   function loadPostcode(cb){
-    if (window.daum && window.daum.Postcode) return cb(true);
+    if (PC()) return cb(true);
     var sc = document.createElement('script');
-    sc.src = 'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
-    sc.onload = function(){ cb(!!(window.daum && window.daum.Postcode)); };
+    sc.src = 'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+    sc.onload = function(){ cb(!!PC()); };
     sc.onerror = function(){ cb(false); };
     document.head.appendChild(sc);
   }
@@ -991,7 +992,7 @@ window.__patchHall = function(hall, X){
         find.disabled = false; find.textContent = '주소 검색';
         if (!ok) { err.textContent = '주소 검색을 불러오지 못했습니다. 주소를 직접 입력해 주세요.'; addr.focus(); return; }
         post.classList.add('on'); post.innerHTML = '';
-        new window.daum.Postcode({
+        var Postcode = PC(); new Postcode({
           width: '100%', height: '100%',
           oncomplete: function(d){ addr.value = d.roadAddress || d.jibunAddress || d.address; zip = d.zonecode || ''; post.classList.remove('on'); detail.focus(); }
         }).embed(post);
