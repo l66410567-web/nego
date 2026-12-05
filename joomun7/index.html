@@ -1943,7 +1943,7 @@ window.__patchHall = function(hall, X){
       const loading=stage.classList.contains('booting');
       welcomeStart.disabled=!entry||loading||!ready||resting;
       for(const option of $('pick').children)option.disabled=welcomeStart.disabled;
-      const status=loading?'추모관을 준비하고 있습니다.':'버튼을 누르면 빈소 앞으로 안내합니다.';
+      const status=loading?'추모관을 준비하고 있습니다.':'조문 후 감사 인사와 답례를 받으실 수 있습니다.';
       if(welcomeStatus.textContent!==status)welcomeStatus.textContent=status;
       const moving=!!state?.busy||motion||resting;
       stage.classList.toggle('welcome-walking',moving);
