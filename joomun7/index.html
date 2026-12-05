@@ -800,6 +800,77 @@ window.__patchHall = function(hall, X){
 
 </script>
 <script>
+/* 상주 복식 보강 (.blend 시안에서 가져온 요소): 남자 상주 완장·상장, 여자 상주 치마 상복 */
+(function(){
+  var prev = window.__patchHall;
+  window.__patchHall = function(hall, X){
+    if (prev) prev(hall, X);
+    try { mourners(X); } catch (err) { console.warn('mourner patch', err); }
+  };
+  function mourners(X){
+    var T = X.s, G = X.guests;
+    function find(root, pre){ var r = null; root.traverse(function(o){ if (!r && o.isMesh && o.name.indexOf(pre) === 0 && o.name.indexOf('-moved') < 0) r = o; }); return r; }
+    function bones(root){ var m = {}; root.traverse(function(o){ if (o.isBone) m[o.name] = o; }); return m; }
+    function bind(root, boneName){
+      var mesh = find(root, 'body'), sk = mesh.skeleton, i = sk.bones.findIndex(function(b){ return b.name === boneName; });
+      return {bone: sk.bones[i], M: new T.Matrix4().multiplyMatrices(sk.boneInverses[i], mesh.bindMatrix)};
+    }
+    function bonePos(root, name){ var b = bind(root, name); return new T.Vector3().setFromMatrixPosition(b.M.clone().invert()); }
+    function scaleOf(root){ var m = find(root, 'body'); m.geometry.computeBoundingBox(); return m.geometry.boundingBox.getSize(new T.Vector3()).y / 1.7; }
+    /* obj 좌표는 메쉬 바인드 공간(미터, 정면 +Z, 왼쪽 +X) 기준 */
+    function attach(root, boneName, obj){
+      var b = bind(root, boneName), holder = new T.Group();
+      holder.matrixAutoUpdate = false; holder.matrix.copy(b.M); holder.add(obj); b.bone.add(holder); return holder;
+    }
+    function rebind(src, dst){
+      var bm = bones(dst), sk = src.skeleton, nb = sk.bones.map(function(b){ return bm[b.name]; });
+      if (nb.some(function(b){ return !b; })) return null;
+      var m = new T.SkinnedMesh(src.geometry, src.material); m.name = src.name + '-moved'; m.frustumCulled = false; m.castShadow = true;
+      var host = find(dst, 'body'); host.parent.add(m); m.position.copy(host.position); m.quaternion.copy(host.quaternion); m.scale.copy(host.scale);
+      m.bind(new T.Skeleton(nb, sk.boneInverses), src.bindMatrix); return m;
+    }
+    var black = new T.MeshStandardMaterial({color: 0x0d0d0e, roughness: .8}), white = new T.MeshStandardMaterial({color: 0xf1ede4, roughness: .7});
+
+    /* ── 남자 상주: 왼팔 완장(검은 천에 흰 줄 두 줄) + 왼쪽 가슴 상장 ── */
+    var S = X.sangju;
+    if (S && find(S, 'body')) {
+      var s = scaleOf(S), pa = bonePos(S, 'mixamorigLeftArm'), pf = bonePos(S, 'mixamorigLeftForeArm');
+      var dir = pf.clone().sub(pa), len = dir.length(); dir.normalize();
+      var band = new T.Group(), r = .058 * s;
+      var cloth = new T.Mesh(new T.CylinderGeometry(r, r * .97, .095 * s, 24, 1, true), black); cloth.material.side = T.DoubleSide; band.add(cloth);
+      [-.022, .022].forEach(function(y){ var st = new T.Mesh(new T.CylinderGeometry(r + .0015 * s, r + .0015 * s, .009 * s, 24, 1, true), white); st.material.side = T.DoubleSide; st.position.y = y * s; band.add(st); });
+      band.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir);
+      band.position.copy(pa).addScaledVector(dir, len * .45);
+      band.name = 'sangju-armband'; attach(S, 'mixamorigLeftArm', band);
+      var cp = bonePos(S, 'mixamorigSpine2'), rib = new T.Group();
+      var bowG = new T.SphereGeometry(.018 * s, 12, 8); bowG.scale(1.4, .7, .35);
+      [-1, 1].forEach(function(k){ var w = new T.Mesh(bowG, black); w.position.x = k * .02 * s; w.rotation.z = k * .25; rib.add(w); });
+      var knot = new T.Mesh(new T.SphereGeometry(.008 * s, 10, 8), black); rib.add(knot);
+      [-1, 1].forEach(function(k){ var tail = new T.Group(); tail.add(new T.Mesh(new T.BoxGeometry(.014 * s, .055 * s, .002 * s), black)); [-.004, .004].forEach(function(x){ var ln = new T.Mesh(new T.BoxGeometry(.0018 * s, .05 * s, .0025 * s), white); ln.position.x = x * s; tail.add(ln); }); tail.position.set(k * .009 * s, -.03 * s, 0); tail.rotation.z = k * .18; rib.add(tail); });
+      var rim = new T.Mesh(new T.TorusGeometry(.03 * s, .0025 * s, 6, 24), white); rim.scale.y = .55; rib.add(rim);
+      var rx = cp.x + .085 * s, ry = cp.y + .1 * s, front = cp.z + .15 * s;
+      S.traverse(function(o){ if (!o.isMesh || !o.visible || !o.geometry || !o.geometry.attributes.position) return; if (!/^(body|clothes)/.test(o.name)) return; var pa2 = o.geometry.attributes.position; for (var vi = 0; vi < pa2.count; vi++) { var vx = pa2.getX(vi), vy = pa2.getY(vi); if (Math.abs(vx - rx) < .03 * s && Math.abs(vy - ry) < .03 * s) front = Math.max(front, pa2.getZ(vi)); } });
+      rib.position.set(rx, ry, front + .006 * s); rib.scale.setScalar(1.1); rib.name = 'sangju-ribbon';
+      attach(S, 'mixamorigSpine2', rib);
+    }
+
+    /* ── 여자 상주: 넥타이 바지 정장 → 치마 상복(다리 포함 여성 몸) ── */
+    var W = X.sangjuW;
+    if (W && G && G.f && find(W, 'body')) {
+      ['body', 'eyes-', 'eyebrows-', 'eyelashes-', 'teeth-', 'clothes-shoes', 'clothes-toigo_female_suit'].forEach(function(pre){
+        var src = find(G.f, pre); if (!src) return;
+        var own = []; W.traverse(function(o){ if (o.isMesh && o.name.indexOf(pre) === 0) own.push(o); });
+        if (rebind(src, W)) own.forEach(function(o){ o.visible = false; });
+      });
+      W.traverse(function(o){ if (o.isMesh && o.name.indexOf('hair-') === 0 && o.material) { o.material = o.material.clone(); o.material.color.setRGB(.16, .14, .13); } });
+      W.scale.setScalar(1.05);
+      /* 흰 리본 핀은 이 머리 모델에서 안정적으로 보이지 않아 제외 */
+    }
+  }
+})();
+
+</script>
+<script>
 /* Offline exhibition edition. All orders, messages and visitors are demonstrations. */
 (() => {
   const original = window.__patchHall;
