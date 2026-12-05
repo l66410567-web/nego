@@ -632,6 +632,7 @@ window.__patchHall = function(hall, X){
       }
       /* 여성 두 분은 실제 체형에 가깝게 약간 키움 */
       [G.f, G.fm].forEach(function(o){ o.scale.setScalar(1.05); });
+      G.f.scale.set(1.05 * .9, 1.05, 1.05 * .9);   /* 청년 여성: 키는 그대로, 폭·두께만 줄여 날씬하게 */
     } catch (err) { console.warn('character patch', err); }
   })();
   /* 중년 여성 손가방: 팔 움직임과 상관없이 아래로 늘어지도록 매 프레임 위치만 따라감 */
@@ -815,7 +816,7 @@ window.__patchHall = function(hall, X){
     try { mourners(X); } catch (err) { console.warn('mourner patch', err); }
     try { femaleGait(X); } catch (err) { console.warn('gait patch', err); }
   };
-  /* 여성 걸음: 발을 한 줄에 가깝게 모으고, 보폭·팔 흔들림은 작게, 골반은 살짝 좌우로 */
+  /* 여성 걸음: 발을 한 줄에 가깝게 모으고, 보폭·팔 흔들림은 작게, 골반은 흔들지 않고 반듯하게 */
   function femaleGait(X){
     var BG = X.e; if (!BG || BG.__femGait) return; BG.__femGait = 1;
     var orig = BG.applyPose;
@@ -831,7 +832,7 @@ window.__patchHall = function(hall, X){
       var o = a.userData, c = o.J, l = o.pose || {}, h = o.walking || 0;
       var bend = Math.abs(l.lh || 0) + Math.abs(l.rh || 0) + (l.lk || 0) + (l.rk || 0);
       var k = Math.max(0, 1 - bend / .5);             /* 무릎 꿇는 절 동작에서는 적용하지 않음 */
-      var add = (.03 + .035 * h) * k;
+      var add = (.03 + .06 * h) * k;
       c.L.hip.rotation.z = add; c.R.hip.rotation.z = -add;
       c.L.ankle.rotation.z = -add; c.R.ankle.rotation.z = add;
       if (h) {
@@ -839,9 +840,9 @@ window.__patchHall = function(hall, X){
         c.R.hip.rotation.x = (l.rh || 0) + (c.R.hip.rotation.x - (l.rh || 0)) * .78;
         c.aL.sh.rotation.x = (l.la || 0) + (c.aL.sh.rotation.x - (l.la || 0)) * .5;
         c.aR.sh.rotation.x = (l.ra || 0) + (c.aR.sh.rotation.x - (l.ra || 0)) * .5;
-        var sw = Math.sin(o.walk) * h;
-        c.pelvis.rotation.z = sw * .05; c.pelvis.rotation.y = sw * .045; c.spine.rotation.z = -sw * .035;
-      } else { c.pelvis.rotation.z = 0; c.pelvis.rotation.y = 0; c.spine.rotation.z = 0; }
+      }
+      /* 골반은 좌우로 흔들지 않음 (뒤에서 봐도 반듯하게) */
+      c.pelvis.rotation.z = 0; c.pelvis.rotation.y = 0; c.spine.rotation.z = 0; c.chest.rotation.z = 0;
     }
   }
   function mourners(X){
