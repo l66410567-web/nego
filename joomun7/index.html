@@ -1644,11 +1644,14 @@ window.__patchHall = function(hall, X){
       const narrow = stage.clientWidth < 560;
       X.shot({p:[narrow?.56:.92,1.69,6.91],t:[-.03,1.20,2.35],fov:narrow?49:43},true);
       window.__phase='farewell-bow';
+      // 여성·중년 여성: 답례품을 든 채 인사할 때 왼손은 차려 자세(옆으로 곧게 내림)
+      const female=['f','fm'].includes(actor.userData.id);
       const hands=(y,z,ms)=>{
+        if(carryingGift&&female)return X.release(actor,left);
         if(carryingGift)return X.reach(actor,left,X.local(actor,.205,y-.205,(z-.22)*.55+.025),ms);
         return window.__foldMemorialHands(actor,ms,z>.3);
       };
-      const readyPose=carryingGift?{...X.P.stand,ra:.02,rz:.10,re:-.19}:X.P.gongsu;
+      const readyPose=carryingGift?(female?{...X.P.stand,ra:0,rz:.045,re:-.03,rw:0}:{...X.P.stand,ra:.02,rz:.10,re:-.19}):X.P.gongsu;
       await Promise.all([X.pose(actor,readyPose,520),hands(1.02,.22,520)]);
       await X.sleep(620);
       await Promise.all([X.pose(actor,{sp:.38,ch:.06,nk:.17},950),hands(.96,.34,950)]);
