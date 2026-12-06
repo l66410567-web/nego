@@ -859,7 +859,27 @@ window.__patchHall = function(hall, X){
     if (prev) prev(hall, X);
     try { mourners(X); } catch (err) { console.warn('mourner patch', err); }
     try { femaleGait(X); } catch (err) { console.warn('gait patch', err); }
+    try { steadyLights(X); } catch (err) { console.warn('light patch', err); }
   };
+  /* 공간 이동 시 멈춤 방지: 조명이 숨겨졌다 나타나면 모든 재질을 다시 계산하느라 1~2초 멈춤.
+     조명은 항상 장면에 두고, 해당 공간이 숨겨지면 밝기만 0으로 함 (조명 개수 고정) */
+  function steadyLights(X){
+    var T = X.s, list = [];
+    [X.out, X.cor, X.hall].forEach(function(g){
+      if (!g) return;
+      var found = []; g.traverse(function(o){ if (o.isLight) found.push(o); });
+      found.forEach(function(l){
+        X.scene.attach(l); if (l.target && l.target.parent && l.target.parent !== X.scene) X.scene.attach(l.target);
+        list.push({l: l, g: g, base: l.intensity, sh: l.castShadow});
+      });
+    });
+    var prev = window.__extraPose;
+    window.__extraPose = function(){
+      for (var i = 0; i < list.length; i++) { var it = list[i], on = it.g.visible; it.l.intensity = on ? it.base : 0; if (it.l.shadow) it.l.shadow.autoUpdate = on; }
+      if (prev) prev.apply(this, arguments);
+    };
+    window.__steadyLights = list.length;
+  }
   /* 여성 걸음: 발을 한 줄에 가깝게 모으고, 보폭·팔 흔들림은 작게, 골반은 흔들지 않고 반듯하게 */
   function femaleGait(X){
     var BG = X.e; if (!BG || BG.__femGait) return; BG.__femGait = 1;
