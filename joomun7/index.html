@@ -679,6 +679,24 @@ window.__patchHall = function(hall, X){
       /* 청년 여성: 옆으로 내린 단발 그대로, 아주 검은 머리색 */
       var fHair = find(G.f, 'hair-'), fmHair = find(G.fm, 'hair-');
       darkHair(fHair, .88);
+      /* 청년 여성: 한쪽 눈을 덮던 앞머리를 눈썹 위로 걷어 옆으로 쓸어 넘긴 가르마 형태로 (부드러운 인상) */
+      (function softBangs(hair, body){
+        if (!hair || !body) return;
+        var p = hair.geometry.attributes.position, bp = body.geometry.attributes.position, face = [];
+        for (var i = 0; i < bp.count; i++){ var by = bp.getY(i), bz = bp.getZ(i); if (bz > .05 && by > 1.33 && by < 1.5) face.push(bp.getX(i), by, bz); }
+        function skinZ(x, y){ var m = -1; for (var j = 0; j < face.length; j += 3){ if (Math.abs(face[j]-x) < .012 && Math.abs(face[j+1]-y) < .012 && face[j+2] > m) m = face[j+2]; } return m; }
+        var yTop = 1.447, yEnd = 1.396, k = .22;
+        for (var i = 0; i < p.count; i++){
+          var x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+          var w = Math.max(0, Math.min(1, (z - .075) / .03)) * Math.max(0, Math.min(1, (.04 - x) / .02)) * Math.max(0, Math.min(1, (x + .094) / .03));
+          if (w <= 0 || y >= yTop) continue;
+          var ye = yEnd + Math.max(0, Math.min(1, (x + .06) / .1)) * .026, ny = Math.max(ye, yTop - (yTop - y) * k), nx = x - .006 * (1 - (ny - ye) / (yTop - ye));
+          y += (ny - y) * w; x += (nx - x) * w;
+          var sz = skinZ(x, y); if (sz > 0 && z < sz + .007) z += (sz + .007 - z) * w;
+          p.setXYZ(i, x, y, z);
+        }
+        p.needsUpdate = true; hair.geometry.computeVertexNormals(); hair.geometry.computeBoundingBox(); hair.geometry.computeBoundingSphere();
+      })(fHair, find(G.f, 'body'));
       /* 중년 여성: 넥타이 정장 → 치마 정장으로, 흰머리 섞인 단발, 팔에 작은 손가방 */
       /* 원래 바지 정장 모델은 바지 아래 다리가 없어서, 다리가 있는 여성 몸·치마 정장을 통째로 옮겨 입힘 */
       ['body', 'eyes-', 'eyebrows-', 'eyelashes-', 'teeth-', 'clothes-shoes', 'clothes-toigo_female_suit'].forEach(function(pre){
