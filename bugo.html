@@ -156,7 +156,7 @@ if(window.wcs){wcs.inflow();wcs_do(_nasa);}
 <option value="open">일반 빈소</option><option value="family">가족장(작은 빈소)</option><option value="none">무빈소(빈소 없음)</option>
 </select></div>
 </div>
-<div id="bg-place-row"><label for="bg-place">빈소 (장례식장·호실)</label><input type="text" id="bg-place" placeholder="예) 〇〇장례식장 3호실" autocomplete="off"></div>
+<div id="bg-place-row"><label for="bg-place" id="bg-place-lab">빈소 (장례식장·호실)</label><input type="text" id="bg-place" placeholder="예) 〇〇장례식장 3호실" autocomplete="off"></div>
 <div class="bg-two">
 <div><label for="bg-date">발인 날짜</label><input type="date" id="bg-date"></div>
 <div><label for="bg-time">발인 시간</label><input type="time" id="bg-time"></div>
@@ -246,6 +246,7 @@ if(window.wcs){wcs.inflow();wcs_do(_nasa);}
 고인과 가족의 뜻에 따라 빈소 없이 가족끼리 조용히 장례를 치릅니다.
 조문과 부의금은 정중히 사양하오니 너른 마음으로 양해 부탁드립니다.
 
+장례식장: 〇〇 무빈소 장례식장
 발인: 11월 4일(수) 오전 7시
 상주: 홍길동
 
@@ -541,7 +542,7 @@ if(window.wcs){wcs.inflow();wcs_do(_nasa);}
     var L = [];
     if($('bg-short').checked){
       L.push(head + ' (고 ' + gonin + '님 별세)');
-      if(mode === 'none') L.push('빈소 없이 가족끼리 치르며 조문·부의금은 정중히 사양합니다.');
+      if(mode === 'none'){ L.push('빈소 없이 가족끼리 치르며 조문·부의금은 정중히 사양합니다.'); if(opt('bg-place')) L.push('장례식장: ' + opt('bg-place')); }
       else L.push('빈소: ' + place + (decline ? ' / 부의금 사양' : ''));
       L.push('발인: ' + dt + (jang ? ' / 장지: ' + jang : ''));
       L.push('상주: ' + sang + (tel ? ' (' + tel + ')' : ''));
@@ -554,6 +555,7 @@ if(window.wcs){wcs.inflow();wcs_do(_nasa);}
     if(decline) L.push(declineTxt);
     L.push('');
     if(mode !== 'none') L.push('빈소: ' + place);
+    else if(opt('bg-place')) L.push('장례식장: ' + opt('bg-place'));
     L.push('발인: ' + dt);
     if(jang) L.push('장지: ' + jang);
     L.push('상주: ' + sang + (tel ? ' (' + tel + ')' : ''));
@@ -595,7 +597,9 @@ if(window.wcs){wcs.inflow();wcs_do(_nasa);}
 
   function syncMode(){
     var none = $('bg-mode').value === 'none';
-    $('bg-place-row').style.display = none ? 'none' : '';
+    $('bg-place-row').style.display = '';
+    $('bg-place-lab').textContent = none ? '무빈소 장례식장 (선택)' : '빈소 (장례식장·호실)';
+    $('bg-place').placeholder = none ? '예) 〇〇 무빈소 장례식장' : '예) 〇〇장례식장 3호실';
     $('bg-gift').disabled = none;
     if(none) $('bg-gift').value = 'decline';
   }
