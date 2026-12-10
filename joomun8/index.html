@@ -379,7 +379,7 @@ button:active:not(:disabled){filter:brightness(1.16);outline:2px solid #e7c991;o
 #welcome-start{min-height:52px;border-radius:10px;border:1px solid #e9d6ad;background:linear-gradient(180deg,#f0e0bd,#d8bf8e);color:#1b1a15;font-size:17px;font-weight:700;letter-spacing:.06em;box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5)}
 #welcome-start:hover:not(:disabled){background:linear-gradient(180deg,#f6e8c9,#e0c899)}
 #welcome-status{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;margin:12px auto 0;padding:8px 16px 8px 13px;box-sizing:border-box;border:1px solid rgba(226,200,142,.55);border-radius:999px;background:linear-gradient(180deg,rgba(226,200,142,.16),rgba(226,200,142,.06));color:#f3dfb3;font-size:13px;font-weight:600;letter-spacing:-.01em;line-height:1.3;word-break:keep-all;box-shadow:0 4px 14px rgba(0,0,0,.35);text-shadow:0 1px 2px rgba(0,0,0,.6)}
-#welcome-status::before{content:"";flex:none;width:17px;height:17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2c88e' stroke-width='1.6' stroke-linejoin='round'%3E%3Crect x='3.5' y='9' width='17' height='11.5' rx='1.5'/%3E%3Cpath d='M2.5 9h19v-3h-19zM12 6v14.5M12 6c-1.6-3.2-5.5-3.4-5.5-1.1C6.5 6.5 10 6 12 6c2 0 5.5.5 5.5-1.1 0-2.3-3.9-2.1-5.5 1.1'/%3E%3C/svg%3E") center/contain no-repeat}
+#welcome-status::before{content:"";flex:none;width:17px;height:17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2c88e' stroke-width='1.3'%3E%3Cellipse cx='12' cy='6.2' rx='2.1' ry='5' transform='rotate(0 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.1' ry='5' transform='rotate(45 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.1' ry='5' transform='rotate(90 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.1' ry='5' transform='rotate(135 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.1' ry='5' transform='rotate(180 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.1' ry='5' transform='rotate(225 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.1' ry='5' transform='rotate(270 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.1' ry='5' transform='rotate(315 12 12)'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23e2c88e'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
 <style>
 /* 답례품 버튼: 상품 사진을 처음부터 밝게, 이름은 사진 아래쪽에 */
@@ -2509,7 +2509,7 @@ window.__patchHall = function(hall, X){
       const loading=stage.classList.contains('booting');
       welcomeStart.disabled=!entry||loading||!ready||resting;
       for(const option of $('pick').children)option.disabled=welcomeStart.disabled;
-      const status=loading?'추모관을 준비하고 있습니다.':'조의를 전해 주신 분께 작은 답례를 드립니다.';
+      const status=loading?'추모관을 준비하고 있습니다.':'분향부터 인사까지, 화면 안내를 따라 진행됩니다.';
       if(welcomeStatus.textContent!==status)welcomeStatus.textContent=status;
       const moving=!!state?.busy||motion||resting;
       stage.classList.toggle('welcome-walking',moving);
