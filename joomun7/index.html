@@ -466,10 +466,10 @@ function f(x,t){return (x.getMonth()+1)+'월 '+x.getDate()+'일 '+t;}
 window.__fd={ip:f(d,'오후 2시'),bal:f(n,'오전 9시')};})();
 </script>
 <style>
-#stand-guide{position:absolute;left:50%;top:64px;transform:translate(-50%,-8px);z-index:12;width:max-content;max-width:min(320px,calc(100% - 28px));padding:10px 16px 11px;border:1px solid #dec397;border-radius:10px;background:#141813;box-shadow:0 6px 18px rgba(0,0,0,.45);color:#fffaf0;font:600 15px/1.55 system-ui,"Malgun Gothic",sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
-#stand-guide.on{opacity:1;transform:translate(-50%,0)}
-#stand-guide small{display:block;margin-bottom:3px;font-size:11.5px;font-weight:600;letter-spacing:.12em;color:#d8bd82}
-#stand-guide b{color:#f1d9a4}
+#stand-guide{position:absolute;left:50%;top:40%;z-index:12;transform:translate(-50%,calc(-100% - 8px)) scale(.92);transform-origin:50% 100%;width:max-content;max-width:min(230px,70vw);padding:6px 11px;border:1px solid #dec397;border-radius:12px;background:#fffaf0;color:#2a241a;font:600 12.5px/1.4 system-ui,"Malgun Gothic",sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;box-shadow:0 3px 10px rgba(0,0,0,.28)}
+#stand-guide::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;margin-left:-5px;background:#fffaf0;border-right:1px solid #dec397;border-bottom:1px solid #dec397;transform:rotate(45deg)}
+#stand-guide.on{opacity:1;transform:translate(-50%,calc(-100% - 8px)) scale(1)}
+#stand-guide b{color:#8a6a2a}
 .guide-pulse{border-color:#e2c88e!important;box-shadow:0 0 0 0 rgba(226,200,142,.6);animation:guidePulse 1.3s ease-out 3}
 @keyframes guidePulse{0%{box-shadow:0 0 0 0 rgba(226,200,142,.65)}100%{box-shadow:0 0 0 12px rgba(226,200,142,0)}}
 @media (prefers-reduced-motion:reduce){.guide-pulse{animation:none}}
@@ -2385,12 +2385,12 @@ window.__patchHall = function(hall, X){
     const walkNav=button('도보 안내 켜기',tools,()=>toggleNavigation(!navEnabled));
     walkNav.classList.add('walk-nav');
     const infoBtn=button('고인 안내',tools,infoCard);
-    const loungeBtn=button('휴게실',tools,()=>lounge('커피 라운지'));
+    const loungeBtn=button('휴게실',tools,()=>lounge('커피 라운지'));loungeBtn.remove();
     const peopleBtn=button('참석자',tools,participants);
     const giftBtn=button('추모의 꽃 올리기',tools,()=>store());
     const ribbonBtn=button('복도 리본 보기',tools,()=>showRibbon({kind:'wreath',sender:'○○주식회사 이○○',message:'함께한 시간을 오래 기억하겠습니다'}));
     button('내 꽃',tools,orders);
-    const recordBtn=button('가족 기록',tools,receiptRecord);
+    const recordBtn=button('가족 기록',tools,receiptRecord);recordBtn.remove();
     const waitBtn=button('대기 체험',tools,()=>{
       simulatedWait=true;
       waitBtn.textContent='대기 체험 준비됨';
@@ -2408,17 +2408,27 @@ window.__patchHall = function(hall, X){
       finally{resting=false;refresh();}
       standGuide();
     });
-    /* 일어난 뒤 다음 행동 안내: 안내 말풍선 + 퇴장하기 강조 + 바닥 이동 표시 */
-    let guideTimer=0;
+    /* 일어난 뒤 다음 행동 안내: 머리 위 작은 말풍선(문장별로 차례로) + 퇴장하기 강조 + 바닥 이동 표시 */
+    let guideTimer=0, guideRun=0;
     function standGuide(){
       if(!returning||completedVisit)return;
       let g=$('stand-guide');
       if(!g){g=document.createElement('div');g.id='stand-guide';g.setAttribute('role','status');stage.appendChild(g);}
-      g.innerHTML='<small>안내</small>편히 쉬셨습니까.<br>나가실 때는 <b>‘퇴장하기’</b>를,<br>더 둘러보시려면 <b>바닥을 눌러</b> 이동해 주세요.';
-      g.classList.remove('on');void g.offsetWidth;g.classList.add('on');
+      const run=++guideRun, lines=['편히 쉬셨습니까.','나가실 땐 <b>퇴장하기</b>를 눌러 주세요.','둘러보시려면 <b>바닥</b>을 눌러 주세요.'];
+      const head=new T.Vector3(), cam=()=>window.__HX.camera;
+      const place=()=>{if(run!==guideRun||!g.classList.contains('on'))return;
+        X.guest.getWorldPosition(head);head.y+=1.95;head.project(cam());
+        const r=stage.getBoundingClientRect();
+        g.style.left=Math.max(70,Math.min(r.width-70,(head.x*.5+.5)*r.width))+'px';
+        g.style.top=Math.max(8,(-head.y*.5+.5)*r.height)+'px';
+        requestAnimationFrame(place);};
+      let k=0;
+      const next=()=>{if(run!==guideRun)return;
+        if(k>=lines.length){g.classList.remove('on');restFinish.classList.remove('guide-pulse');return;}
+        g.classList.remove('on');
+        setTimeout(()=>{if(run!==guideRun)return;g.innerHTML=lines[k++];void g.offsetWidth;g.classList.add('on');place();guideTimer=setTimeout(next,k===1?1500:2300);},k?180:0);};
+      clearTimeout(guideTimer);next();
       restFinish.classList.add('guide-pulse');
-      clearTimeout(guideTimer);
-      guideTimer=setTimeout(()=>{g.classList.remove('on');restFinish.classList.remove('guide-pulse');},5200);
       /* 바닥 표시: 조문객 앞 바닥에 금색 원이 두 번 퍼짐 */
       try{
         const gst=X.guest, fy=gst.rotation.y, mk=new T.Group();
@@ -2430,7 +2440,7 @@ window.__patchHall = function(hall, X){
           if(t<3.6)requestAnimationFrame(tick);else{X.scene.remove(mk);mk.children.forEach(r=>{r.geometry.dispose();r.material.dispose();});}})();
       }catch(e){}
     }
-    stage.addEventListener('pointerdown',()=>{const g=$('stand-guide');if(g&&g.classList.contains('on')){clearTimeout(guideTimer);guideTimer=setTimeout(()=>{g.classList.remove('on');restFinish.classList.remove('guide-pulse');},1200);}});
+    stage.addEventListener('pointerdown',()=>{const g=$('stand-guide');if(g&&g.classList.contains('on')){guideRun++;clearTimeout(guideTimer);g.classList.remove('on');restFinish.classList.remove('guide-pulse');}});
     const keepResting=button('조금 더 쉬기',restActions,()=>{
       continuedRest=true;refresh();
     });
