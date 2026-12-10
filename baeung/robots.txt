@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# 배웅 도메인이 정해지면 아래 주소를 바꾸세요
+Sitemap: https://〔배웅 도메인〕/sitemap.xml
