@@ -2,6 +2,8 @@
 <!-- 배웅 도메인이 정해지면 〔배웅 도메인〕을 실제 주소로 바꾸세요 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://〔배웅 도메인〕/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://〔배웅 도메인〕/experience.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://〔배웅 도메인〕/family.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://〔배웅 도메인〕/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://〔배웅 도메인〕/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

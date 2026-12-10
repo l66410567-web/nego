@@ -89,6 +89,7 @@ const CONFIG = {
 
   /* 5) 사전신청 양식 */
   const form = $('#apply-form');
+  if (form) {
   const err = $('.f-err', form);
   const telOk = v => /^(01[016789]\d{7,8}|0\d{1,2}\d{7,8})$/.test(v.replace(/\D/g, ''));
   form.addEventListener('submit', async e => {
@@ -118,6 +119,8 @@ const CONFIG = {
       err.textContent = '전송하지 못했습니다. 잠시 뒤 다시 시도하시거나 전화로 연락 주세요.'; err.hidden = false;
     }
   });
+
+  }
 
   /* 6) 은은한 등장 효과 */
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
