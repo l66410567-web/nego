@@ -267,3 +267,13 @@ br.mb{display:none}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.reveal{opacity:1;transform:none;transition:none}}
 
 .btn-ivory .todo{color:var(--ink);background:rgba(212,176,106,.28)}
+
+/* 서로 예를 다하는 마음 — 크게 */
+.mutual .big{font-size:clamp(34px,5.4vw,58px)}
+.pair{gap:24px}
+.pair>div{min-width:260px;padding:30px 28px;gap:8px;border-width:2px;border-radius:16px}
+.pair b{font-size:clamp(28px,3.4vw,38px)}
+.pair span{font-size:clamp(19px,2.2vw,24px)}
+.pair-mid .mark{width:52px;height:52px}
+.mutual-end{font-size:clamp(25px,3.6vw,40px)}
+@media (max-width:600px){.pair{gap:10px}.pair>div{min-width:0;flex:1;padding:22px 10px}.pair b{font-size:26px}.pair span{font-size:18px}.pair-mid .mark{width:34px;height:34px}}
