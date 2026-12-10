@@ -27,6 +27,7 @@ const CONFIG = {
     const v = CONFIG[el.dataset.cfg];
     if (v) el.textContent = v; else el.classList.add('todo');
   });
+  $$('[data-todo]').forEach(el => el.classList.add('todo'));
   const tel = CONFIG.phone ? 'tel:' + CONFIG.phone.replace(/[^\d+]/g, '') : null;
   $$('.js-call').forEach(a => { if (tel) a.href = tel; });
 
