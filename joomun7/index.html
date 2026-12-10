@@ -1967,8 +1967,28 @@ window.__patchHall = function(hall, X){
         ? {side,x:side*2.05,z:10.0+Math.floor(index/2)*1.18,place:'화환 복도 '+(side>0?'오른쪽':'왼쪽')+' · '+String(index+1).padStart(2,'0')+'번'}
         : {side,x:side*(4.72+Math.floor(index/2)*.41),z:-1.48+Math.floor(index/2)*2.63,place:'제단 '+(side>0?'오른쪽':'왼쪽')+' · '+String(index+1).padStart(2,'0')+'번'};
     }
+    /* 체험판: 체험하신 분이 적은 회사·이름은 복도에 걸 때 ○○로 가림 (예: 삼성전자 이건희 → ○○전자 이○○) */
+    const ROLE=/^(\(주\)|주식회사|대표|대표이사|회장|부회장|사장|부사장|원장|이사|이사장|전무|상무|부장|과장|팀장|교수|변호사|세무사|의원|임직원|직원|교직원|일동|회원|회원일동|동문|동문회|동창회|총동문회|성도|가족|친지|친구|동료|일가|외|씀|드림|올림|및|와|과|임직원일동)$/;
+    const ORG=/(주식회사|그룹|전자|건설|은행|상사|물산|산업|병원|의원|치과|약국|학교|대학교|고등학교|중학교|초등학교|교회|성당|사찰|회사|협회|조합|신협|농협|법무법인|세무회계|회계법인|클럽|향우회|산악회|동호회|재단|공사|공단|청|시청|구청|센터|마트|식품|화학|제약|통신|보험|증권|카드|생명|화재|엔터|기획|컴퍼니|코리아|테크|시스템|정보|물류|유통|홀딩스|자동차|항공|중공업|건축|디자인|미디어|방송|신문)$/;
+    function maskSender(t){
+      if(!t)return t;
+      var ws=String(t).trim().split(/\s+/);
+      var keep=function(w){return w.indexOf('○')>=0||ROLE.test(w)||/^(배웅|빛고을장례119)$/.test(w)||/^[\d()·.,\-]+(명|인)?$/.test(w);};
+      var person=-1;for(var i=ws.length-1;i>=0;i--){if(!keep(ws[i])){if(/^[가-힣]{2,4}$/.test(ws[i])&&!ORG.test(ws[i]))person=i;break;}}
+      return ws.map(function(w,i){
+        if(keep(w))return w;
+        var lead='',tail='',m;
+        if((m=w.match(/^\(주\)/))){lead='(주)';w=w.slice(3);}
+        if((m=w.match(/\(주\)$/))){tail='(주)';w=w.slice(0,-3);}
+        if(i===person)return lead+w[0]+'○○'+tail;
+        var o=w.match(ORG);
+        return lead+'○○'+(o?o[0]:'')+tail;
+      }).join(' ');
+    }
+    window.__maskSender=maskSender;
     function display(order,preview=false){
       if(!preview&&order.slot>=products[order.kind].max)return;
+      if(!preview)order=Object.assign({},order,{sender:maskSender(order.sender)});
       const wreath=order.kind==='wreath';
       const q=preview?(wreath?{x:-2.02,z:13.22,side:-1}:{x:4.83,z:-1.32,side:1}):slot(order.kind,order.slot);
       const object=wreath?X.wreath(preview?'예시 · '+order.sender:order.sender,{message:order.message}):X.basket(preview?'예시 · '+order.sender:order.sender,.96,order.message);
