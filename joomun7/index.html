@@ -1788,6 +1788,7 @@ window.__patchHall = function(hall, X){
       const route=pointsTo(start,[x,z]);
       if(!route.length)return;
       seatNotice.hidden=true;
+      if(window.__seatTip&&!seated)window.__seatTip();
       destination.position.set(x,.038,z);
       destination.visible=true;
       try{
@@ -2386,7 +2387,7 @@ window.__patchHall = function(hall, X){
     walkNav.classList.add('walk-nav');
     const infoBtn=button('고인 안내',tools,infoCard);
     const loungeBtn=button('휴게실',tools,()=>lounge('커피 라운지'));loungeBtn.remove();
-    const peopleBtn=button('참석자',tools,participants);
+    const peopleBtn=button('참석자',tools,participants);peopleBtn.remove();
     const giftBtn=button('추모의 꽃 올리기',tools,()=>store());
     const ribbonBtn=button('복도 리본 보기',tools,()=>showRibbon({kind:'wreath',sender:'○○주식회사 이○○',message:'함께한 시간을 오래 기억하겠습니다'}));
     button('내 꽃',tools,orders);
@@ -2410,24 +2411,34 @@ window.__patchHall = function(hall, X){
     });
     /* 일어난 뒤 다음 행동 안내: 머리 위 작은 말풍선(문장별로 차례로) + 퇴장하기 강조 + 바닥 이동 표시 */
     let guideTimer=0, guideRun=0;
-    function standGuide(){
-      if(!returning||completedVisit)return;
+    function guideSay(lines,onEnd){
       let g=$('stand-guide');
       if(!g){g=document.createElement('div');g.id='stand-guide';g.setAttribute('role','status');stage.appendChild(g);}
-      const run=++guideRun, lines=['편히 쉬셨습니까.','나가실 땐 <b>퇴장하기</b>를 눌러 주세요.','둘러보시려면 <b>바닥</b>을 눌러 주세요.'];
-      const head=new T.Vector3(), cam=()=>window.__HX.camera;
+      const run=++guideRun, head=new T.Vector3();
       const place=()=>{if(run!==guideRun||!g.classList.contains('on'))return;
-        X.guest.getWorldPosition(head);head.y+=1.95;head.project(cam());
+        X.guest.getWorldPosition(head);head.y+=1.95;head.project(window.__HX.camera);
         const r=stage.getBoundingClientRect();
         g.style.left=Math.max(70,Math.min(r.width-70,(head.x*.5+.5)*r.width))+'px';
         g.style.top=Math.max(8,(-head.y*.5+.5)*r.height)+'px';
         requestAnimationFrame(place);};
       let k=0;
       const next=()=>{if(run!==guideRun)return;
-        if(k>=lines.length){g.classList.remove('on');restFinish.classList.remove('guide-pulse');return;}
+        if(k>=lines.length){g.classList.remove('on');onEnd&&onEnd();return;}
         g.classList.remove('on');
-        setTimeout(()=>{if(run!==guideRun)return;g.innerHTML=lines[k++];void g.offsetWidth;g.classList.add('on');place();guideTimer=setTimeout(next,k===1?1500:2300);},k?180:0);};
+        setTimeout(()=>{if(run!==guideRun)return;g.innerHTML=lines[k++];void g.offsetWidth;g.classList.add('on');place();guideTimer=setTimeout(next,lines.length>1&&k===1?1500:2500);},k?180:0);};
       clearTimeout(guideTimer);next();
+    }
+    /* 로비에서 걸어서 이동할 때: 빈 의자에 앉을 수 있다는 안내 (너무 자주 뜨지 않게 25초 간격) */
+    let seatTipAt=-1e9;
+    window.__seatTip=function(){
+      if(!returning||completedVisit||X.guest.position.z<25)return;
+      const now=performance.now(); if(now-seatTipAt<25000)return; seatTipAt=now;
+      guideSay(['<b>빈 의자</b>를 누르면 앉을 수 있습니다.']);
+    };
+    function standGuide(){
+      if(!returning||completedVisit)return;
+      seatTipAt=performance.now()-15000;
+      guideSay(['편히 쉬셨습니까.','나가실 땐 <b>퇴장하기</b>를 눌러 주세요.','둘러보시려면 <b>바닥</b>을 눌러 주세요.'],()=>restFinish.classList.remove('guide-pulse'));
       restFinish.classList.add('guide-pulse');
       /* 바닥 표시: 조문객 앞 바닥에 금색 원이 두 번 퍼짐 */
       try{
