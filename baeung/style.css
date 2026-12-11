@@ -607,3 +607,15 @@ br.mb{display:none}
   .sv-a::before{content:"→ ";color:var(--gold)}
   .sv-a{font-size:18px}
 }
+
+/* 휴대폰: 조문 순서 카드 — 사진을 위에 온전히 */
+@media (max-width:600px){
+  .same li{flex-direction:column;border-radius:18px}
+  .same figure{width:100%;aspect-ratio:16/10}
+  .same-b{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"n t" "p p" "e e";column-gap:10px;row-gap:6px;padding:16px 18px 18px}
+  .same-b .sn2{grid-area:n;align-self:center;font-size:16px}
+  .same-b b{grid-area:t;align-self:center;font-size:23px}
+  .same-b p{grid-area:p;font-size:17px}
+  .same-b em{grid-area:e;margin-top:6px!important}
+}
+@media (max-width:600px){.same-b em{justify-self:start}}
