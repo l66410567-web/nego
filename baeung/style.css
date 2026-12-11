@@ -648,3 +648,9 @@ br.mb{display:none}
 .demo-hint{margin-left:10px;padding:3px 10px;border-radius:999px;background:rgba(212,176,106,.16);font-style:normal;font-size:13.5px;font-weight:500;color:var(--gold3)}
 @media (max-width:600px){.rn-row span{min-width:0;flex:1}.rn-arrow{flex:none!important}.demo-hint{display:none}}
 .rn-row .nw{display:inline;padding:0;min-width:0;white-space:nowrap;font:inherit;border-radius:0;background:none}
+
+/* 상단 강조 연출 — 천천히 */
+.hero-pre .pre-a{animation:preIn 1.4s .4s ease-out forwards}
+.hero-pre .pre-b{animation:preIn 1.4s 1.7s ease-out forwards,preInk .9s 3.8s ease forwards}
+.hero-pre .pre-b::after{animation:preDraw 1.5s 3.1s cubic-bezier(.45,0,.25,1) forwards}
+@keyframes preIn{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
