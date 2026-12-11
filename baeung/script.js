@@ -122,6 +122,13 @@ const CONFIG = {
 
   }
 
+  /* 모바일 하단 고정 바: 첫 화면을 지난 뒤에만 보이기 */
+  const mbar = $('.mbar'), heroEl = $('.hero');
+  if (mbar && heroEl && 'IntersectionObserver' in window) {
+    const io2 = new IntersectionObserver(es => es.forEach(en => mbar.classList.toggle('show', !en.isIntersecting)), { threshold: 0.05 });
+    io2.observe(heroEl);
+  } else if (mbar) mbar.classList.add('show');
+
   /* 6) 은은한 등장 효과 */
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });

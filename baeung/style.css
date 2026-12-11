@@ -538,3 +538,29 @@ br.mb{display:none}
 #how .more-link{margin-top:18px}
 .price-note{padding:16px 22px}
 @media (max-width:600px){.same-cta .btn{width:100%}}
+
+/* ===== 휴대폰 첫 화면 정리 ===== */
+.hero-m,.hero-demo-link,.hero-kinds-m{display:none}
+@media (max-width:900px){
+  .mbar{transform:translateY(110%);transition:transform .35s ease}
+  .mbar.show{transform:none}
+}
+@media (max-width:600px){
+  .site-head .btn-sm{display:none}
+  .head-in{justify-content:center}
+  .hero{padding:34px 0 0}
+  .hero .wrap{width:calc(100% - 32px)}
+  .hero-in{gap:34px}
+  .hero-pre{margin:0 0 16px;font-size:16.5px;color:#d9cfba}
+  .hero-pre u{text-decoration:none}
+  .hero h1{font-size:30px;line-height:1.38;letter-spacing:-.035em}
+  .hero h1 em{text-decoration:none;white-space:nowrap}
+  .hero-lead,.hero-free,.hero-kinds,.cta-row .btn-line{display:none}
+  .hero-m{display:block;margin:18px 0 0;font-size:18.5px;line-height:1.6;color:#e9dfca}
+  .hero-m b{color:var(--gold3)}
+  .cta-row{margin-top:26px;gap:6px}
+  .cta-row .btn-gold{min-height:60px;font-size:18.5px}
+  .hero-demo-link{display:block;margin:4px auto 0;padding:12px 8px;border:0;background:none;font:600 17px/1.2 var(--sans);color:var(--gold3);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+  .phone{width:min(260px,68vw)}
+  .hero-kinds-m{display:block;margin:16px 0 26px;text-align:center;font-size:15px;color:#bfb49c}
+}
