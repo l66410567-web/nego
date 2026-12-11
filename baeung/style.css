@@ -619,3 +619,15 @@ br.mb{display:none}
   .same-b em{grid-area:e;margin-top:6px!important}
 }
 @media (max-width:600px){.same-b em{justify-self:start}}
+
+/* "경황없는 그날…" 숨 쉬는 빛 연출 + 화살표 그어짐 (화면에 들어올 때 한 번) */
+.worry-end.glow{animation:breathe 2.2s ease-in-out 3}
+@keyframes breathe{
+  0%,100%{text-shadow:0 0 0 rgba(230,203,143,0);color:#fffaf0}
+  50%{text-shadow:0 0 18px rgba(230,203,143,.75),0 0 42px rgba(212,176,106,.45);color:#fff6e0}
+}
+.turn2 span{transform:scaleY(0);transform-origin:top;transition:transform 1.1s cubic-bezier(.65,0,.35,1)}
+.turn2 span::after{opacity:0;transition:opacity .4s 1s}
+.turn2.draw span{transform:scaleY(1)}
+.turn2.draw span::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.worry-end.glow{animation:none}.turn2 span{transform:none}.turn2 span::after{opacity:1}}

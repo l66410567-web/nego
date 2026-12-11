@@ -129,6 +129,18 @@ const CONFIG = {
     io2.observe(heroEl);
   } else if (mbar) mbar.classList.add('show');
 
+  /* "경황없는 그날…" 빛 연출: 화면에 들어오면 한 번 */
+  const we = $('.worry-end'), tw = $('.turn2');
+  if (we && 'IntersectionObserver' in window) {
+    const io3 = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      io3.disconnect();
+      setTimeout(() => we.classList.add('glow'), 300);
+      if (tw) setTimeout(() => tw.classList.add('draw'), 1400);
+    }), { threshold: 0.6 });
+    io3.observe(we);
+  } else if (tw) tw.classList.add('draw');
+
   /* 6) 은은한 등장 효과 */
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
