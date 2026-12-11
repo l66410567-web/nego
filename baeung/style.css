@@ -521,3 +521,20 @@ br.mb{display:none}
   .gpick li:nth-child(5) .gph{width:100%}
   .link-one{font-size:27px}
 }
+
+/* ===== 중복 정리 ===== */
+.answer-one{margin:clamp(48px,7vw,76px) auto 0;padding-top:clamp(40px,6vw,56px);border-top:1px solid rgba(212,176,106,.3);max-width:720px}
+.answer-one>p{margin:0;font:700 clamp(28px,4.2vw,46px)/1.4 var(--serif);color:#fffaf0}
+.answer-one>p u{color:var(--gold3)}
+.answer-one .answer-brand{margin-top:30px;color:var(--gold);display:flex;flex-direction:column;align-items:center}
+.answer-one .answer-brand .mark-lg{width:84px;height:84px;margin:0 0 10px}
+.answer-one .answer-brand b{font:700 clamp(36px,5vw,50px)/1 var(--serif);letter-spacing:.3em;margin-right:-.3em;color:#f4ecda}
+.answer-one .answer-brand small{margin-top:10px;font-size:15.5px;letter-spacing:.18em;color:var(--gold2)}
+.worry-end{border-top:0;padding-top:0}
+.same-quote{margin:clamp(56px,8vw,84px) 0 0;font:700 clamp(28px,4.4vw,46px)/1.45 var(--serif);color:var(--ink)}
+.same-cta{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:clamp(36px,5vw,48px)}
+.more-link{display:inline-block;margin-top:6px;padding:8px 4px;font-size:18px;font-weight:700;color:#8a6a2a;text-decoration:underline;text-decoration-color:rgba(154,122,54,.45);text-underline-offset:5px}
+.more-link:hover{color:var(--ink)}
+#how .more-link{margin-top:18px}
+.price-note{padding:16px 22px}
+@media (max-width:600px){.same-cta .btn{width:100%}}
