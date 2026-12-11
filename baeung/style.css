@@ -691,3 +691,17 @@ br.mb{display:none}
 .free-mark .brush{bottom:-.34em;height:.7em;left:-18%;right:-18%;width:136%}
 .free-mark .brush path{stroke-width:7}
 .free-mark .brush path.b2{stroke-width:4;opacity:.85}
+
+/* 첫 화면 연출 타이밍: '조문도 바뀝니다' 뒤에 뜸 들이기 */
+.hero h1 .h1a{animation-delay:5.6s}
+.hero h1 .h1b{animation-delay:6.6s}
+.hero-lead,.hero-free,.hero-m{animation:heroRise 1.6s 8.1s ease-out forwards}
+.cta-row,.hero-kinds,.hero-phone{animation:heroRise 1.3s 9.2s ease-out forwards}
+
+/* 설명 문장 전체를 조금 더 또렷하게 + '링크 하나', '무료'는 촛불처럼 은은하게 밝아짐 */
+.hero-m{font-size:20px;line-height:1.65;color:#f4ecdb;font-weight:500}
+.hero-lead{color:#f4ecdb}
+.hero-free{font-size:clamp(21px,2.4vw,25px)}
+.kw{color:#fffaf0;font-weight:800;font-size:1.06em;animation:kwGlow 1.8s 9.2s ease-out forwards}
+@keyframes kwGlow{0%{color:#fffaf0;text-shadow:none}55%{color:#f6dea5;text-shadow:0 0 14px rgba(230,203,143,.8)}100%{color:var(--gold3);text-shadow:0 0 8px rgba(230,203,143,.35)}}
+@media (prefers-reduced-motion:reduce){.kw{animation:none;color:var(--gold3)}}
