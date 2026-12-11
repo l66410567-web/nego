@@ -631,3 +631,20 @@ br.mb{display:none}
 .turn2.draw span{transform:scaleY(1)}
 .turn2.draw span::after{opacity:1}
 @media (prefers-reduced-motion:reduce){.worry-end.glow{animation:none}.turn2 span{transform:none}.turn2 span::after{opacity:1}}
+
+/* 체험관 이름 → 실제 장례식장·호실 안내 */
+.realname{max-width:680px;margin:clamp(36px,5vw,50px) auto 0;padding:24px 24px 22px;border-radius:20px;background:#fffdf8;border:1.5px dashed var(--gold2);text-align:center}
+.rn-t{margin:0;font:700 clamp(19px,2.2vw,22px)/1.45 var(--serif);color:var(--ink)}
+.rn-t b{color:#8a6a2a}
+.rn-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 0;flex-wrap:wrap}
+.rn-row span{display:flex;flex-direction:column;gap:2px;min-width:170px;padding:12px 18px;border-radius:14px;font:700 19px/1.3 var(--serif)}
+.rn-row small{font:600 13.5px/1.2 var(--sans);letter-spacing:.04em}
+.rn-demo{background:#ece6da;color:#6a6659;text-decoration:line-through;text-decoration-color:rgba(106,102,89,.5)}
+.rn-demo small{color:#7e786b;text-decoration:none;display:block}
+.rn-real{background:var(--ink);color:var(--gold3)}
+.rn-real small{color:#cfc4ad}
+.rn-arrow{min-width:0!important;padding:0!important;font:400 28px/1 var(--sans)!important;color:var(--gold2)}
+.rn-s{margin:16px 0 0;font-size:16px;line-height:1.6;color:var(--text2)}
+.demo-hint{margin-left:10px;padding:3px 10px;border-radius:999px;background:rgba(212,176,106,.16);font-style:normal;font-size:13.5px;font-weight:500;color:var(--gold3)}
+@media (max-width:600px){.rn-row span{min-width:0;flex:1}.rn-arrow{flex:none!important}.demo-hint{display:none}}
+.rn-row .nw{display:inline;padding:0;min-width:0;white-space:nowrap;font:inherit;border-radius:0;background:none}

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:wght@500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=12112212">
+<link rel="stylesheet" href="style.css?v=12112217">
 <!-- 분석 도구 자리: GA4 〔측정 ID〕 / Microsoft Clarity 〔프로젝트 ID〕 — script.js의 CONFIG에 넣으면 자동으로 켜집니다 -->
 </head>
 <body>
@@ -76,6 +76,11 @@
       <li><img src="img/steps/s7.webp" width="1000" height="620" alt="위로의 글을 남기는 화면" loading="lazy"><div><span class="en">07</span><b>위로의 글</b><p>전하지 못한 말을 글로 남기면 유가족께 전해집니다.</p></div></li>
       <li><img src="img/steps/s8.webp" width="1000" height="620" alt="마지막 인사 후 퇴장" loading="lazy"><div><span class="en">08</span><b>답례 · 퇴장</b><p>마지막 인사로 조문을 마무리합니다.</p></div></li>
     </ol>
+    <div class="realname" role="note">
+      <p class="rn-t">실제 조문관에는 <b>유가족의 장례식장과 호실</b>이 표시됩니다</p>
+      <div class="rn-row"><span class="rn-demo"><small>체험관</small>배웅관<br class="mb"> 빈소</span><span class="rn-arrow" aria-hidden="true">→</span><span class="rn-real"><small>실제 (예시)</small><span class="nw">○○장례식장</span><br class="mb"> 3호실</span></div>
+      <p class="rn-s">체험관의 ‘배웅관’, ‘배웅 추모관’은 보여 드리기 위한 이름입니다. 고인 성함·영정·일정도 모두 실제 내용으로 바뀝니다.</p>
+    </div>
   </div>
 </section>
 
@@ -85,7 +90,7 @@
     <p class="lead-light">조의를 전해 주신 분께는 유가족이 고른 답례품을 배웅이 댁으로 보내 드립니다.<br>주소만 남겨 주시면 됩니다.</p>
     <p class="exp-end">가지 못해도,<br><u>예는 다할 수 있습니다.</u></p>
     <button class="btn btn-gold btn-xl js-demo" type="button" data-track="exp_start2">지금, 링크를 눌러 직접 조문해 보기</button>
-    <p class="note">체험관의 고인·상주 이름과 화환 보낸 분은 모두 예시입니다.</p>
+    <p class="note">체험관의 장례식장 이름(배웅관)·고인·상주·화환 보낸 분은 모두 예시입니다. 실제로는 유가족의 장례식장과 호실로 표시됩니다.</p>
   </div>
 </section>
 
@@ -139,10 +144,10 @@
 </nav>
 
 <div class="demo-modal" id="demo" hidden role="dialog" aria-modal="true" aria-label="온라인 조문관 체험">
-  <div class="demo-top"><span><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(0.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(45.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(90.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(135.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(180.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(225.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(270.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(315.0 20 20)"/></g><circle cx="20" cy="20" r="2.4" fill="currentColor"/></svg> 온라인 조문관 체험</span><button type="button" class="demo-x" aria-label="체험 닫기">닫기 ✕</button></div>
+  <div class="demo-top"><span><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(0.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(45.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(90.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(135.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(180.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(225.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(270.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(315.0 20 20)"/></g><circle cx="20" cy="20" r="2.4" fill="currentColor"/></svg> 온라인 조문관 체험 <em class="demo-hint">예시 화면 · 실제로는 유가족의 장례식장·호실로 표시됩니다</em></span><button type="button" class="demo-x" aria-label="체험 닫기">닫기 ✕</button></div>
   <div class="demo-frame"></div>
 </div>
 
-<script src="script.js?v=12112212" defer></script>
+<script src="script.js?v=12112217" defer></script>
 </body>
 </html>
