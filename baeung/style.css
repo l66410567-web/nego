@@ -716,3 +716,10 @@ br.mb{display:none}
 }
 .rn-row>span:not(.rn-arrow){display:block;text-align:center}
 .rn-row>span small{display:block;margin-bottom:3px}
+
+/* '링크 하나로 ~ 무료입니다' 전체 밑줄 (금색과 다른 은은한 아이보리, 그어지는 연출) */
+.hero .ul{background-image:linear-gradient(rgba(242,234,216,.55),rgba(242,234,216,.55));background-repeat:no-repeat;background-position:0 100%;background-size:0% 1.5px;padding-bottom:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:ulDraw 1.2s 9.4s ease-out forwards}
+.hero-m .ul + br + .ul{animation-delay:10.1s}
+.hero-free .ul{animation-delay:10.1s}
+@keyframes ulDraw{to{background-size:100% 1.5px}}
+@media (prefers-reduced-motion:reduce){.hero .ul{animation:none;background-size:100% 1.5px}}
