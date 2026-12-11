@@ -667,3 +667,10 @@ br.mb{display:none}
 .hero-lead,.hero-free,.hero-m,.cta-row,.hero-kinds,.hero-phone{opacity:0;animation:heroRise 1.3s 5.9s ease-out forwards}
 @keyframes heroRise{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){.hero h1 .h1a,.hero h1 .h1b,.hero-lead,.hero-free,.hero-m,.cta-row,.hero-kinds,.hero-phone{opacity:1;animation:none}}
+/* 로고: 배웅 / 온라인 조문관 — 같은 폭으로 위아래 정렬 */
+.site-head .brand .head-brand{display:inline-flex;flex-direction:column;align-items:stretch;gap:5px}
+.site-head .brand .head-brand b{display:block;letter-spacing:0;text-align:justify;text-align-last:justify;line-height:1}
+.site-head .brand .head-brand small{text-align:justify;text-align-last:justify;letter-spacing:.06em;font-size:10.5px;white-space:nowrap}
+.site-head .brand .head-brand{align-items:center;gap:6px}
+.site-head .brand .head-brand b{text-align:center;text-align-last:auto;font-size:25px;letter-spacing:.3em;margin-right:-.3em}
+.site-head .brand .head-brand small{text-align:center;text-align-last:auto;font-size:10px;letter-spacing:.02em}
