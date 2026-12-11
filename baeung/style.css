@@ -564,3 +564,18 @@ br.mb{display:none}
   .phone{width:min(260px,68vw)}
   .hero-kinds-m{display:block;margin:16px 0 26px;text-align:center;font-size:15px;color:#bfb49c}
 }
+
+/* "비대면이 당연한 시대, 조문도 바뀝니다." 강조 연출 */
+.hero-pre .pre-a{display:inline-block;opacity:0;animation:preIn .7s .15s ease forwards}
+.hero-pre .pre-b{position:relative;display:inline-block;color:#fffaf0;font-weight:700;opacity:0;animation:preIn .7s .75s ease forwards,preGold .6s 1.9s ease forwards}
+.hero-pre .pre-b::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.02em;height:.42em;z-index:-1;border-radius:3px;background:linear-gradient(90deg,rgba(212,176,106,.55),rgba(230,203,143,.35));transform:scaleX(0);transform-origin:left;animation:preDraw .8s 1.25s cubic-bezier(.65,0,.35,1) forwards}
+.hero-pre{position:relative;z-index:0}
+@keyframes preIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes preDraw{to{transform:scaleX(1)}}
+@keyframes preGold{to{color:var(--gold3)}}
+@media (max-width:600px){.hero-pre{font-size:18px;margin-bottom:18px}.hero-pre .pre-b{font-weight:800}}
+@media (prefers-reduced-motion:reduce){.hero-pre .pre-a,.hero-pre .pre-b{opacity:1;animation:none;color:var(--gold3)}.hero-pre .pre-b::after{transform:none;animation:none}}
+.hero-pre .pre-b{padding:0 .28em;margin-left:.1em;animation:preIn .7s .75s ease forwards,preInk .5s 1.55s ease forwards}
+.hero-pre .pre-b::after{left:0;right:0;top:-.02em;bottom:-.06em;height:auto;border-radius:6px;background:linear-gradient(90deg,#e7ca8b,#d4b06a);box-shadow:0 6px 18px rgba(212,176,106,.35);animation:preDraw .75s 1.25s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes preInk{to{color:#17160f}}
+@media (prefers-reduced-motion:reduce){.hero-pre .pre-b{color:#17160f}}
