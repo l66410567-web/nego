@@ -674,3 +674,20 @@ br.mb{display:none}
 .site-head .brand .head-brand{align-items:center;gap:6px}
 .site-head .brand .head-brand b{text-align:center;text-align-last:auto;font-size:25px;letter-spacing:.3em;margin-right:-.3em}
 .site-head .brand .head-brand small{text-align:center;text-align-last:auto;font-size:10px;letter-spacing:.02em}
+
+/* '무료' 붓 터치 밑줄 연출 (첫 화면 문구가 나타난 직후) */
+.free-mark{position:relative;display:inline-block;color:var(--gold3);font-weight:800;padding:0 .08em;transform-origin:50% 70%;animation:freePop .7s 7.6s cubic-bezier(.3,1.6,.5,1) both}
+.free-mark .brush{position:absolute;left:-14%;right:-14%;bottom:-.42em;width:128%;height:.62em;overflow:visible;pointer-events:none}
+.free-mark .brush path{fill:none;stroke:var(--gold);stroke-width:4.2;stroke-linecap:round;stroke-dasharray:140;stroke-dashoffset:140;filter:drop-shadow(0 0 4px rgba(230,203,143,.6));animation:brushDraw .75s 6.9s cubic-bezier(.6,0,.3,1) forwards}
+.free-mark .brush path.b2{stroke-width:2.4;opacity:.7;animation-delay:7.25s;animation-duration:.6s}
+.free-mark .shine{position:absolute;inset:-.1em -.1em;overflow:hidden;pointer-events:none;border-radius:4px}
+.free-mark .shine::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,250,230,.85),transparent);transform:skewX(-18deg);animation:shineSweep 1s 8.2s ease-out forwards}
+.hero-m .lk{position:relative;color:#fffaf0;font-weight:700}
+@keyframes brushDraw{to{stroke-dashoffset:0}}
+@keyframes freePop{0%{transform:scale(1)}45%{transform:scale(1.28)}100%{transform:scale(1.08)}}
+@keyframes shineSweep{to{left:130%}}
+@media (prefers-reduced-motion:reduce){.free-mark,.free-mark .brush path,.free-mark .shine::after{animation:none}.free-mark .brush path{stroke-dashoffset:0}}
+.free-mark{font-size:1.18em;margin:0 .06em}
+.free-mark .brush{bottom:-.34em;height:.7em;left:-18%;right:-18%;width:136%}
+.free-mark .brush path{stroke-width:7}
+.free-mark .brush path.b2{stroke-width:4;opacity:.85}
