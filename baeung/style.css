@@ -654,3 +654,16 @@ br.mb{display:none}
 .hero-pre .pre-b{animation:preIn 1.4s 1.7s ease-out forwards,preInk .9s 3.8s ease forwards}
 .hero-pre .pre-b::after{animation:preDraw 1.5s 3.1s cubic-bezier(.45,0,.25,1) forwards}
 @keyframes preIn{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+
+/* 헤더 로고 아래 '온라인 조문 플랫폼' */
+.site-head .brand .head-brand{flex-direction:column;align-items:flex-start;gap:5px}
+.site-head .brand .head-brand small{display:block!important;padding:0;border:0;font:500 10.5px/1 var(--sans);letter-spacing:.14em;color:#bfa977}
+@media (max-width:600px){.site-head .brand .head-brand small{font-size:10px;letter-spacing:.12em}}
+
+/* 첫 화면 순서 연출: 조문도 바뀝니다 → 가지 못해도 → 예는 다할 수 있습니다 → 나머지 */
+.hero h1 .h1a,.hero h1 .h1b{display:inline-block;opacity:0;animation:heroRise 1.8s ease-out forwards}
+.hero h1 .h1a{animation-delay:3.7s}
+.hero h1 .h1b{animation-delay:4.6s}
+.hero-lead,.hero-free,.hero-m,.cta-row,.hero-kinds,.hero-phone{opacity:0;animation:heroRise 1.3s 5.9s ease-out forwards}
+@keyframes heroRise{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.hero h1 .h1a,.hero h1 .h1b,.hero-lead,.hero-free,.hero-m,.cta-row,.hero-kinds,.hero-phone{opacity:1;animation:none}}
