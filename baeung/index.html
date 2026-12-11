@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:wght@500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="img/app-first.webp">
-<link rel="stylesheet" href="style.css?v=12111022">
+<link rel="stylesheet" href="style.css?v=12111025">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "#org", "name": "주식회사 푸르미르", "brand": {"@type": "Brand", "name": "배웅", "alternateName": "BAEUNG", "slogan": "멀리 있어도, 마지막 길은 함께 걷습니다."}, "taxID": "678-81-02737"}, {"@type": "Service", "name": "배웅 온라인 조문관", "serviceType": "온라인 조문·모바일 빈소", "provider": {"@id": "#org"}, "areaServed": {"@type": "Country", "name": "대한민국"}, "description": "상을 당한 가족을 위해 온라인 조문관을 개설해 드립니다. 개설·이용은 무료이며 조의금은 상주 계좌로 직접 전달됩니다.", "offers": [{"@type": "Offer", "name": "온라인 조문관 개설·이용", "price": "0", "priceCurrency": "KRW"}, {"@type": "Offer", "name": "디지털 근조화환", "price": "4800", "priceCurrency": "KRW"}, {"@type": "Offer", "name": "디지털 제단 꽃바구니", "price": "9800", "priceCurrency": "KRW"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "비용이 정말 무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "온라인 조문관 개설과 이용은 무료입니다. 가족께서는 조의를 전한 분들께 보내 드리는 답례품 비용만 부담하시며, 발인 후 명단을 확인하신 뒤 정산합니다."}}, {"@type": "Question", "name": "조의금은 어디로 가나요?", "acceptedAnswer": {"@type": "Answer", "text": "조의금은 상주님 명의 계좌로 바로 전달됩니다. 배웅은 조의금을 중간에서 받거나 보관하지 않습니다."}}, {"@type": "Question", "name": "무빈소나 가족장도 신청할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 일반장례, 무빈소, 가족장 등 장례 형태와 장소에 관계없이 전국 어디서나 신청하실 수 있습니다."}}, {"@type": "Question", "name": "지방이나 해외에서도 조문할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 링크를 받으신 분은 휴대폰이나 컴퓨터로 어디서든 조문하실 수 있습니다."}}, {"@type": "Question", "name": "어르신도 쓰실 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "화면 안내를 따라 버튼만 누르시면 분향부터 인사까지 진행됩니다. 가입이나 앱 설치가 필요 없습니다."}}, {"@type": "Question", "name": "사전신청하면 무엇이 달라지나요?", "acceptedAnswer": {"@type": "Answer", "text": "빈소 정보, 조의금 계좌, 답례품을 미리 함께 정해 두어, 그날은 링크만 보내시면 됩니다. 사전신청은 무료입니다."}}, {"@type": "Question", "name": "개인정보는 안전한가요?", "acceptedAnswer": {"@type": "Answer", "text": "받은 정보는 조문관 운영과 답례품 배송에만 사용하며, 정해진 보관 기간이 지나면 파기합니다. 화환 보낸 분 이름은 가림 처리할 수 있습니다."}}]}]}
 </script>
@@ -133,30 +133,42 @@
 
 <!-- 6. 답례품 -->
 <section class="sec light" id="gift" aria-labelledby="gift-title">
-  <div class="wrap center">
-    <h2 id="gift-title" class="big-dark">조의를 보내 주신 분들께<br class="mb"> 드릴 답례품은,<br><u>배웅이 준비하고,<br class="mb"> 배송까지</u> 책임집니다.</h2>
-    <ol class="flow" aria-label="답례품 전달 과정">
-      <li><span class="fi fi-gift" aria-hidden="true"></span>준비 · 포장</li>
-      <li><span class="fi fi-truck" aria-hidden="true"></span>배송</li>
-      <li><span class="fi fi-home" aria-hidden="true"></span>조문객 댁으로</li>
-    </ol>
-    <p class="gift-calm">유가족은,<br class="mb"> 따로 신경 쓰지 않으셔도 됩니다.</p>
-    <p class="price-band"><b>같은 품질의 시중 상품보다 저렴하게 공급합니다.</b><br><span data-todo>〔근거 한 줄 — 예: 제조사 직거래로 중간 유통을 줄였습니다〕</span></p>
-    <p class="gift-pick">가족께서 다섯 가지 중 <b>한 가지</b>를 고르시면, 조문객은 <b>주소만</b> 남기시면 됩니다.</p>
-    <ul class="gifts">
-      <li><img src="img/gift-towel.webp" width="360" height="271" alt="프리미엄 순면 타올 선물 세트" loading="lazy"><b>프리미엄 순면 타올<br>선물 세트</b><span data-todo>〔면 사양·매수〕</span></li>
-      <li><img src="img/gift-socks.webp" width="360" height="271" alt="고급 면양말 선물 세트" loading="lazy"><b>고급 면양말<br>선물 세트</b><span data-todo>〔소재·켤레 수〕</span></li>
-      <li class="g-ph"><span class="gph">실물 사진 준비 중</span><b>고급 장우산</b><span data-todo>〔자동 여부·살 수〕</span></li>
-      <li class="g-ph"><span class="gph">실물 사진 준비 중</span><b>천일염<br>선물 세트</b><span data-todo>〔산지·용량〕</span></li>
-      <li class="g-ph"><span class="gph">실물 사진 준비 중</span><b>답례 떡<br>선물 세트</b><span data-todo>〔구성·배송 방식〕</span></li>
-    </ul>
+  <div class="wrap">
+    <div class="center">
+      <h2 id="gift-title" class="big-dark">가족은 <em class="one">하나만</em> 고르세요.<br><b class="all">나머지는 배웅이 다 합니다.</b></h2>
+      <p class="lead-dark">식사 대접 대신, 조의해 주신 분 댁으로<br class="mb"> 감사의 마음을 보내 드립니다.</p>
+    </div>
+    <div class="gsplit">
+      <div class="gfam">
+        <div class="glabel"><span class="gone">1</span><div><b>가족이 하실 일은 이것 하나</b><small>5가지 중 택 1</small></div></div>
+        <ul class="gpick">
+          <li class="on"><span class="radio" aria-hidden="true"></span><img src="img/gift-towel.webp" width="360" height="271" alt="프리미엄 순면 타올 선물 세트" loading="lazy"><b>프리미엄 순면 타올 선물 세트</b><small data-todo>〔면 사양·매수〕</small></li>
+          <li><span class="radio" aria-hidden="true"></span><img src="img/gift-socks.webp" width="360" height="271" alt="고급 면양말 선물 세트" loading="lazy"><b>고급 면양말 선물 세트</b><small data-todo>〔소재·켤레 수〕</small></li>
+          <li><span class="radio" aria-hidden="true"></span><span class="gph">실물 사진 준비 중</span><b>고급 장우산</b><small data-todo>〔자동 여부·살 수〕</small></li>
+          <li><span class="radio" aria-hidden="true"></span><span class="gph">실물 사진 준비 중</span><b>천일염 선물 세트</b><small data-todo>〔산지·용량〕</small></li>
+          <li><span class="radio" aria-hidden="true"></span><span class="gph">실물 사진 준비 중</span><b>답례 떡 선물 세트</b><small data-todo>〔구성·배송 방식〕</small></li>
+        </ul>
+        <p class="gdone">고르시면 <b>끝</b>입니다.</p>
+      </div>
+      <div class="garrow" aria-hidden="true"><span>→</span><small>이것만 알려 주시면</small></div>
+      <div class="gus">
+        <div class="glabel glabel-us"><div><b>배웅이 하는 일</b><small>가족은 신경 쓰지 않으셔도 됩니다</small></div></div>
+        <ul class="gtasks">
+          <li><span class="gi gi-addr" aria-hidden="true"></span><div><b>받으실 주소 받기</b><small>조의하신 분께 직접 여쭙니다</small></div></li>
+          <li><span class="gi gi-box" aria-hidden="true"></span><div><b>준비 · 포장</b><small>선물 상자에 정성껏</small></div></li>
+          <li><span class="gi gi-truck" aria-hidden="true"></span><div><b>댁으로 배송</b><small>조문객 댁까지</small></div></li>
+          <li><span class="gi gi-list" aria-hidden="true"></span><div><b>명단 정리</b><small>발인 후 확인하시기 쉽게</small></div></li>
+        </ul>
+        <p class="gtrust"><b>같은 품질의 시중 상품보다 저렴하게 공급합니다.</b><span data-todo>〔근거 한 줄 — 예: 제조사 직거래로 중간 유통을 줄였습니다〕</span></p>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- 7. 서로 예를 다하는 마음 -->
 <section class="sec dark mutual" aria-labelledby="mutual-title">
   <div class="wrap center">
-    <h2 id="mutual-title" class="big">직접 오신 분께도,<br>오지 못하신 분께도.</h2>
+    <h2 id="mutual-title" class="big quote"><span class="q q1" aria-hidden="true">“</span>직접 오신 분께도,<br>오지 못하신 분께도.<span class="q q2" aria-hidden="true">”</span></h2>
     <div class="pair"><div><b>조문객</b><span>위로를 전하고</span></div><span class="pair-mid" aria-hidden="true"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(0.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(45.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(90.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(135.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(180.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(225.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(270.0 20 20)"/><ellipse cx="20" cy="9.50" rx="3.6" ry="9" transform="rotate(315.0 20 20)"/></g><circle cx="20" cy="20" r="2.4" fill="currentColor"/></svg></span><div><b>유가족</b><span>감사를 전하고</span></div></div>
     <p class="mutual-end">서로 <u>예를 다했다</u>는 마음으로,<br>그날을 보낼 수 있습니다.</p>
   </div>
@@ -164,13 +176,22 @@
 
 <!-- 8. 신청만 해 두시면 -->
 <section class="sec light" id="how" aria-labelledby="how-title">
-  <div class="wrap narrow center">
+  <div class="wrap center">
     <p class="how-pre">신청만 해 두시면,</p>
-    <h2 id="how-title" class="link-one">그날은 <em>링크 하나</em>면 됩니다.</h2>
-    <ol class="tl">
-      <li><span class="tl-n">01</span><div><small>지금</small><b>상담 신청</b><span>상담 신청 한 번으로 시작합니다.</span></div></li>
-      <li><span class="tl-n">02</span><div><small>미리</small><b>함께 준비</b><span>빈소 정보 · 조의금 계좌 · 답례품을 미리 정해 둡니다.</span></div></li>
-      <li><span class="tl-n">03</span><div><small>그날</small><b>링크만 보내기</b><span>부고와 함께 링크를 보내면 끝입니다.</span></div></li>
+    <h2 id="how-title" class="link-one">그날은 <em><span class="chain" aria-hidden="true"></span>링크 하나</em>면 됩니다.</h2>
+    <ol class="h3">
+      <li><span class="hn">01 <small>지금</small></span><span class="hi hi-phone" aria-hidden="true"></span><b>상담 신청</b><p>상담 신청 한 번으로<br>시작합니다.</p></li>
+      <li class="harrow" aria-hidden="true">→</li>
+      <li><span class="hn">02 <small>미리</small></span><span class="hi hi-check" aria-hidden="true"></span><b>함께 준비</b><p>빈소 정보 · 조의금 계좌 ·<br>답례품을 미리 정해 둡니다.</p></li>
+      <li class="harrow" aria-hidden="true">→</li>
+      <li class="hkey"><span class="hn">03 <small>그날</small></span><b>링크만 보내기</b>
+        <div class="chat" role="img" aria-label="부고 메시지와 조문관 링크 예시 화면">
+          <p class="bubble">[부고] 故 홍길동 님께서 별세하셨기에 삼가 알려 드립니다.</p>
+          <div class="linkcard"><img src="img/og.jpg" width="1200" height="630" alt="" loading="lazy"><div><b>배웅 · 故 홍길동 님 온라인 조문관</b><small>배웅 온라인 조문관 링크</small></div></div>
+          <small class="chat-note">예시 화면</small>
+        </div>
+        <p class="hkey-p">이렇게 보내시면 <u>끝</u>입니다.</p>
+      </li>
     </ol>
     <p class="how-end">그날은, <u>마음만</u> 쓰시면 됩니다.</p>
   </div>
@@ -179,7 +200,7 @@
 <!-- 9. 안내 영상 -->
 <section class="sec dark videos" id="guide" aria-labelledby="guide-title">
   <div class="wrap">
-    <div class="center"><h2 id="guide-title" class="big">영상으로 먼저 보세요</h2><p class="sub-c">소리를 켜고 보시면 더 잘 이해됩니다.</p></div>
+    <div class="center"><h2 id="guide-title" class="big">영상으로 먼저 보세요</h2><p class="sub-c"><span class="spk" aria-hidden="true"></span>소리를 켜고 보시면 더 잘 이해됩니다.</p></div>
     <div class="vids">
       <figure><div class="vframe"><video src="media/family.mp4" poster="media/family-poster.webp" controls playsinline preload="none"></video></div><figcaption><b>유가족 안내</b><span>미리 준비하시는 가족을 위한 3분 영상</span></figcaption></figure>
       <figure><div class="vframe"><video src="media/shorts.mp4" poster="media/shorts-poster.webp" controls playsinline preload="none"></video></div><figcaption><b>조문객 안내</b><span>링크를 받으신 분을 위한 1분 영상</span></figcaption></figure>
@@ -197,7 +218,7 @@
       <div class="pr"><span>제단 꽃바구니 <small>조문객이 원하실 때</small></span><b>9,800원</b></div>
       <div class="pr"><span>답례품 <small>약 2만원 상당 · 조의하신 분 수만큼<br>발인 후 명단 확인 뒤 정산</small></span><b>가족 부담</b></div>
     </div>
-    <p class="price-note"><b>숨은 비용은 없습니다.</b><br>조의금은 상주 계좌로 바로 가며, 배웅은 수수료를 떼지 않습니다.</p>
+    <p class="price-note"><b>숨은 비용은 없습니다.</b><span>조의금은 상주 계좌로 바로 가며, 배웅은 수수료를 떼지 않습니다.</span></p>
   </div>
 </section>
 
@@ -206,15 +227,15 @@
   <div class="wrap narrow">
     <h2 id="faq-title" class="big-dark center">자주 묻는 질문</h2>
     <div class="faq">
-      <details><summary>비용이 정말 무료인가요?</summary><p>온라인 조문관 개설과 이용은 무료입니다. 가족께서는 조의를 전한 분들께 보내 드리는 답례품 비용만 부담하시며, 발인 후 명단을 확인하신 뒤 정산합니다.</p></details>
-      <details><summary>조의금은 어디로 가나요?</summary><p>조의금은 상주님 명의 계좌로 바로 전달됩니다. 배웅은 조의금을 중간에서 받거나 보관하지 않습니다.</p></details>
-      <details><summary>무빈소나 가족장도 신청할 수 있나요?</summary><p>네. 일반장례, 무빈소, 가족장 등 장례 형태와 장소에 관계없이 전국 어디서나 신청하실 수 있습니다.</p></details>
-      <details><summary>어르신도 쓰실 수 있나요?</summary><p>화면 안내를 따라 버튼만 누르시면 분향부터 인사까지 진행됩니다. 가입이나 앱 설치가 필요 없습니다.</p></details>
-      <details><summary>지방이나 해외에서도 조문할 수 있나요?</summary><p>네. 링크를 받으신 분은 휴대폰이나 컴퓨터로 어디서든 조문하실 수 있습니다.</p></details>
-      <details><summary>사전신청하면 무엇이 달라지나요?</summary><p>빈소 정보, 조의금 계좌, 답례품을 미리 함께 정해 두어, 그날은 링크만 보내시면 됩니다. 사전신청은 무료입니다.</p></details>
+      <details open><summary>비용이 정말 무료인가요?</summary><p>온라인 조문관 <mark>개설과 이용은 무료</mark>입니다. 가족께서는 조의를 전한 분들께 보내 드리는 <mark>답례품 비용만 부담</mark>하시며, 발인 후 명단을 확인하신 뒤 정산합니다.</p></details>
+      <details><summary>조의금은 어디로 가나요?</summary><p>조의금은 <mark>상주님 명의 계좌로 바로</mark> 전달됩니다. 배웅은 조의금을 <mark>중간에서 받거나 보관하지 않습니다.</mark></p></details>
+      <details><summary>무빈소나 가족장도 신청할 수 있나요?</summary><p>네. 일반장례, 무빈소, 가족장 등 <mark>장례 형태와 장소에 관계없이 전국 어디서나</mark> 신청하실 수 있습니다.</p></details>
+      <details><summary>어르신도 쓰실 수 있나요?</summary><p>화면 안내를 따라 <mark>버튼만 누르시면</mark> 분향부터 인사까지 진행됩니다. <mark>가입이나 앱 설치가 필요 없습니다.</mark></p></details>
+      <details><summary>지방이나 해외에서도 조문할 수 있나요?</summary><p>네. 링크를 받으신 분은 휴대폰이나 컴퓨터로 <mark>어디서든 조문</mark>하실 수 있습니다.</p></details>
+      <details><summary>사전신청하면 무엇이 달라지나요?</summary><p>빈소 정보, 조의금 계좌, 답례품을 미리 함께 정해 두어, <mark>그날은 링크만 보내시면 됩니다.</mark> 사전신청은 <mark>무료</mark>입니다.</p></details>
       <details><summary>상이 나면 얼마 만에 조문관이 열리나요?</summary><p><span data-cfg="openTime">〔개설 소요 시간〕</span></p></details>
       <details><summary>답례품은 언제 도착하나요?</summary><p><span data-cfg="shipTime">〔배송 기간〕</span></p></details>
-      <details><summary>개인정보는 안전한가요?</summary><p>받은 정보는 조문관 운영과 답례품 배송에만 사용하며, 정해진 보관 기간이 지나면 파기합니다. 화환 보낸 분 이름은 가림 처리할 수 있습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인해 주세요.</p></details>
+      <details><summary>개인정보는 안전한가요?</summary><p>받은 정보는 <mark>조문관 운영과 답례품 배송에만</mark> 사용하며, <mark>정해진 보관 기간이 지나면 파기</mark>합니다. 화환 보낸 분 이름은 가림 처리할 수 있습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인해 주세요.</p></details>
     </div>
   </div>
 </section>
@@ -291,6 +312,6 @@
   <div class="demo-frame"></div>
 </div>
 
-<script src="script.js?v=12101614" defer></script>
+<script src="script.js?v=12111025" defer></script>
 </body>
 </html>
