@@ -334,13 +334,13 @@ br.mb{display:none}
 .price-dark .pr-free{background:#0f120f}
 
 /* 메인: 두 갈래 입구 */
-.doors{background:var(--ink2);padding:clamp(40px,6vw,64px) 0}
+.doors{background:#262a26;padding:clamp(40px,6vw,64px) 0}
 .doors-in{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .door{position:relative;display:flex;flex-direction:column;gap:8px;min-height:200px;padding:30px 30px 28px;border-radius:18px;text-decoration:none;overflow:hidden;border:1px solid var(--line)}
-.door::before{content:"";position:absolute;inset:0;background:var(--img) center/cover;opacity:.28;transition:opacity .3s,transform .6s}
-.door::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,24,19,.95) 35%,rgba(20,24,19,.55))}
+.door::before{content:"";position:absolute;inset:0;background:var(--img) center/cover;opacity:.55;filter:brightness(1.15);transition:opacity .3s,transform .6s}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,24,19,.86) 30%,rgba(20,24,19,.35) 75%,rgba(20,24,19,.2))}
 .door>*{position:relative;z-index:1}
-.door:hover::before{opacity:.4;transform:scale(1.04)}
+.door:hover::before{opacity:.7;transform:scale(1.04)}
 .door small{font-size:16px;font-weight:700;color:var(--gold2)}
 .door b{font:700 clamp(26px,3vw,32px)/1.3 var(--serif);color:#fffaf0}
 .door span{font-size:18px;color:#ddd2bb}
