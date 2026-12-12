@@ -828,3 +828,12 @@ br.mb{display:none}
 /* PC 첫 화면 윗줄 '비대면이 당연한 시대, 조문도 바뀝니다.' 크게 */
 @media (min-width:901px){.hero-pre{font-size:30px;margin-bottom:26px}}
 @media (min-width:1400px){.hero-pre{font-size:32px}}
+/* PC '걱정 마세요' 해결 목록 크게 */
+@media (min-width:901px){
+  .answer-panel{max-width:860px}
+  .solve{max-width:720px;gap:14px}
+  .solve li{padding:20px 24px;gap:18px;grid-template-columns:1fr auto 1.35fr}
+  .solve li::before{font-size:26px}
+  .sv-q{font-size:21px;color:#b9b09b}
+  .sv-a,.sv-a b{font-size:24px}
+}
