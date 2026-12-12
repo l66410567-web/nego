@@ -837,3 +837,13 @@ br.mb{display:none}
   .sv-q{font-size:21px;color:#b9b09b}
   .sv-a,.sv-a b{font-size:24px}
 }
+/* PC '체험관 → 실제' 안내 상자 — 넓고 여유 있게 */
+@media (min-width:901px){
+  .realname{max-width:900px;padding:40px 48px 36px;border-radius:24px}
+  .rn-t,.rn-t b{font-size:28px;line-height:1.45}
+  .rn-row{gap:24px;margin-top:28px}
+  .rn-row>span:not(.rn-arrow){min-width:280px;padding:20px 30px;border-radius:18px;font-size:25px}
+  .rn-row>span small{font-size:18px;margin-bottom:6px}
+  .rn-row .rn-arrow{font-size:34px!important}
+  .realname .rn-s{margin-top:26px;font-size:20px;line-height:1.7;text-wrap:balance;word-break:keep-all}
+}
