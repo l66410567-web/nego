@@ -813,3 +813,15 @@ br.mb{display:none}
   .site-foot .foot-col .foot-h{font-size:17px}
   .site-foot .brand-lg span small{font-size:14.5px}
 }
+/* PC 상단 머리글 — 로고·메뉴 크게, 여유 있게 */
+@media (min-width:901px){
+  .head-in{height:88px}
+  .site-head .brand{gap:12px}
+  .site-head .brand .mark{width:46px;height:46px}
+  .site-head .brand .head-brand{gap:7px}
+  .site-head .brand .head-brand b{font-size:31px}
+  .site-head .brand .head-brand small{font-size:12.5px;letter-spacing:.04em}
+  .gnb{gap:38px}
+  .gnb a{font-size:20.5px}
+  .site-head .btn-sm{font-size:19px;min-height:52px;padding:0 26px;margin-left:10px}
+}
