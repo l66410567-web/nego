@@ -725,92 +725,91 @@ br.mb{display:none}
 @media (prefers-reduced-motion:reduce){.hero .ul{animation:none;background-size:100% 1.5px}}
 
 /* ===================================================================
-   PC 전용 글씨 크기 체계 (901px 이상) — 모바일은 위 설정 그대로
-   1 대제목 56 · 2 섹션 제목 42 · 3 장면 문장 28 · 4 카드 제목 23
-   5 본문 19 · 6 보조 16.5 (그 이하 사용 안 함)
+   PC 전용(901px 이상) 작은 글씨 키우기 — 고령층 가독성
+   제목·첫 화면·문구·배치는 그대로, 작은 글씨의 바닥만 올림
+   읽는 글씨 최소 19~20px · 보조 글씨 최소 17px · 모바일은 영향 없음
    =================================================================== */
 @media (min-width:901px){
-  :root{--t1:56px;--t2:42px;--t3:28px;--t4:23px;--t5:19px;--t6:16.5px}
-  body{font-size:var(--t5)}
+  /* 머리글 */
+  .gnb a{font-size:18.5px}
+  .site-head .btn-sm{font-size:17.5px}
 
-  /* 첫 화면 */
-  .hero-in{grid-template-columns:1.45fr .55fr;gap:56px}
-  .hero h1{font-size:var(--t1);line-height:1.28;letter-spacing:-.02em}
-  .hero h1 em{text-decoration-thickness:3px;text-underline-offset:10px}
-  .hero-pre{font-size:22px;margin-bottom:22px}
-  .hero-lead,.hero-free{font-size:21px;line-height:1.6;margin-top:14px}
-  .hero-lead{margin-top:28px}
-  .hero .ul{padding-bottom:3px}
-  .hero-kinds{font-size:var(--t6)}
-  .cta-row .btn-xl{min-height:60px;font-size:18.5px;padding:0 30px}
-  .phone{width:270px}
+  /* 첫 화면 보조 줄 */
+  .hero-kinds{font-size:19px}
 
-  /* 섹션 제목 단계 통일 */
-  .big,.big-dark,#gift .big-dark,.apply .big,.link-one,.same-quote,.answer-main{font-size:var(--t2);line-height:1.4}
-  .link-one{font-size:46px}
-  .big u,.big-dark u,.answer-main u{text-decoration-thickness:3px;text-underline-offset:8px}
-  #gift .one{font-size:1.08em}
+  /* 걱정 → 해답 */
+  .sv-q{font-size:18.5px}
+  .sv-a,.sv-a b{font-size:20.5px}
+  .answer-brand small{font-size:17px}
 
-  /* 장면 문장 (걱정·해답·전환 문장) */
-  .worry-lines li,.answer-q,.how-pre,.gift-calm,.mutual-end{font-size:var(--t3);line-height:1.55}
-  .worry-end,.how-end{font-size:30px}
-  .answer-kicker{font-size:20px}
-  .answer-panel{max-width:860px;padding:52px 56px 48px}
-  .solve{max-width:700px;gap:12px}
-  .solve li{padding:18px 22px;grid-template-columns:1fr auto 1.35fr}
-  .sv-q{font-size:17px}
-  .sv-a{font-size:20px}
-  .answer-panel .answer-brand b{font-size:40px}
-  .answer-panel .answer-brand small{font-size:15px}
+  /* 조문 순서 카드 */
+  .same-b p{font-size:20px;line-height:1.6}
+  .same-b em.badge-same,.same-b em.badge-better{font-size:17px}
+  .same-b .sn2{font-size:19px}
+  .more-link{font-size:19.5px}
 
-  /* 소제목·안내 문장 */
-  .same-sub,.lead-dark,.lead-light,.sub-c,.apply-sub,.price-note,.gift-pick,.story-sub{font-size:20px;line-height:1.65}
-  .tag,.kicker,.hn,.glabel small,.badge-same,.badge-better,.same-b em{font-size:15.5px}
+  /* 체험관 → 실제 */
+  .rn-row small{font-size:16.5px}
+  .rn-row span{font-size:21px}
+  .rn-t,.rn-t b{font-size:24px}
+  .realname .rn-s{font-size:18.5px;line-height:1.6}
 
-  /* 카드 제목 */
-  .same-b b,.glabel b,.h3 b,.tl b,.gtasks b,.scenes b,.eight b,.role-t,.checklist b,.col-title{font-size:var(--t4);line-height:1.35}
-  .hkey>b{font-size:26px}
-  .gpick b{font-size:18px}
-  .pr span{font-size:20px}.pr b{font-size:24px}.pr-free b{font-size:32px}
+  /* 답례품 */
+  .glabel small{font-size:17.5px}
+  .gpick b{font-size:19px}
+  .gpick small{font-size:17px}
+  .gpick .gph{font-size:16px}
+  .garrow small{font-size:17.5px}
+  .gtasks small{font-size:18px;line-height:1.5}
+  .gtrust b{font-size:20px}
+  .gtrust span{font-size:17px}
 
-  /* 카드 본문 */
-  .same-b p,.h3 p,.tl div>span,.gtasks small,.eight p,.role li,.checklist span,.scenes span:not(.sn),.col li{font-size:17.5px;line-height:1.6}
-  .gpick small,.pr small,.g-desc,.rn-s,.note,.foot-biz p,.vids figcaption span{font-size:var(--t6)}
-  .gtrust{font-size:16.5px}.gtrust b{font-size:19px}
+  /* 링크 하나 3단계 */
+  .h3 .hn{font-size:18px}
+  .h3 .hn small{font-size:16px}
+  .h3 p{font-size:19.5px;line-height:1.6}
+  .chat .bubble{font-size:18.5px}
+  .chat-note{font-size:15px}
+  .linkcard b{font-size:16.5px}
+  .linkcard small{font-size:15px}
 
-  /* 체험관 → 실제 안내 */
-  .realname{max-width:760px;padding:30px 32px 26px}
-  .rn-t{font-size:24px}
-  .rn-row span{font-size:21px;min-width:220px;padding:14px 22px}
-  .rn-row small{font-size:14.5px}
-  .rn-s{margin-top:18px}
-
-  /* 링크·버튼 */
-  .more-link{font-size:18px}
-  .btn-xl{font-size:18.5px;min-height:60px}
+  /* 비용 */
+  .pr span small{font-size:17.5px}
 
   /* 자주 묻는 질문 */
-  .faq summary{font-size:20px}
-  .faq p{font-size:18px}
+  .faq details p,.faq details p *{font-size:20px;line-height:1.7}
 
   /* 신청 */
-  .form-title{font-size:25px}
-  .f label{font-size:17.5px}
-  .f input,.f select{font-size:18px}
-  .agree{font-size:16.5px}
-  .urgent b{font-size:22px}.urgent span{font-size:18px}
-  .apply-sign{font-size:24px}
+  .f label{font-size:19.5px}
+  .f label small{font-size:17px}
+  .f input,.f select{font-size:19px}
+  .agree span,.agree a{font-size:18px}
+  .urgent span{font-size:19.5px}
 
   /* 푸터 */
-  .site-foot .foot-slogan{font-size:24px}
-  .foot-col a{font-size:17px}
+  .foot-col a{font-size:18.5px}
+  .foot-h{font-size:17px}
+  .foot-biz p,.foot-biz p span{font-size:17px;line-height:1.7}
+  .foot-links a,.foot-links b{font-size:17px}
+  .foot-bottom .copy{font-size:16px}
+  .foot-cta .btn{font-size:18px}
+  .brand-lg small{font-size:14.5px}
 
-  /* 하위 페이지 */
-  .ready b{font-size:20px}.ready small{font-size:var(--t6)}
-  .exp-end{font-size:44px}
+  /* 체험관 페이지 */
+  .ready li small{font-size:17px}
+  .ready li span{font-size:17px}
+  .eight .en{font-size:17px}
+  .eight p{font-size:19.5px;line-height:1.6}
+  .phone-cap{font-size:18px}
+  p.note{font-size:18px;line-height:1.65}
+
+  /* 가족 이용 방법 페이지 */
+  .tl-big li div>small{font-size:17px}
+  .tl-big li div>span{font-size:19.5px;line-height:1.6}
+  .checklist span,.checklist span a{font-size:19.5px}
 }
-@media (min-width:1400px){
-  :root{--t1:62px;--t2:44px}
-  .link-one{font-size:48px}
+@media (min-width:901px){
+  .answer-panel .answer-brand small{font-size:17px}
+  .site-foot .foot-col .foot-h{font-size:17px}
+  .site-foot .brand-lg span small{font-size:14.5px}
 }
-@media (min-width:901px){.gsplit{grid-template-columns:1.55fr auto 1fr}.gpick b{font-size:17px}}
