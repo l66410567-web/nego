@@ -723,3 +723,94 @@ br.mb{display:none}
 .hero-free .ul{animation-delay:10.1s}
 @keyframes ulDraw{to{background-size:100% 1.5px}}
 @media (prefers-reduced-motion:reduce){.hero .ul{animation:none;background-size:100% 1.5px}}
+
+/* ===================================================================
+   PC 전용 글씨 크기 체계 (901px 이상) — 모바일은 위 설정 그대로
+   1 대제목 56 · 2 섹션 제목 42 · 3 장면 문장 28 · 4 카드 제목 23
+   5 본문 19 · 6 보조 16.5 (그 이하 사용 안 함)
+   =================================================================== */
+@media (min-width:901px){
+  :root{--t1:56px;--t2:42px;--t3:28px;--t4:23px;--t5:19px;--t6:16.5px}
+  body{font-size:var(--t5)}
+
+  /* 첫 화면 */
+  .hero-in{grid-template-columns:1.45fr .55fr;gap:56px}
+  .hero h1{font-size:var(--t1);line-height:1.28;letter-spacing:-.02em}
+  .hero h1 em{text-decoration-thickness:3px;text-underline-offset:10px}
+  .hero-pre{font-size:22px;margin-bottom:22px}
+  .hero-lead,.hero-free{font-size:21px;line-height:1.6;margin-top:14px}
+  .hero-lead{margin-top:28px}
+  .hero .ul{padding-bottom:3px}
+  .hero-kinds{font-size:var(--t6)}
+  .cta-row .btn-xl{min-height:60px;font-size:18.5px;padding:0 30px}
+  .phone{width:270px}
+
+  /* 섹션 제목 단계 통일 */
+  .big,.big-dark,#gift .big-dark,.apply .big,.link-one,.same-quote,.answer-main{font-size:var(--t2);line-height:1.4}
+  .link-one{font-size:46px}
+  .big u,.big-dark u,.answer-main u{text-decoration-thickness:3px;text-underline-offset:8px}
+  #gift .one{font-size:1.08em}
+
+  /* 장면 문장 (걱정·해답·전환 문장) */
+  .worry-lines li,.answer-q,.how-pre,.gift-calm,.mutual-end{font-size:var(--t3);line-height:1.55}
+  .worry-end,.how-end{font-size:30px}
+  .answer-kicker{font-size:20px}
+  .answer-panel{max-width:860px;padding:52px 56px 48px}
+  .solve{max-width:700px;gap:12px}
+  .solve li{padding:18px 22px;grid-template-columns:1fr auto 1.35fr}
+  .sv-q{font-size:17px}
+  .sv-a{font-size:20px}
+  .answer-panel .answer-brand b{font-size:40px}
+  .answer-panel .answer-brand small{font-size:15px}
+
+  /* 소제목·안내 문장 */
+  .same-sub,.lead-dark,.lead-light,.sub-c,.apply-sub,.price-note,.gift-pick,.story-sub{font-size:20px;line-height:1.65}
+  .tag,.kicker,.hn,.glabel small,.badge-same,.badge-better,.same-b em{font-size:15.5px}
+
+  /* 카드 제목 */
+  .same-b b,.glabel b,.h3 b,.tl b,.gtasks b,.scenes b,.eight b,.role-t,.checklist b,.col-title{font-size:var(--t4);line-height:1.35}
+  .hkey>b{font-size:26px}
+  .gpick b{font-size:18px}
+  .pr span{font-size:20px}.pr b{font-size:24px}.pr-free b{font-size:32px}
+
+  /* 카드 본문 */
+  .same-b p,.h3 p,.tl div>span,.gtasks small,.eight p,.role li,.checklist span,.scenes span:not(.sn),.col li{font-size:17.5px;line-height:1.6}
+  .gpick small,.pr small,.g-desc,.rn-s,.note,.foot-biz p,.vids figcaption span{font-size:var(--t6)}
+  .gtrust{font-size:16.5px}.gtrust b{font-size:19px}
+
+  /* 체험관 → 실제 안내 */
+  .realname{max-width:760px;padding:30px 32px 26px}
+  .rn-t{font-size:24px}
+  .rn-row span{font-size:21px;min-width:220px;padding:14px 22px}
+  .rn-row small{font-size:14.5px}
+  .rn-s{margin-top:18px}
+
+  /* 링크·버튼 */
+  .more-link{font-size:18px}
+  .btn-xl{font-size:18.5px;min-height:60px}
+
+  /* 자주 묻는 질문 */
+  .faq summary{font-size:20px}
+  .faq p{font-size:18px}
+
+  /* 신청 */
+  .form-title{font-size:25px}
+  .f label{font-size:17.5px}
+  .f input,.f select{font-size:18px}
+  .agree{font-size:16.5px}
+  .urgent b{font-size:22px}.urgent span{font-size:18px}
+  .apply-sign{font-size:24px}
+
+  /* 푸터 */
+  .site-foot .foot-slogan{font-size:24px}
+  .foot-col a{font-size:17px}
+
+  /* 하위 페이지 */
+  .ready b{font-size:20px}.ready small{font-size:var(--t6)}
+  .exp-end{font-size:44px}
+}
+@media (min-width:1400px){
+  :root{--t1:62px;--t2:44px}
+  .link-one{font-size:48px}
+}
+@media (min-width:901px){.gsplit{grid-template-columns:1.55fr auto 1fr}.gpick b{font-size:17px}}
