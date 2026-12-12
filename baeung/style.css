@@ -825,3 +825,6 @@ br.mb{display:none}
   .gnb a{font-size:20.5px}
   .site-head .btn-sm{font-size:19px;min-height:52px;padding:0 26px;margin-left:10px}
 }
+/* PC 첫 화면 윗줄 '비대면이 당연한 시대, 조문도 바뀝니다.' 크게 */
+@media (min-width:901px){.hero-pre{font-size:30px;margin-bottom:26px}}
+@media (min-width:1400px){.hero-pre{font-size:32px}}
