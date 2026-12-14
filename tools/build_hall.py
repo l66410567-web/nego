@@ -113,6 +113,13 @@ s = s.replace('배웅관', '빈소')
 rep(r'var ii=\[[^\]]*\]', 'var ii=[]', regex=True)
 rep(r'var d=\["\\uAE40\\u25CB\\u25CB[^\]]*\]', 'var d=[]', regex=True)
 rep('p==="offer"?y(d[f%d.length],', 'p==="offer"?d.length&&y(d[f%d.length],')
+rep('setInterval(function(){p==="offer"&&(f++,x())},3400);', '')
+rep('d.splice(f%d.length+1,0,(_||"\\uC775\\uBA85\\uC758 \\uC870\\uBB38\\uAC1D")+" \\uB2D8"),R()',
+    '(d.length=0,d.push((_||"\\uC775\\uBA85\\uC758 \\uC870\\uBB38\\uAC1D")+" \\uB2D8"),f=0,p="offer",x(),setTimeout(function(){p="place";x()},5000)),R()')
+rep('G(V+" · 댁으로 보내 드립니다")', 'G("조문을 마치셨습니다")')
+rep('상담 1533-9657', '상담 1533-9459')
+rep("finishHint.textContent='고인께 남겨주신 마음에 감사드립니다.';", "finishHint.textContent='고인께 남겨주신 마음에 감사드립니다.';window.__showExit&&window.__showExit();")
+rep("finishHint.textContent='추모관을 방문해 주셔서 감사합니다.';", "finishHint.textContent='추모관을 방문해 주셔서 감사합니다.';window.__showExit&&window.__showExit();")
 rep('isSamplePortrait=true', 'isSamplePortrait=false')
 rep(r'var _c=\[\["아들 직장 동료 일동"[^;]*\]\];', 'var _c=[];', regex=True)
 rep("for(const [kind,x,z] of [['basket',-3.68,4.52],['wreath',-3.58,6.15]]){", "for(const [kind,x,z] of []){")
@@ -143,23 +150,28 @@ old_sheet_head = "function sendSheet(author,value){\n        const A=FAMILY_ACCO
 rep(old_sheet_head,
     "function sendSheet(author,value){\n        const A=FAMILY_ACCOUNT, acct=A.bank+' '+A.accountNo;\n"
     "        const who=String(author).split(' / '),payName=who[0].trim(),payRel=(who[1]||'').trim();\n"
-    "        if(!window.__payCode||window.__payCode.name!==payName)window.__payCode={name:payName,code:payName+String(Math.floor(Math.random()*90)+10)};\n"
-    "        const PCODE=window.__payCode.code;let method='계좌';")
+
+    "        const PCODE=payName;let method='계좌',sentTried=false;")
 rep("          row('보낼 금액',won(value),'pay-amt');",
     "          row('보낼 금액',won(value),'pay-amt');\n"
     "          const codeBox=element('div','',p,{className:'pay-code'});\n"
-    "          element('span','입금자명은 꼭 이렇게 적어 주세요',codeBox);element('b',PCODE,codeBox);\n"
-    "          element('small','유가족이 누가 보내셨는지 확인하는 데 쓰입니다.',codeBox);")
+    "          element('span','보내는 분',codeBox);element('b',PCODE,codeBox);\n"
+    "          element('small','본인 통장에서 보내시면 이름이 그대로 찍히니 따로 적지 않으셔도 됩니다. 다른 분 통장에서 보내실 때만 입금자명을 이 이름으로 적어 주세요.',codeBox);")
 rep("            copyAcct(true);\n            location.href='supertoss://send",
-    "            method='토스';copyAcct(true);\n            location.href='supertoss://send")
-rep("            location.href=A.kakaoLink;", "            method='카카오페이';location.href=A.kakaoLink;")
+    "            method='토스';sentTried=true;copyAcct(true);\n            location.href='supertoss://send")
+rep("            location.href=A.kakaoLink;", "            method='카카오페이';sentTried=true;location.href=A.kakaoLink;")
 rep("const done=()=>{if(!silent)status.textContent='계좌번호를 복사했습니다. 은행 앱에서 붙여 넣어 보내 주세요. ('+acct+')';};",
-    "const done=()=>{if(!silent)status.textContent='계좌번호를 복사했습니다. 은행 앱에서 붙여 넣고, 입금자명을 '+PCODE+'(으)로 적어 보내 주세요.';};")
+    "const done=()=>{if(!silent)status.textContent='계좌번호를 복사했습니다. 은행 앱에서 붙여 넣어 보내 주세요.';};")
 rep("button('송금을 마쳤습니다 · 조문 계속',p,e=>{e.currentTarget.disabled=true;hasSentCondolence=true;close();submit(author);},true);",
     "const doneBtn=button('송금을 마쳤습니다 · 조문 계속',p,async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='기록하는 중…';"
     "const r=await window.__hallPost({hall:" + H + ".hallLabel,deceased:" + H + ".deceased,name:payName,relation:payRel,code:PCODE,amount:value,method});"
     "if(!r||!r.ok){b.disabled=false;b.textContent='송금을 마쳤습니다 · 조문 계속';status.textContent='기록이 저장되지 않았습니다. 인터넷 연결을 확인하고 한 번 더 눌러 주세요. 계속 안 되면 1533-9459로 연락 주세요.';return;}"
-    "window.__receipt=r.id;hasSentCondolence=true;close();submit(author);},true);")
+    "window.__receipt=r.id;hasSentCondolence=true;close();submit(author);},true);"
+    "doneBtn.classList.add('pay-done');"
+    "const onBack=()=>{if(document.visibilityState!=='visible'||!sentTried||!doneBtn.isConnected)return;"
+    "status.textContent='보내셨으면 아래 노란 [송금을 마쳤습니다] 버튼을 눌러 주세요.';status.classList.add('pay-back');"
+    "doneBtn.classList.add('pay-done-glow');setTimeout(()=>doneBtn.scrollIntoView({block:'center',behavior:'smooth'}),250);};"
+    "document.addEventListener('visibilitychange',onBack);window.addEventListener('pageshow',onBack);")
 
 # ── 8) 끝: 시트로 보내는 함수, 답례품 주소 연결, 남은 체험 버튼 숨김 ──
 tail = '''<script>
@@ -183,6 +195,14 @@ window.__hallPost=async function(data){
       done(d);
     },back,skip);
   };
+  window.__showExit=function(){
+    const c=document.getElementById('closing'),again=document.getElementById('again');
+    if(!c||!again||document.getElementById('hall-exit'))return;
+    const w=document.createElement('div');w.id='hall-exit';
+    w.innerHTML='<button type="button" class="hall-exit-btn">조문관 나가기</button><p class="hall-exit-note">누르시면 조문관 화면을 닫습니다.</p>';
+    again.before(w);
+    w.querySelector('button').addEventListener('click',()=>{try{window.close();}catch(e){}setTimeout(()=>location.replace('bye.html'),300);});
+  };
   const hide=()=>document.querySelectorAll('button').forEach(b=>{if(/대기 체험/.test(b.textContent))b.remove();});
   hide();window.addEventListener('load',hide);setTimeout(hide,3000);
 })();
@@ -193,6 +213,15 @@ rep('</body>', tail + '</body>')
 # 확인 코드 상자 모양
 rep('.pay-demo{', '.pay-code{margin:4px 0 12px;padding:14px 16px;border-radius:12px;background:#3a3222;border:2px solid #d4b06a;text-align:center;display:grid;gap:4px}'
     '.pay-code span{font-size:15px;color:#e8d9b8}.pay-code b{font-size:28px;letter-spacing:.04em;color:#ffd98e}.pay-code small{font-size:14px;color:#cdbf9f;word-break:keep-all}'
+    '.pay-done{min-height:60px!important;font-size:19px!important}'
+    '.pay-done-glow{animation:payGlow 1.6s ease-in-out 4}'
+    '@keyframes payGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,217,142,.75)}50%{box-shadow:0 0 0 12px rgba(255,217,142,0)}}'
+    '.pay-back{font-size:17px!important;font-weight:700;color:#ffd98e!important}'
+    '#closing #memorial-bgm-toggle{display:none!important}'
+    '#hall-exit{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0 6px}'
+    '.hall-exit-btn{min-width:260px;min-height:62px;padding:0 30px;border-radius:14px;border:0;background:linear-gradient(145deg,#ecd59e,#c9a866);color:#1a1d18;font-size:21px;font-weight:800;cursor:pointer}'
+    '.hall-exit-note{margin:0;font-size:16px;color:#cfc6b3}'
+    '#closing #again{margin-top:30px!important;min-height:44px;padding:0 18px;font-size:16px;opacity:.85;background:transparent;border:1px solid #5b564a}'
     '.pay-demo{')
 
 # ── 9) 3D 모델·영정 경로 ──
@@ -242,4 +271,21 @@ p{font-size:19px;line-height:1.7;color:#d9cfba;margin:0 0 8px}a{color:#e6cb8f;fo
 </script></body></html>
 ''' % json.dumps(ENDPOINT)
 (OUT_DIR / 'load.html').write_text(load, encoding='utf-8')
+bye = """<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>배웅 온라인 조문관</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111312;color:#f3eee4;font-family:'Noto Sans KR',sans-serif;text-align:center}
+.box{padding:36px 26px;max-width:440px}.f{font-size:56px;color:#d4b06a;line-height:1}
+h1{font-family:'Noto Serif KR',serif;font-size:28px;font-weight:600;margin:22px 0 14px;letter-spacing:.04em}
+p{font-size:19px;line-height:1.75;color:#d9cfba;margin:0 0 10px}.sm{font-size:17px;color:#b9b09b;margin-top:22px}
+.logo{margin-top:34px;font-size:26px;font-weight:700;letter-spacing:.3em}.tel{margin-top:8px;font-size:17px;color:#cfc6b3}.tel a{color:#e6cb8f}
+</style></head><body><div class="box"><div class="f">✿</div>
+<h1>조문해 주셔서 감사합니다</h1>
+<p>보내 주신 마음은<br>유가족께 잘 전하겠습니다.</p>
+<p class="sm">이제 이 화면을 닫으셔도 됩니다.<br>카카오톡에서 여셨다면 화면 위 <b>X</b>(닫기)를 눌러 주세요.</p>
+<div class="logo">배 웅</div><div class="tel">문의 <a href="tel:15339459">1533-9459</a></div>
+</div></body></html>
+"""
+(OUT_DIR / 'bye.html').write_text(bye, encoding='utf-8')
 print('완성:', OUT_DIR / 'index.html', len(s), '자')
