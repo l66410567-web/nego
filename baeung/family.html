@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:wght@500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=12141117">
+<link rel="stylesheet" href="style.css?v=12141122">
 <!-- 분석 도구 자리: GA4 〔측정 ID〕 / Microsoft Clarity 〔프로젝트 ID〕 — script.js의 CONFIG에 넣으면 자동으로 켜집니다 -->
 </head>
 <body>
@@ -101,15 +101,41 @@
 </section>
 
 <section class="sec light" aria-labelledby="ready-h">
-  <div class="wrap narrow center">
+  <div class="wrap center">
+    <p class="rk-kicker"><span>꼭 챙겨 두세요</span> 4가지</p>
     <h2 id="ready-h" class="big-dark">미리 정해 두시면 좋은 것</h2>
     <p class="lead-dark">상담 때 함께 챙겨 드립니다. 지금 다 없으셔도 괜찮습니다.</p>
-    <ul class="checklist">
-      <li><b>영정에 쓸 사진</b><span>휴대폰 사진도 괜찮습니다.</span></li>
-      <li><b>조의금 받으실 계좌</b><span>은행 · 계좌번호 · 예금주 (상주 명의)</span></li>
-      <li><b>답례품 한 가지</b><span>다섯 가지 중에서 고르십니다. <a href="index.html#gift">답례품 보기</a></span></li>
-      <li><b>부고를 보낼 분들</b><span>가족 · 친척 · 지인 연락처 정도면 됩니다.</span></li>
+    <div class="ready-kit">
+    <p class="rk-hint">준비된 항목을 눌러 체크해 보세요</p>
+    <ul class="checklist rk">
+      <li style="--i:1"><label>
+        <input type="checkbox" class="rk-in">
+        <span class="rk-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="7" width="30" height="34" rx="3"/><circle cx="24" cy="20" r="5.5"/><path d="M14 36c1.5-6 5.5-9 10-9s8.5 3 10 9"/></svg><em>1</em></span>
+        <span class="rk-tx"><b>영정에 쓸 사진</b><span>휴대폰 사진도 괜찮습니다.</span></span>
+        <span class="rk-box" aria-hidden="true"></span>
+      </label></li>
+      <li style="--i:2"><label>
+        <input type="checkbox" class="rk-in">
+        <span class="rk-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 18 24 8l17 10"/><path d="M10 18v16M18 18v16M30 18v16M38 18v16"/><path d="M6 38h36"/></svg><em>2</em></span>
+        <span class="rk-tx"><b>조의금 받으실 계좌</b><span>은행 · 계좌번호 · 예금주 (상주 명의)</span></span>
+        <span class="rk-box" aria-hidden="true"></span>
+      </label></li>
+      <li style="--i:3"><label>
+        <input type="checkbox" class="rk-in">
+        <span class="rk-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="19" width="32" height="21" rx="2"/><path d="M6 13h36v6H6zM24 13v27"/><path d="M24 13c-3-6-11-6-10 0M24 13c3-6 11-6 10 0"/></svg><em>3</em></span>
+        <span class="rk-tx"><b>답례품 한 가지</b><span>다섯 가지 중에서 고르십니다. <a href="index.html#gift">답례품 보기</a></span></span>
+        <span class="rk-box" aria-hidden="true"></span>
+      </label></li>
+      <li style="--i:4"><label>
+        <input type="checkbox" class="rk-in">
+        <span class="rk-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="17" cy="17" r="6"/><circle cx="32" cy="19" r="5"/><path d="M6 38c1-7 6-11 11-11s10 4 11 11"/><path d="M27 29c4-1 11 1 13 9"/></svg><em>4</em></span>
+        <span class="rk-tx"><b>부고를 보낼 분들</b><span>가족 · 친척 · 지인 연락처 정도면 됩니다.</span></span>
+        <span class="rk-box" aria-hidden="true"></span>
+      </label></li>
     </ul>
+    <div class="rk-prog" aria-live="polite"><div class="rk-bar"><i></i></div><p class="rk-count">준비된 항목 <b>0</b> / 4</p></div>
+    <a class="btn btn-gold btn-xl rk-cta" href="#apply" data-track="ready_apply">준비가 막막하시면, 무료 상담 신청하기</a>
+    </div>
   </div>
 </section>
 
@@ -198,6 +224,6 @@
   <div class="demo-frame"></div>
 </div>
 
-<script src="script.js?v=12141110" defer></script>
+<script src="script.js?v=12141122" defer></script>
 </body>
 </html>

@@ -894,3 +894,67 @@ br.mb{display:none}
 /* 가족 이용 방법 — '가족께서 하실 일 / 배웅이 하는 일' 제목 밑줄 */
 .role-t{display:inline-block;padding-bottom:8px;margin-bottom:20px;border-bottom:3px solid var(--gold2)}
 .role-us .role-t{border-bottom-color:#b8924a}
+
+/* ===== 가족 이용 방법 — '미리 정해 두시면 좋은 것' 준비 체크리스트 ===== */
+.rk-kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:8px 20px;border-radius:999px;background:#23362f;color:#f3e6c4;font:700 19px/1.3 var(--sans)}
+.rk-kicker span{color:var(--gold3)}
+.ready-kit{max-width:980px;margin:40px auto 0;padding:clamp(22px,3.5vw,40px);border-radius:28px;background:#fffdf7;border:1.5px solid #d9c48f;box-shadow:0 24px 60px rgba(60,45,15,.12);position:relative}
+.ready-kit::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:28px 28px 0 0;background:linear-gradient(90deg,#c9a866,#ecd59e,#c9a866)}
+.rk-hint{margin:6px 0 20px;text-align:center;font-size:19px;color:#7a6a48}
+.rk-hint::before{content:"☝ ";}
+.checklist.rk{max-width:none;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.checklist.rk li{padding:0;border:0;background:none;display:block;opacity:0;transform:translateY(18px)}
+.checklist.rk li::before{content:none}
+.ready-kit.in .checklist.rk li{animation:rkRise .9s calc(var(--i)*.18s) ease-out forwards}
+@keyframes rkRise{to{opacity:1;transform:none}}
+.checklist.rk label{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;height:100%;box-sizing:border-box;padding:24px 22px;border-radius:20px;background:#fff;border:2px solid #e6dcc6;cursor:pointer;transition:border-color .3s,background .3s,box-shadow .3s}
+.checklist.rk label:hover{border-color:#d4b06a}
+.rk-in{position:absolute;opacity:0;width:1px;height:1px}
+.rk-in:focus-visible~.rk-box{outline:3px solid #8a6a2a;outline-offset:3px}
+.rk-ic{position:relative;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#f6eedb;border:2px solid #d4b06a}
+.rk-ic svg{width:42px;height:42px;fill:none;stroke:#8a6a2a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rk-ic em{position:absolute;top:-6px;left:-6px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#23362f;color:#f3e6c4;font:700 16px/1 var(--serif);font-style:normal}
+.rk-tx{display:flex;flex-direction:column;gap:6px;min-width:0}
+.checklist.rk .rk-tx b{font:700 24px/1.35 var(--serif);color:var(--ink)}
+.checklist.rk .rk-tx>span,.checklist.rk .rk-tx>span a{font-size:19px;line-height:1.55;color:#4a4538}
+.checklist.rk .rk-tx a{color:#8a6a2a;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.rk-box{width:40px;height:40px;border-radius:10px;border:2.5px solid #c9a866;background:#fff;position:relative;transition:background .25s,border-color .25s}
+.rk-box::after{content:"";position:absolute;left:12px;top:5px;width:11px;height:20px;border-right:4px solid #fff;border-bottom:4px solid #fff;transform:rotate(45deg) scale(0);transition:transform .25s}
+.rk-in:checked~.rk-box{background:#b8924a;border-color:#b8924a}
+.rk-in:checked~.rk-box::after{transform:rotate(45deg) scale(1)}
+.checklist.rk label:has(.rk-in:checked){border-color:#c9a866;background:#fbf4e2;box-shadow:0 8px 24px rgba(184,146,74,.18)}
+.checklist.rk label:has(.rk-in:checked) .rk-ic{background:#b8924a;border-color:#b8924a}
+.checklist.rk label:has(.rk-in:checked) .rk-ic svg{stroke:#fff}
+.rk-prog{margin:26px auto 0;max-width:560px;text-align:center}
+.rk-bar{height:14px;border-radius:99px;background:#efe6d2;overflow:hidden}
+.rk-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#c9a866,#e6cb8f);transition:width .5s ease}
+.rk-count{margin:12px 0 0;font-size:20px;color:#4a4538}
+.rk-count b{color:#8a6a2a;font-size:24px}
+.rk-prog.done .rk-count{color:#23362f;font-weight:700}
+.rk-cta{display:flex;width:fit-content;margin:26px auto 0}
+@media (max-width:760px){
+  .rk-kicker{font-size:17px;padding:7px 16px}
+  .ready-kit{margin-top:28px;border-radius:22px}
+  .rk-hint{font-size:17.5px}
+  .checklist.rk{grid-template-columns:1fr;gap:12px}
+  .checklist.rk label{gap:14px;padding:18px 16px}
+  .rk-ic{width:60px;height:60px}.rk-ic svg{width:34px;height:34px}
+  .rk-ic em{width:26px;height:26px;font-size:14px}
+  .checklist.rk .rk-tx b{font-size:21px}
+  .checklist.rk .rk-tx>span,.checklist.rk .rk-tx>span a{font-size:17.5px}
+  .rk-box{width:36px;height:36px}.rk-box::after{left:11px;top:4px;width:10px;height:18px}
+  .rk-cta{width:100%;justify-content:center;font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.checklist.rk li{opacity:1;transform:none;animation:none!important}}
+.rk-hint::before{content:none}
+@media (max-width:760px){
+  .ready-kit{padding:22px 14px 26px}
+  .checklist.rk label{grid-template-columns:auto 1fr;gap:14px;padding:18px 14px 18px 14px;align-items:start}
+  .rk-ic{width:54px;height:54px;margin-top:2px}.rk-ic svg{width:30px;height:30px}
+  .rk-ic em{width:24px;height:24px;font-size:13px;top:-5px;left:-5px}
+  .rk-tx{padding-right:44px}
+  .rk-box{position:absolute;top:16px;right:14px;width:34px;height:34px}
+  .rk-box::after{left:10px;top:4px;width:9px;height:17px}
+  .checklist.rk .rk-tx b{font-size:21px}
+  .rk-cta{font-size:17px;padding-left:14px;padding-right:14px}
+}

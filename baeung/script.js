@@ -157,3 +157,15 @@ const CONFIG = {
     v.addEventListener('play',function(){fr.classList.add('playing');});
   });
 })();
+
+/* 준비 체크리스트: 나타나기 + 체크 진행률 */
+(function(){
+  var kit=document.querySelector('.ready-kit');if(!kit)return;
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){kit.classList.add('in');io.disconnect();}});},{threshold:.2});io.observe(kit);}else kit.classList.add('in');
+  var ins=kit.querySelectorAll('.rk-in'),bar=kit.querySelector('.rk-bar i'),prog=kit.querySelector('.rk-prog'),cnt=kit.querySelector('.rk-count');
+  function upd(){var n=0;ins.forEach(function(i){if(i.checked)n++;});bar.style.width=(n/ins.length*100)+'%';
+    if(n===ins.length){prog.classList.add('done');cnt.innerHTML='모두 준비되셨습니다. 상담 때 확인만 하시면 됩니다.';}
+    else{prog.classList.remove('done');cnt.innerHTML='준비된 항목 <b>'+n+'</b> / '+ins.length;}}
+  ins.forEach(function(i){i.addEventListener('change',upd);});
+  kit.querySelectorAll('.rk-tx a').forEach(function(a){a.addEventListener('click',function(e){e.stopPropagation();});});
+})();
