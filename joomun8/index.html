@@ -2701,6 +2701,8 @@ if(E.indoorRearLimit!==undefined){
   const follow={heading:Math.PI,back:1.35,up:1.64,targetAhead:2.25,targetHeight:1.22,
     indoorRearLimit:6.65,fov:L.clientWidth<560?64:56};
   vt(follow,true);
+  // 조객록(왼쪽)에서 먼저 가운데 통로로 나온 뒤, 제단까지 똑바로 걸어감
+  if(Math.abs(Y.position.x-Zs.x)>.3)await Ut(Y,Zs.x,Math.min(Y.position.z,4.35),Po);
   await Ut(Y,Zs.x,Zs.z,Po);
   vt("incense");
 },At.incense=async function(){
