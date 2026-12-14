@@ -891,3 +891,6 @@ br.mb{display:none}
 }
 @media (prefers-reduced-motion:reduce){.vg-line{stroke-dashoffset:0;animation:none}.vg-head{opacity:1;animation:none}.vg-arrow,.vplay span{animation:none}}
 @media (min-width:901px){.vg-arrow{width:56px;height:64px;stroke-width:2.6}.vguide .vg-a{font-size:20px}.vguide .vg-b{font-size:25px}}
+/* 가족 이용 방법 — '가족께서 하실 일 / 배웅이 하는 일' 제목 밑줄 */
+.role-t{display:inline-block;padding-bottom:8px;margin-bottom:20px;border-bottom:3px solid var(--gold2)}
+.role-us .role-t{border-bottom-color:#b8924a}
