@@ -3,8 +3,8 @@ const CONFIG = {
   phone: '',            // 배웅 대표전화 예: '1588-0000'
   kakao: '',            // 카카오톡 채널 주소 예: 'https://pf.kakao.com/_xxxx'
   email: '',
-  ceo: '',              // 대표자명
-  address: '',          // 사업장 주소
+  ceo: '이정록',         // 대표자명
+  address: '광주광역시 서구 천변좌로 260, 2층',  // 사업장 주소 (사업자등록증명 기준)
   ecommerce: '',        // 통신판매업 신고번호
   retention: '',        // 개인정보 보관 기간 예: '발인 후 6개월'
   callback: '',         // 사전신청 후 연락 시간 예: '1시간'
