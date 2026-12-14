@@ -215,7 +215,7 @@ button.pay-toss,button.pay-kakao,button.pay-copy{display:block;width:100%;min-he
 button.pay-toss{background:#0064ff!important;color:#fff!important;border:0!important}
 button.pay-kakao{background:#fee500!important;color:#191919!important;border:0!important}
 button.pay-copy{background:#f3ede0!important;color:#1d1c19!important;border:0!important}
-.pay-code{margin:4px 0 12px;padding:14px 16px;border-radius:12px;background:#3a3222;border:2px solid #d4b06a;text-align:center;display:grid;gap:4px}.pay-code span{font-size:15px;color:#e8d9b8}.pay-code b{font-size:28px;letter-spacing:.04em;color:#ffd98e}.pay-code small{font-size:14px;color:#cdbf9f;word-break:keep-all}.pay-done{min-height:60px!important;font-size:19px!important}.pay-done-glow{animation:payBlink 1.1s ease-in-out infinite;position:relative}@keyframes payBlink{0%,100%{filter:brightness(1);box-shadow:0 0 0 0 rgba(255,217,142,.85)}50%{filter:brightness(1.18);box-shadow:0 0 0 12px rgba(255,217,142,0);background:#f3d58c}}.pay-back{font-size:17px!important;font-weight:700;color:#ffd98e!important}#closing #memorial-bgm-toggle{display:none!important}#hall-exit{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0 6px}.hall-exit-btn{min-width:260px;min-height:62px;padding:0 30px;border-radius:14px;border:0;background:linear-gradient(145deg,#ecd59e,#c9a866);color:#1a1d18;font-size:21px;font-weight:800;cursor:pointer}.hall-exit-note{margin:0;font-size:16px;color:#cfc6b3}#closing #again{margin-top:30px!important;min-height:44px;padding:0 18px;font-size:16px;opacity:.85;background:transparent;border:1px solid #5b564a}.pay-demo{font-size:14px;color:#bfb39b;text-align:center;margin:2px 0 10px}
+.pay-code{margin:4px 0 12px;padding:14px 16px;border-radius:12px;background:#3a3222;border:2px solid #d4b06a;text-align:center;display:grid;gap:4px}.pay-code span{font-size:15px;color:#e8d9b8}.pay-code b{font-size:28px;letter-spacing:.04em;color:#ffd98e}.pay-code small{font-size:14px;color:#cdbf9f;word-break:keep-all}.pay-done{min-height:60px!important;font-size:19px!important}.pay-done-glow{animation:payBlink 1.1s ease-in-out infinite;position:relative}@keyframes payBlink{0%,100%{filter:brightness(1);box-shadow:0 0 0 0 rgba(255,217,142,.85)}50%{filter:brightness(1.18);box-shadow:0 0 0 12px rgba(255,217,142,0);background:#f3d58c}}.pay-back{font-size:17px!important;font-weight:700;color:#ffd98e!important}#visit-dialog[data-theme=gift]{border:2px solid #c9a866;border-top:8px solid #c9a866}.gf-head{display:grid;gap:4px;padding:16px;border-radius:12px;background:#3a3222;border:1px solid #d4b06a;text-align:center}.gf-head span{font-size:16px;color:#e8d9b8}.gf-head b{font-size:28px;color:#ffd98e;letter-spacing:.03em}#visit-dialog-body .gf-head p{font-size:16px;color:#f0e2c2;margin:0}#visit-dialog[data-theme=wreath]{background:#18212b;border:2px solid #8fb0d0;border-top:8px solid #8fb0d0}#visit-dialog[data-theme=wreath] #visit-title{color:#dbe8f5}.wr-head{display:grid;gap:4px;padding:16px;border-radius:12px;background:#22344a;border:1px solid #8fb0d0;text-align:center}.wr-head span{font-size:16px;color:#c3d4e6}.wr-head b{font-size:24px;line-height:1.35;color:#ffffff;word-break:keep-all}#visit-dialog-body .wr-warn{font-size:17px;font-weight:700;color:#ffe08a;line-height:1.55;word-break:keep-all}.wr-acct{background:#1f2c3a!important;border-color:#56708c!important}.wr-acct .pay-row{color:#c3d4e6}.wr-acct .pay-row.pay-amt b{color:#ffffff}#visit-dialog button.wr-done{background:#cfe0f2!important;color:#13202d!important;border:0!important}.wr-glow{animation:wrBlink 1.1s ease-in-out infinite}@keyframes wrBlink{0%,100%{filter:brightness(1);box-shadow:0 0 0 0 rgba(207,224,242,.85)}50%{filter:brightness(1.15);box-shadow:0 0 0 12px rgba(207,224,242,0)}}#closing #memorial-bgm-toggle{display:none!important}#hall-exit{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0 6px}.hall-exit-btn{min-width:260px;min-height:62px;padding:0 30px;border-radius:14px;border:0;background:linear-gradient(145deg,#ecd59e,#c9a866);color:#1a1d18;font-size:21px;font-weight:800;cursor:pointer}.hall-exit-note{margin:0;font-size:16px;color:#cfc6b3}#closing #again{margin-top:30px!important;min-height:44px;padding:0 18px;font-size:16px;opacity:.85;background:transparent;border:1px solid #5b564a}.pay-demo{font-size:14px;color:#bfb39b;text-align:center;margin:2px 0 10px}
 .book-payment .book-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .book-payment .book-presets button{padding:6px 2px;font-size:13px}
 .book-payment .book-presets button[aria-pressed=true]{border-color:#d4b783;color:#ffe1a7;background:#393629}
@@ -1313,7 +1313,7 @@ window.__patchHall = function(hall, X){
     const memorialDetails=[...lobbyMemorial.querySelectorAll('dl div')].map(row=>
       [row.querySelector('dt').textContent,row.querySelector('dd').textContent]);
     const lobbyPhoto=$('lobby-memorial-photo');
-    const storeKey = 'bitgoeul-exhibition-v3';
+    const storeKey = 'baeung-hall-'+(window.__HALL.code||'x');
     let saved = {orders:[],messages:[],visits:0};
     try { const data = JSON.parse(localStorage.getItem(storeKey)); if (data && Array.isArray(data.orders) && Array.isArray(data.messages)) saved = data; } catch {}
     function save() { try { localStorage.setItem(storeKey,JSON.stringify(saved)); return true; } catch { return false; } }
@@ -1333,7 +1333,7 @@ window.__patchHall = function(hall, X){
       return b;
     }
     function modal(title, build, onClose=null) {
-      body.replaceChildren();
+      body.replaceChildren();dialog.removeAttribute('data-theme');
       element('h2',title,body,{id:'visit-title'});
       dialog.onclose=onClose;
       build(body);
@@ -2024,8 +2024,8 @@ window.__patchHall = function(hall, X){
       }
     }
     const products={
-      wreath:{label:'온라인 근조화환',price:4800,photo:'wreath_photo.png',zone:'빈소 앞 화환 복도',max:6},
-      basket:{label:'온라인 꽃바구니',price:9800,photo:'basket_photo.png',zone:'빈소 제단 옆',max:4}
+      wreath:{label:'온라인 근조화환',price:((window.__HALL.wreath||{}).wreathPrice||0),photo:'wreath_photo.png',zone:'빈소 앞 화환 복도',max:6},
+      basket:{label:'온라인 꽃바구니',price:((window.__HALL.wreath||{}).basketPrice||0),photo:'basket_photo.png',zone:'빈소 제단 옆',max:4}
     };
     const won=value=>value.toLocaleString('ko-KR')+'원';
     function slot(item,index) {
@@ -2066,9 +2066,9 @@ window.__patchHall = function(hall, X){
       addFlowerLabel(object,order);
       if(!preview)orderNodes.set(order.id,object);
     }
-    display({kind:'wreath',slot:4,sender:'○○주식회사 이○○',message:'함께한 시간을 오래 기억하겠습니다'},true);
+    
 
-    for(const order of saved.orders) if(products[order.kind]) display(order);
+    window.__allOrders=[];{const sv=(window.__HALL.flowers||[]),ids=new Set(sv.map(o=>o.id)),cnt={wreath:0,basket:0};for(const o of sv.concat(saved.orders.filter(o=>!ids.has(o.id)))){if(!products[o.kind])continue;o.slot=cnt[o.kind]++;o.place=slot(o.kind,o.slot).place;window.__allOrders.push(o);display(o);}}
     for(const [kind,x,z] of []){
       const sender=kind==='wreath'?'배웅 대표이사 이○○':'○○병원 원장 엄○○';
       const prop=kind==='basket'?X.basket(sender,.9):X.wreath(sender);
@@ -2097,13 +2097,14 @@ window.__patchHall = function(hall, X){
       element('h3',order.sender,p);element('p',order.message,p);
     }
     function showRibbon(order){
-      modal('리본 보기 · 예시',p=>{
+      modal('리본 보기',p=>{
         details(p,order);
         button(order.kind==='wreath'?'내 이름으로 근조화환 올리기':'내 이름으로 꽃바구니 올리기',p,()=>checkout(order.kind),true);
         button('닫기',p,close);
       });
     }
     function store(onExit=null, showTransfer=false){
+      if(!((window.__HALL.wreath||{}).ready)){modal('근조화환 · 꽃바구니',p=>{element('p','온라인 근조화환과 꽃바구니는 준비하고 있습니다. 곧 이곳에서 보내실 수 있습니다.',p);button(onExit?'다음 단계로':'닫기',p,()=>{close();onExit&&onExit();},true);});return;}
       modal('추모의 꽃을 올립니다',p=>{
         if(onExit)element('p','헌화에 이어, 이름을 새긴 꽃으로 마음을 오래 남겨 보세요.',p,{className:'visit-caption fx-note'});
         else element('p','화환이나 꽃바구니를 골라 빈소에 추모의 마음을 전하세요.',p,{className:'visit-caption'});
@@ -2122,16 +2123,16 @@ window.__patchHall = function(hall, X){
     function checkout(kind,onExit=null){
       const product=products[kind];
       modal(product.label+' 보내기',p=>{
-        const taken=saved.orders.filter(order=>order.kind===kind).length;
+        const taken=window.__allOrders.filter(order=>order.kind===kind).length;
         const full=taken>=product.max, q=slot(kind,taken);
         const form=element('form','',p,{noValidate:true});
-        const name=element('input','',element('label','보내는 분',form),{required:true,maxLength:18,placeholder:'성함 또는 단체명'});
+        const name=element('input','',element('label','보내는 분 (리본에 적힐 이름)',form),{required:true,maxLength:18,placeholder:'성함 또는 단체명'});if(window.__guestName)name.value=window.__guestName;
         const preset=element('select','',element('label','리본 문구',form));
         for(const line of ['삼가 고인의 명복을 빕니다','삼가 조의를 표합니다','유가족께 깊은 위로를 전합니다','함께한 시간을 오래 기억하겠습니다','직접 작성']) element('option',line,preset);
         const custom=element('input','',form,{hidden:true,maxLength:30,placeholder:'리본 문구를 입력해 주세요'});
         /* 결제 전 확인 */
         const box=element('section','',form,{className:'fx-box'});
-        element('strong','결제 전 확인',box,{className:'fx-title'});
+        element('strong','보내기 전 확인',box,{className:'fx-title'});
         const stage=element('div','',box,{className:'fx-stage'});
         element('span','',stage,{className:'fx-bar'});
         const pair=element('div','',stage,{className:'fx-pair'});
@@ -2140,7 +2141,7 @@ window.__patchHall = function(hall, X){
         const dl=element('dl','',box,{className:'fx-rows'});
         const row=(k,v)=>{const d=element('div','',dl);element('dt',k,d);return element('dd',v,d);};
         const nameOut=row('보내는 분','');
-        row('유가족 확인','유가족 화면에서 보내신 분과 문구를 확인하실 수 있습니다');
+        row('전시','빈소를 찾는 모든 조문객에게 보입니다');
         row('전시 위치',full?'추모 꽃 목록에 이름으로 등록':q.place);
         const map=element('div','',box,{className:'fx-map'});
         map.innerHTML=miniMap(kind,taken,full);
@@ -2158,7 +2159,7 @@ window.__patchHall = function(hall, X){
         preset.onchange=()=>{custom.hidden=preset.selectedIndex!==4;custom.required=!custom.hidden;sync();};
         sync();
         function openCheckout(){
-          const count=saved.orders.filter(x=>x.kind===kind).length;
+          const count=window.__allOrders.filter(x=>x.kind===kind).length;
           const sender=name.value.trim(), message=custom.hidden?preset.value:custom.value.trim();
           if(!sender){note.textContent='보내는 분의 성함 또는 단체명을 입력해 주세요.';name.focus();return;}
           if(!message){note.textContent='리본 문구를 입력해 주세요.';custom.focus();return;}
@@ -2185,22 +2186,49 @@ window.__patchHall = function(hall, X){
       return '<svg viewBox="0 -14 300 154" role="img" aria-label="전시 위치 안내도">'+room+dots.join('')+'</svg>';
     }
     function confirmOrder(order,onExit) {
-      modal('가상 PG 결제 확인',p=>{
-        element('p','실제 결제수단이나 계좌 정보를 입력하지 않습니다.',p);
-        element('p',products[order.kind].label+' · '+won(products[order.kind].price)+' · 디지털 전시 상품',p);
-        element('p',order.sender+' · '+order.message,p);
-        button('가상 결제 승인',p,()=>{
-          if(saved.orders.some(item=>item.id===order.id))return;
-          saved.orders.push(order);const persisted=save();display(order);receipt(order,onExit,persisted);
+      const W=window.__HALL.wreath, P=products[order.kind], amt=P.price, acct=W.bank+' '+W.accountNo;
+      let method='계좌',sentTried=false;
+      modal(P.label+' 대금 보내기',p=>{
+        dialog.dataset.theme='wreath';
+        const hd=element('div','',p,{className:'wr-head'});
+        element('span','받는 곳',hd);element('b','화환 대금 · '+W.payee,hd);
+        element('p','이 돈은 상주께 드리는 조의금이 아닙니다. 화환 대금으로 '+W.payee+' 계좌에 입금됩니다.',p,{className:'wr-warn'});
+        const box=element('div','',p,{className:'pay-acct wr-acct'});
+        const row=(k,v,cls)=>{const r=element('div','',box,{className:'pay-row'+(cls?' '+cls:'')});element('span',k,r);element('b',v,r);};
+        row('상품',P.label);row('리본',order.sender);row('예금주',W.holder);row('계좌',acct);row('보낼 금액',won(amt),'pay-amt');
+        const status=element('p','',p,{className:'pay-status',role:'status'});
+        function copyAcct(silent){
+          const done=()=>{if(!silent)status.textContent='계좌번호를 복사했습니다. 은행 앱에서 붙여 넣어 보내 주세요.';};
+          try{navigator.clipboard.writeText(acct).then(done,()=>{status.textContent='계좌: '+acct;});}catch(e){status.textContent='계좌: '+acct;}
+        }
+        const toss=button('토스로 보내기',p,()=>{method='토스';sentTried=true;copyAcct(true);
+          location.href='supertoss://send?amount='+amt+'&bank='+encodeURIComponent(W.bank)+'&accountNo='+encodeURIComponent(W.accountNo.replace(/[^0-9]/g,''));
+          status.textContent='토스 앱이 열리지 않으면, 계좌번호가 복사되어 있으니 은행 앱에 붙여 넣어 보내 주세요.';});
+        toss.classList.add('pay-toss');
+        if(W.kakaoLink){const kakao=button('카카오페이로 보내기',p,()=>{method='카카오페이';sentTried=true;location.href=W.kakaoLink;
+          status.textContent='카카오페이가 열리지 않으면 [계좌번호 복사]를 눌러 은행 앱으로 보내 주세요.';});kakao.classList.add('pay-kakao');}
+        const copy=button('계좌번호 복사',p,()=>copyAcct(false));copy.classList.add('pay-copy');
+        const doneBtn=button('입금을 마쳤습니다 · 화환 올리기',p,async e=>{
+          const b=e.currentTarget;b.disabled=true;b.textContent='기록하는 중…';
+          const r=await window.__hallPost({action:'wreath',hall:window.__HALL.hallLabel,deceased:window.__HALL.deceased,kind:order.kind,sender:order.sender,message:order.message,payer:window.__guestName||order.sender,method});
+          if(!r||!r.ok){b.disabled=false;b.textContent='입금을 마쳤습니다 · 화환 올리기';status.textContent='기록이 저장되지 않았습니다. 인터넷 연결을 확인하고 한 번 더 눌러 주세요. 계속 안 되면 1533-9459로 연락 주세요.';return;}
+          order.id=r.id;
+          if(!saved.orders.some(x=>x.id===order.id)){saved.orders.push(order);window.__allOrders.push(order);}
+          const persisted=save();display(order);receipt(order,onExit,persisted);
         },true);
-        button('취소',p,()=>checkout(order.kind,onExit));
+        doneBtn.classList.add('pay-done','wr-done');
+        const onBack=()=>{if(document.visibilityState!=='visible'||!sentTried||!doneBtn.isConnected)return;
+          status.textContent='보내셨으면 아래 [입금을 마쳤습니다] 버튼을 눌러 주세요.';status.classList.add('pay-back');
+          doneBtn.classList.add('wr-glow');setTimeout(()=>doneBtn.scrollIntoView({block:'center',behavior:'smooth'}),250);};
+        document.addEventListener('visibilitychange',onBack);window.addEventListener('pageshow',onBack);
+        button('리본 수정',p,()=>checkout(order.kind,onExit));
       },onExit);
     }
     function receipt(order,onExit=null,persisted=true){
       const listed=order.slot>=products[order.kind].max;
       modal(listed?'추모 꽃 전시 목록에 등록되었습니다':'꽃이 전시되었습니다',p=>{
         details(p,order);
-        element('p',persisted?'가상 결제 완료 · 전시 완료 · 이 기기의 가족 기록에 추가됨':'가상 전시 완료 · 브라우저 설정으로 재방문 저장이 제한됩니다.',p);
+        element('p','빈소에 올려 드렸습니다. 배웅에서 입금을 확인합니다. 입금이 확인되지 않으면 내려질 수 있습니다.',p);
         button('내 꽃 위치 보기',p,()=>{
           detailsView(order,onExit);
         },true);
@@ -2249,7 +2277,7 @@ window.__patchHall = function(hall, X){
       if(nameLabel)nameLabel.textContent='조문객 성함과 고인과의 관계를 입력해 주세요';
       const fields=element('div','',panel,{className:'book-identity'});
       nameField.before(fields);
-      nameField.placeholder='성함 (예: 홍길동)';
+      nameField.placeholder='성함 (예: 홍길동)';nameField.addEventListener('input',()=>{window.__guestName=nameField.value.trim();});
       nameField.setAttribute('aria-label','성함');
       nameField.autocomplete='name';
       nameField.enterKeyHint='next';
@@ -2356,13 +2384,13 @@ window.__patchHall = function(hall, X){
         const who=String(author).split(' / '),payName=who[0].trim(),payRel=(who[1]||'').trim();
         const PCODE=payName;let method='계좌',sentTried=false;
         modal('조의금 보내기',p=>{
+          dialog.dataset.theme='gift';const hd=element('div','',p,{className:'gf-head'});element('span','받는 분',hd);element('b','상주 '+A.holder,hd);element('p','조의금은 배웅을 거치지 않고 상주 계좌로 바로 갑니다.',hd);
           const box=element('div','',p,{className:'pay-acct'});
           const row=(k,v,cls)=>{const r=element('div','',box,{className:'pay-row'+(cls?' '+cls:'')});element('span',k,r);element('b',v,r);};
-          row('받는 분','상주 '+A.holder);
           row('계좌',acct);
           row('보낼 금액',won(value),'pay-amt');
 
-          element('p','조의금은 배웅을 거치지 않고 상주 계좌로 바로 갑니다. 수수료가 없습니다.',p,{className:'pay-note'});
+          element('p','수수료가 없습니다.',p,{className:'pay-note'});
           const status=element('p','',p,{className:'pay-status',role:'status'});
           const toss=button('토스로 보내기',p,()=>{
             if(A.demo){status.textContent='실제 조문관에서는 이 버튼을 누르면 토스 앱이 열리고, 상주 계좌와 '+won(value)+'이 입력된 송금 화면으로 이동합니다.';return;}
@@ -2393,7 +2421,7 @@ window.__patchHall = function(hall, X){
       continueButton.onclick=()=>verify(0);
       sync();
     };
-    window.__visitHeart=(next)=>{modal('근조화환 · 꽃바구니',p=>{element('p','온라인 근조화환과 꽃바구니는 결제 연결을 준비하고 있습니다. 곧 이곳에서 보내실 수 있습니다.',p);button('다음 단계로',p,()=>{close();next();},true);});};
+    window.__visitHeart=(next)=>{store(next,true);};
     window.__visitMessage=(name,message)=>{
       const text=message.trim();if(!text)return;
       saved.messages.push({author:name||'익명의 조문객',text});save();
@@ -2480,7 +2508,7 @@ window.__patchHall = function(hall, X){
     const loungeBtn=button('휴게실',tools,()=>lounge('커피 라운지'));loungeBtn.remove();
     const peopleBtn=button('참석자',tools,participants);peopleBtn.remove();
     const giftBtn=button('추모의 꽃 올리기',tools,()=>store());
-    const ribbonBtn=button('복도 리본 보기',tools,()=>showRibbon({kind:'wreath',sender:'○○주식회사 이○○',message:'함께한 시간을 오래 기억하겠습니다'}));
+    const ribbonBtn=button('복도 리본 보기',tools,()=>{});ribbonBtn.remove();
     button('내 꽃',tools,orders);
     const recordBtn=button('가족 기록',tools,receiptRecord);recordBtn.remove();
     const waitBtn=button('대기 체험',tools,()=>{
