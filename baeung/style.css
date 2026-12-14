@@ -1000,3 +1000,18 @@ br.mb{display:none}
 }
 @media (prefers-reduced-motion:reduce){.fee .fee-free,.fee .fee-gift,.fee .fee-trust{opacity:1;transform:none;animation:none!important}.fee .ff-val{animation:none!important}.fee .fee-trust strong{background-size:100% 2px;transition:none}}
 .fee-trust strong{white-space:nowrap}
+
+/* 체크리스트 행동 유도 — 손가락 탭 + 첫 체크 칸 숨쉬는 빛 (한 번 누르면 멈춤) */
+.rk-hint{display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;margin:4px auto 22px;padding:10px 22px 10px 16px;border-radius:999px;background:#23362f;color:#f3e6c4;font-size:20px;font-weight:700;box-shadow:0 8px 22px rgba(35,54,47,.25)}
+.rk-tap{position:relative;width:34px;height:34px;flex:none}
+.rk-tap svg{position:relative;z-index:1;width:34px;height:34px;fill:#f3e6c4;stroke:#23362f;stroke-width:1.4;stroke-linejoin:round;animation:rkTap 2.2s ease-in-out infinite}
+.rk-tap i{position:absolute;left:9px;top:2px;width:16px;height:16px;border-radius:50%;border:2px solid var(--gold3);opacity:0;animation:rkRipple 2.2s ease-out infinite}
+@keyframes rkTap{0%,55%,100%{transform:translate(0,0)}25%{transform:translate(0,4px) scale(.94)}}
+@keyframes rkRipple{0%,20%{opacity:0;transform:scale(.4)}28%{opacity:.9}60%,100%{opacity:0;transform:scale(1.9)}}
+.ready-kit:not(.touched) .checklist.rk li:first-child .rk-box{animation:rkBoxGlow 2.2s ease-in-out infinite}
+.ready-kit:not(.touched) .checklist.rk li:first-child label{border-color:#d4b06a}
+@keyframes rkBoxGlow{0%,100%{box-shadow:0 0 0 0 rgba(212,176,106,.0)}50%{box-shadow:0 0 0 8px rgba(212,176,106,.35)}}
+.ready-kit.touched .rk-tap svg,.ready-kit.touched .rk-tap i{animation:none}
+.ready-kit.touched .rk-tap i{opacity:0}
+@media (max-width:760px){.rk-hint{font-size:17.5px;padding:9px 18px 9px 12px;gap:10px}.rk-tap,.rk-tap svg{width:30px;height:30px}}
+@media (prefers-reduced-motion:reduce){.rk-tap svg,.rk-tap i,.ready-kit .rk-box{animation:none!important}}

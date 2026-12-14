@@ -174,3 +174,4 @@ const CONFIG = {
 (function(){var f=document.querySelector('.fee');if(!f)return;
   if(!('IntersectionObserver' in window)){f.classList.add('in');return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){f.classList.add('in');io.disconnect();}});},{threshold:.25});io.observe(f);})();
+(function(){var k=document.querySelector('.ready-kit');if(!k)return;k.addEventListener('change',function(){k.classList.add('touched');});})();
