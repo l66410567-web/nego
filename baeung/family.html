@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:wght@500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=12141122">
+<link rel="stylesheet" href="style.css?v=12141129">
 <!-- 분석 도구 자리: GA4 〔측정 ID〕 / Microsoft Clarity 〔프로젝트 ID〕 — script.js의 CONFIG에 넣으면 자동으로 켜집니다 -->
 </head>
 <body>
@@ -139,14 +139,20 @@
   </div>
 </section>
 
-<section class="sec dark" aria-labelledby="fee-h">
-  <div class="wrap narrow center">
+<section class="sec dark fee" aria-labelledby="fee-h">
+  <div class="wrap center">
     <h2 id="fee-h" class="big">비용은 <u>답례품만</u></h2>
-    <div class="price price-dark">
-      <div class="pr pr-free"><span>온라인 조문관 개설 · 이용</span><b>무료</b></div>
-      <div class="pr"><span>답례품 <small>약 2만원 상당 · 조의하신 분 수만큼 · 발인 후 명단 확인 뒤 정산</small></span><b>가족 부담</b></div>
+    <div class="fee-cards">
+      <div class="fee-free"><span class="ff-label">온라인 조문관 개설 · 이용</span><b class="ff-val">무료</b></div>
+      <div class="fee-gift">
+        <div class="fg-head"><span class="fg-label">답례품</span><b class="fg-val">가족 부담</b></div>
+        <ul class="fg-list"><li>약 2만원 상당</li><li>조의하신 분 수만큼</li><li>발인 후 명단 확인 뒤 정산</li></ul>
+      </div>
     </div>
-    <p class="lead-light">답례품은 같은 품질의 시중 상품보다 저렴하게 공급합니다.<br>조의금은 상주 계좌로 바로 가며, 배웅은 수수료를 떼지 않습니다.</p>
+    <div class="fee-trust">
+      <p><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 7v8c0 7 4.7 12 11 14 6.3-2 11-7 11-14V7z"/><path d="m11 16 3.5 3.5L21.5 12"/></svg><span>답례품은 같은 품질의 <strong>시중 상품보다 저렴하게</strong> 공급합니다.</span></p>
+      <p><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5"/><path d="m10.5 16.5 4 4 7.5-8.5"/></svg><span>조의금은 <strong>상주 계좌로 바로</strong> 가며, 배웅은 <strong>수수료를 떼지 않습니다.</strong></span></p>
+    </div>
   </div>
 </section>
 
@@ -224,6 +230,6 @@
   <div class="demo-frame"></div>
 </div>
 
-<script src="script.js?v=12141122" defer></script>
+<script src="script.js?v=12141129" defer></script>
 </body>
 </html>

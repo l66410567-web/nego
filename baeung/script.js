@@ -169,3 +169,8 @@ const CONFIG = {
   ins.forEach(function(i){i.addEventListener('change',upd);});
   kit.querySelectorAll('.rk-tx a').forEach(function(a){a.addEventListener('click',function(e){e.stopPropagation();});});
 })();
+
+/* 비용 섹션 등장 연출 */
+(function(){var f=document.querySelector('.fee');if(!f)return;
+  if(!('IntersectionObserver' in window)){f.classList.add('in');return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){f.classList.add('in');io.disconnect();}});},{threshold:.25});io.observe(f);})();

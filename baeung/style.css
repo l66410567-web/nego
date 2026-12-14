@@ -958,3 +958,45 @@ br.mb{display:none}
   .checklist.rk .rk-tx b{font-size:21px}
   .rk-cta{font-size:17px;padding-left:14px;padding-right:14px}
 }
+
+/* ===== 가족 이용 방법 — '비용은 답례품만' ===== */
+.fee-cards{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;max-width:1000px;margin:clamp(36px,5vw,52px) auto 0;text-align:left}
+.fee-free{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:40px 28px;border-radius:26px;text-align:center;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(212,176,106,.22),rgba(212,176,106,0) 60%),#1b1f1a;border:1.5px solid #c9a866;box-shadow:0 0 0 1px rgba(212,176,106,.15),0 0 40px rgba(212,176,106,.16),0 24px 50px rgba(0,0,0,.35)}
+.ff-label{font-size:22px;font-weight:700;color:#efe6d2}
+.ff-val{font:800 60px/1.15 var(--serif);color:var(--gold3);letter-spacing:.04em;text-shadow:0 0 0 rgba(230,203,143,0)}
+.fee-gift{padding:30px 30px 28px;border-radius:26px;background:#232823;border:1px solid #4a4a3c}
+.fg-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #45463a}
+.fg-label{font:700 24px/1.3 var(--serif);color:#fffaf0}
+.fg-val{font:700 26px/1.3 var(--serif);color:#e6cb8f;white-space:nowrap}
+.fg-list{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.fg-list li{position:relative;padding-left:32px;font-size:20px;line-height:1.5;color:#e9dfca}
+.fg-list li::before{content:"";position:absolute;left:4px;top:.42em;width:12px;height:7px;border-left:2.5px solid var(--gold2);border-bottom:2.5px solid var(--gold2);transform:rotate(-45deg)}
+.fee-trust{max-width:1000px;margin:24px auto 0;padding:26px 32px;border-radius:22px;border:1.5px solid rgba(212,176,106,.75);background:rgba(212,176,106,.06);display:grid;gap:16px;text-align:left}
+.fee-trust p{margin:0;display:flex;align-items:flex-start;gap:14px;font-size:21px;line-height:1.6;color:#efe6d2;word-break:keep-all}
+.fee-trust svg{flex:none;width:32px;height:32px;margin-top:1px;fill:none;stroke:var(--gold2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fee-trust strong{color:var(--gold3);font-weight:800;background:linear-gradient(var(--gold2),var(--gold2)) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size 1.4s ease-out}
+/* 등장 연출 */
+.fee .fee-free,.fee .fee-gift,.fee .fee-trust{opacity:0;transform:translateY(18px)}
+.fee.in .fee-free{animation:feeUp 1s .1s ease-out forwards}
+.fee.in .fee-gift{animation:feeUp 1s .45s ease-out forwards}
+.fee.in .fee-trust{animation:feeUp 1s .85s ease-out forwards}
+.fee.in .ff-val{animation:feeGlow 2.6s 1s ease-in-out 1}
+.fee.in .fee-trust strong{background-size:100% 2px;transition-delay:1.8s}
+.fee.in .fee-trust p:last-child strong{transition-delay:2.3s}
+@keyframes feeUp{to{opacity:1;transform:none}}
+@keyframes feeGlow{0%,100%{text-shadow:0 0 0 rgba(230,203,143,0)}45%{text-shadow:0 0 26px rgba(230,203,143,.65)}}
+@media (max-width:760px){
+  .fee-cards{grid-template-columns:1fr;gap:14px}
+  .fee-free{padding:30px 20px}
+  .ff-label{font-size:20px}
+  .ff-val{font-size:50px}
+  .fee-gift{padding:24px 20px 22px}
+  .fg-label{font-size:22px}.fg-val{font-size:23px}
+  .fg-list li{font-size:19px}
+  .fee-trust{padding:22px 18px;margin-top:16px}
+  .fee-trust p{font-size:19px;gap:12px}
+  .fee-trust svg{width:28px;height:28px}
+}
+@media (prefers-reduced-motion:reduce){.fee .fee-free,.fee .fee-gift,.fee .fee-trust{opacity:1;transform:none;animation:none!important}.fee .ff-val{animation:none!important}.fee .fee-trust strong{background-size:100% 2px;transition:none}}
+.fee-trust strong{white-space:nowrap}
