@@ -169,6 +169,19 @@ body{background:#101411}
 <style>
 .book-payment{display:grid;gap:7px;border-top:1px solid #625744;padding-top:10px;color:#f0e8d8}
 .book-payment strong{font-size:15px}
+.pay-acct{display:grid;gap:8px;margin:4px 0 10px;padding:14px 16px;border-radius:12px;background:#2a2822;border:1px solid #6b5c3e}
+.pay-row{display:flex;justify-content:space-between;gap:12px;font-size:16px;color:#d8ccb4}
+.pay-row span{flex:none;white-space:nowrap}
+.pay-row b{color:#fff6e2;font-size:17px;text-align:right;word-break:keep-all}
+.pay-row.pay-amt b{color:#ffd98e;font-size:21px}
+.pay-note{font-size:15px;color:#e8d9b8;margin:0 0 10px}
+.pay-status{font-size:15px;line-height:1.55;color:#ffe1a7;min-height:0;margin:0 0 6px}
+.pay-status:empty{display:none}
+button.pay-toss,button.pay-kakao,button.pay-copy{display:block;width:100%;min-height:54px;margin:0 0 8px;border-radius:12px!important;font-size:18px!important;font-weight:800!important}
+button.pay-toss{background:#0064ff!important;color:#fff!important;border:0!important}
+button.pay-kakao{background:#fee500!important;color:#191919!important;border:0!important}
+button.pay-copy{background:#f3ede0!important;color:#1d1c19!important;border:0!important}
+.pay-demo{font-size:14px;color:#bfb39b;text-align:center;margin:2px 0 10px}
 .book-payment .book-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .book-payment .book-presets button{padding:6px 2px;font-size:13px}
 .book-payment .book-presets button[aria-pressed=true]{border-color:#d4b783;color:#ffe1a7;background:#393629}
@@ -1258,6 +1271,9 @@ window.__patchHall = function(hall, X){
     let saved = {orders:[],messages:[],visits:0};
     try { const data = JSON.parse(localStorage.getItem(storeKey)); if (data && Array.isArray(data.orders) && Array.isArray(data.messages)) saved = data; } catch {}
     function save() { try { localStorage.setItem(storeKey,JSON.stringify(saved)); return true; } catch { return false; } }
+    /* 상주 조의금 계좌 — 실제 조문관에서는 유가족 정보로 채우고 demo:false
+       kakaoLink: 상주가 카카오페이에서 만든 송금 링크(QR 송금 주소). 없으면 카카오페이 버튼은 숨김 */
+    const FAMILY_ACCOUNT={demo:true,holder:'홍철수',bank:'○○은행',accountNo:'000-0000-0000-00 (체험용)',kakaoLink:''};
     function element(tag, label, parent, options={}) {
       const e = document.createElement(tag);
       if (label) e.textContent=label;
@@ -2249,7 +2265,7 @@ window.__patchHall = function(hall, X){
       const presets=element('div','',group,{className:'book-presets'});
       const amountLabel=element('label','보낼 금액 (원)',group,{htmlFor:'book-amount'});
       const amount=element('input','',group,{id:'book-amount',type:'text',inputMode:'numeric',maxLength:13,placeholder:'금액 입력'});
-      const receiver=element('p','받는 분 · 배웅관 유가족 (가상)',group);
+      const receiver=element('p','받는 분 · 상주 '+FAMILY_ACCOUNT.holder+' (체험용)',group);
       const error=element('p','',group,{className:'visit-error',role:'status'});
       const pay=button('조의금 보내기',group,confirm,true);
       continueButton.className='secondary';
@@ -2275,7 +2291,7 @@ window.__patchHall = function(hall, X){
       function review(p,author,value){
         const summary=element('dl','',p,{className:'book-confirm'});
         const entries=[['조문객',author],['조의금',value?won(value):'보내지 않음']];
-        if(value)entries.push(['받는 분','배웅관 유가족 (가상)']);
+        if(value)entries.push(['받는 분','상주 '+FAMILY_ACCOUNT.holder]);
         for(const [label,detail] of entries){element('dt',label,summary);element('dd',detail,summary);}
       }
       function verify(value){
@@ -2283,19 +2299,49 @@ window.__patchHall = function(hall, X){
         const author=relationship?name+' / '+relationship:name;
         if(!name){error.textContent='조객록에 성함을 먼저 남겨주세요.';nameField.focus();return;}
         if(!Number.isSafeInteger(value)||value<0)return;
-        modal(value?'조의금 보내기 전 확인':'조객록 내용 확인',p=>{
-          review(p,author,value);
-          if(value)element('p','가상 송금입니다. 실제 출금은 없습니다.',p);
-          button(value?won(value)+' 보내기 · 가상':'확인하고 조문 계속',p,e=>{
-            e.currentTarget.disabled=true;
-            if(!value){hasSentCondolence=false;close();submit(author);return;}
-            modal('가상 송금 확인',q=>{
-              review(q,author,value);
-              element('p','다음 단계로 가기 전에 성함과 금액을 다시 확인해 주세요.',q);
-              button('조객록 남기고 계속',q,()=>{hasSentCondolence=true;close();submit(author);},true);
-              button('성함·금액 다시 수정',q,close);
-            });
-          },true);
+        if(!value){
+          modal('조객록 내용 확인',p=>{
+            review(p,author,value);
+            button('확인하고 조문 계속',p,e=>{e.currentTarget.disabled=true;hasSentCondolence=false;close();submit(author);},true);
+            button('성함 수정',p,close);
+          });
+          return;
+        }
+        sendSheet(author,value);
+      }
+      /* 조의금 보내기 — 배웅을 거치지 않고 상주 계좌로 바로 송금 (토스·카카오페이·계좌 복사) */
+      function sendSheet(author,value){
+        const A=FAMILY_ACCOUNT, acct=A.bank+' '+A.accountNo;
+        modal('조의금 보내기',p=>{
+          const box=element('div','',p,{className:'pay-acct'});
+          const row=(k,v,cls)=>{const r=element('div','',box,{className:'pay-row'+(cls?' '+cls:'')});element('span',k,r);element('b',v,r);};
+          row('받는 분','상주 '+A.holder);
+          row('계좌',acct);
+          row('보낼 금액',won(value),'pay-amt');
+          element('p','조의금은 배웅을 거치지 않고 상주 계좌로 바로 갑니다. 수수료가 없습니다.',p,{className:'pay-note'});
+          const status=element('p','',p,{className:'pay-status',role:'status'});
+          const toss=button('토스로 보내기',p,()=>{
+            if(A.demo){status.textContent='실제 조문관에서는 이 버튼을 누르면 토스 앱이 열리고, 상주 계좌와 '+won(value)+'이 입력된 송금 화면으로 이동합니다.';return;}
+            copyAcct(true);
+            location.href='supertoss://send?amount='+value+'&bank='+encodeURIComponent(A.bank)+'&accountNo='+encodeURIComponent(A.accountNo.replace(/[^0-9]/g,''));
+            status.textContent='토스 앱이 열리지 않으면, 계좌번호가 복사되어 있으니 은행 앱에 붙여 넣어 보내 주세요.';
+          });
+          toss.classList.add('pay-toss');
+          const kakao=button('카카오페이로 보내기',p,()=>{
+            if(A.demo){status.textContent='실제 조문관에서는 이 버튼을 누르면 카카오페이 송금 화면이 열리고, 상주에게 바로 보낼 수 있습니다.';return;}
+            location.href=A.kakaoLink;
+            status.textContent='카카오페이가 열리지 않으면 [계좌번호 복사]를 눌러 은행 앱으로 보내 주세요.';
+          });
+          kakao.classList.add('pay-kakao');
+          if(!A.demo&&!A.kakaoLink)kakao.hidden=true;
+          function copyAcct(silent){
+            const done=()=>{if(!silent)status.textContent='계좌번호를 복사했습니다. 은행 앱에서 붙여 넣어 보내 주세요. ('+acct+')';};
+            try{navigator.clipboard.writeText(acct).then(done,()=>{status.textContent='계좌: '+acct;});}catch(e){status.textContent='계좌: '+acct;}
+          }
+          const copy=button('계좌번호 복사',p,()=>copyAcct(false));
+          copy.classList.add('pay-copy');
+          if(A.demo)element('p','체험관에서는 실제로 송금되지 않습니다.',p,{className:'pay-demo'});
+          button('송금을 마쳤습니다 · 조문 계속',p,e=>{e.currentTarget.disabled=true;hasSentCondolence=true;close();submit(author);},true);
           button('성함·금액 수정',p,close);
         });
       }

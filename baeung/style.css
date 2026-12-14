@@ -1016,3 +1016,4 @@ br.mb{display:none}
 @media (max-width:760px){.rk-hint{font-size:17.5px;padding:9px 18px 9px 12px;gap:10px}.rk-tap,.rk-tap svg{width:30px;height:30px}}
 @media (prefers-reduced-motion:reduce){.rk-tap svg,.rk-tap i,.ready-kit .rk-box{animation:none!important}}
 .foot-biz .biz-check{color:var(--gold3);text-decoration:underline;text-underline-offset:4px}
+.foot-biz p a:not(.biz-check){color:inherit;text-decoration:none}
