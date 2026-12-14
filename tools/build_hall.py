@@ -153,10 +153,7 @@ rep(old_sheet_head,
 
     "        const PCODE=payName;let method='계좌',sentTried=false;")
 rep("          row('보낼 금액',won(value),'pay-amt');",
-    "          row('보낼 금액',won(value),'pay-amt');\n"
-    "          const codeBox=element('div','',p,{className:'pay-code'});\n"
-    "          element('span','보내는 분',codeBox);element('b',PCODE,codeBox);\n"
-    "          element('small','본인 통장에서 보내시면 이름이 그대로 찍히니 따로 적지 않으셔도 됩니다. 다른 분 통장에서 보내실 때만 입금자명을 이 이름으로 적어 주세요.',codeBox);")
+    "          row('보낼 금액',won(value),'pay-amt');\n")
 rep("            copyAcct(true);\n            location.href='supertoss://send",
     "            method='토스';sentTried=true;copyAcct(true);\n            location.href='supertoss://send")
 rep("            location.href=A.kakaoLink;", "            method='카카오페이';sentTried=true;location.href=A.kakaoLink;")
@@ -214,8 +211,8 @@ rep('</body>', tail + '</body>')
 rep('.pay-demo{', '.pay-code{margin:4px 0 12px;padding:14px 16px;border-radius:12px;background:#3a3222;border:2px solid #d4b06a;text-align:center;display:grid;gap:4px}'
     '.pay-code span{font-size:15px;color:#e8d9b8}.pay-code b{font-size:28px;letter-spacing:.04em;color:#ffd98e}.pay-code small{font-size:14px;color:#cdbf9f;word-break:keep-all}'
     '.pay-done{min-height:60px!important;font-size:19px!important}'
-    '.pay-done-glow{animation:payGlow 1.6s ease-in-out 4}'
-    '@keyframes payGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,217,142,.75)}50%{box-shadow:0 0 0 12px rgba(255,217,142,0)}}'
+    '.pay-done-glow{animation:payBlink 1.1s ease-in-out infinite;position:relative}'
+    '@keyframes payBlink{0%,100%{filter:brightness(1);box-shadow:0 0 0 0 rgba(255,217,142,.85)}50%{filter:brightness(1.18);box-shadow:0 0 0 12px rgba(255,217,142,0);background:#f3d58c}}'
     '.pay-back{font-size:17px!important;font-weight:700;color:#ffd98e!important}'
     '#closing #memorial-bgm-toggle{display:none!important}'
     '#hall-exit{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0 6px}'
