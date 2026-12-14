@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:wght@500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=12122113">
+<link rel="stylesheet" href="style.css?v=12141110">
 <!-- 분석 도구 자리: GA4 〔측정 ID〕 / Microsoft Clarity 〔프로젝트 ID〕 — script.js의 CONFIG에 넣으면 자동으로 켜집니다 -->
 </head>
 <body>
@@ -52,7 +52,8 @@
       </div>
     </div>
     <div class="hero-phone">
-      <div class="vframe vframe-hero"><video src="media/family.mp4" poster="media/family-poster.webp" controls playsinline preload="none"></video></div>
+      <button class="vguide" type="button" data-track="vguide"><span class="vg-a">가족 이용 순서를</span><b class="vg-b">3분 영상으로 먼저 보세요</b><svg class="vg-arrow" viewBox="0 0 64 76" aria-hidden="true"><path class="vg-line" d="M34 4 C 52 22, 14 38, 32 66"/><path class="vg-head" d="M22 56 L32 68 L42 56"/></svg></button>
+      <div class="vframe vframe-hero"><button class="vplay" type="button" aria-label="영상 재생"><span>▶</span></button><video src="media/family.mp4" poster="media/family-poster.webp" controls playsinline preload="none"></video></div>
       <p class="phone-cap">3분 영상 · 미리 준비하시는 가족 안내</p>
     </div>
   </div>
@@ -197,6 +198,6 @@
   <div class="demo-frame"></div>
 </div>
 
-<script src="script.js?v=12112212" defer></script>
+<script src="script.js?v=12141110" defer></script>
 </body>
 </html>
