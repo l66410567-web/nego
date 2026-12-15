@@ -1081,3 +1081,20 @@ br.mb{display:none}
   .pz-gift{flex-direction:column;align-items:flex-start}
   .pz-gift-r{align-items:flex-start;text-align:left}
 }
+
+/* 가족 이용 방법 첫 화면: 여백·위계 정리 (PC) */
+@media (min-width:901px){
+  .fam-hero{padding:clamp(56px,5.5vw,84px) 0 clamp(80px,9vw,120px)}
+  .fam-hero .hero-bg{opacity:.11}
+  .fam-hero .hero-bg::after{background:linear-gradient(90deg,var(--ink) 0%,rgba(20,24,19,.92) 38%,rgba(20,24,19,.55) 70%,rgba(20,24,19,.85) 100%)}
+  .fam-hero .hero-in{gap:72px}
+  .fam-hero .hero-copy{max-width:620px}
+  .fam-hero .hero-pre{display:inline-block;margin:0 0 34px;padding:8px 20px;border:1px solid rgba(212,176,106,.55);border-radius:999px;font:600 20px/1.4 var(--sans);letter-spacing:.02em;color:#e9dfca}
+  .fam-hero .hero-pre u{text-decoration:none;color:var(--gold3);font-weight:700}
+  .fam-hero h1{font-size:clamp(46px,4.6vw,62px);line-height:1.42;letter-spacing:-.01em}
+  .fam-hero h1 em{display:inline-block;margin-top:6px;text-decoration:none}
+  .fam-hero h1::after{content:"";display:block;width:72px;height:3px;margin-top:34px;border-radius:2px;background:linear-gradient(90deg,#e7ca8b,rgba(212,176,106,.2))}
+  .fam-hero .hero-lead{display:flex;flex-direction:column;gap:10px;margin:30px 0 0;font-size:23px;line-height:1.6;color:#e6dcc6;font-weight:400}
+  .fam-hero .hero-lead b{color:#fffaf0;font-weight:700}
+  .fam-hero .cta-row{margin-top:48px;gap:16px}
+}
