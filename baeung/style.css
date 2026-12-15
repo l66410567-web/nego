@@ -1017,3 +1017,14 @@ br.mb{display:none}
 @media (prefers-reduced-motion:reduce){.rk-tap svg,.rk-tap i,.ready-kit .rk-box{animation:none!important}}
 .foot-biz .biz-check{color:var(--gold3);text-decoration:underline;text-underline-offset:4px}
 .foot-biz p a:not(.biz-check){color:inherit;text-decoration:none}
+
+/* 1분 영상 아래: 임종을 앞둔 가족·사전 신청 유도 (부드럽게) */
+.care{background:linear-gradient(180deg,#1b1f1c 0%,#232822 100%);color:#f2ead8;padding:clamp(64px,9vw,104px) 0;border-top:1px solid rgba(212,176,106,.25)}
+.care-pre{margin:0 0 18px;font-size:clamp(19px,2.2vw,21px);line-height:1.6;color:#d9cfba}
+.care-h{margin:0;font:700 clamp(30px,4.4vw,44px)/1.45 var(--serif);color:#fffaf0;word-break:keep-all}
+.care-h em{font-style:normal;color:var(--gold3);text-decoration:underline;text-decoration-color:rgba(212,176,106,.7);text-decoration-thickness:.06em;text-underline-offset:.22em}
+.care-lead{margin:26px 0 0;font-size:clamp(20px,2.4vw,23px);line-height:1.75;color:#efe6d2}
+.care-lead b{color:var(--gold3)}
+.care-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px}
+.care-note{margin:22px 0 0;font-size:18px;line-height:1.6;color:#cfc6b3}
+@media (max-width:600px){.care-cta .btn{width:100%}.care-pre br{display:none}}
