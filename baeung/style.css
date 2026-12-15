@@ -1098,3 +1098,18 @@ br.mb{display:none}
   .fam-hero .hero-lead b{color:#fffaf0;font-weight:700}
   .fam-hero .cta-row{margin-top:48px;gap:16px}
 }
+
+/* 상담 유도 구역: 여백·위계 정리 */
+.care{padding:clamp(76px,9vw,120px) 0}
+.care-pre{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0 0 34px;font-size:clamp(18px,2vw,20px);line-height:1.6;color:#cfc6b3}
+.care-pre::before{content:"";width:40px;height:1px;margin-bottom:18px;background:rgba(212,176,106,.7)}
+.care-h{font-size:clamp(30px,4vw,42px);line-height:1.5}
+.care-h em{display:inline-block;margin-top:4px;text-decoration:none}
+.care-h::after{content:"";display:block;width:64px;height:3px;margin:30px auto 0;border-radius:2px;background:linear-gradient(90deg,rgba(212,176,106,.2),#e7ca8b,rgba(212,176,106,.2))}
+.care-lead{display:flex;flex-direction:column;gap:8px;margin:30px 0 0;font-size:clamp(19px,2.2vw,22px);line-height:1.6;color:#e6dcc6}
+.care-lead b{color:#fffaf0;font-weight:700}
+.care-lead span:last-child b{color:var(--gold3)}
+.care-cta{margin-top:46px;gap:16px}
+.care-tel svg{width:22px;height:22px;fill:currentColor;flex:none}
+.care-note{margin-top:26px;font-size:17.5px;color:#bdb39e}
+@media (max-width:600px){.care-pre{gap:2px}.care-lead{gap:4px}}
