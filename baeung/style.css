@@ -1248,3 +1248,8 @@ br.mb{display:none}
 @keyframes gcareGlow{0%{text-shadow:none}45%{color:#f6dea5;text-shadow:0 0 16px rgba(230,203,143,.85)}100%{color:var(--gold3);text-shadow:0 0 6px rgba(230,203,143,.3)}}
 @media (max-width:600px){.glabel-us small.gcare{font-size:21px}}
 @media (prefers-reduced-motion:reduce){.rv .gus .gcare,.rv .gus .gcare em::after,.rv .gus .gi::after{opacity:1!important;transform:none!important;transition:none!important}.rv .gus.in .gcare em{animation:none}}
+
+/* 해답 카드 로고: 국화만 천천히 회전 */
+.answer-brand .mark-lg{transform-origin:50% 50%;animation:markSpin 28s linear infinite}
+@keyframes markSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.answer-brand .mark-lg{animation:none}}
