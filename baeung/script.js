@@ -175,3 +175,14 @@ const CONFIG = {
   if(!('IntersectionObserver' in window)){f.classList.add('in');return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){f.classList.add('in');io.disconnect();}});},{threshold:.25});io.observe(f);})();
 (function(){var k=document.querySelector('.ready-kit');if(!k)return;k.addEventListener('change',function(){k.classList.add('touched');});})();
+
+/* 3분 영상 자세히 보기: 누르면 그 자리에서 열고 재생 */
+(function(){
+  var b=document.querySelector('.more-vid-btn'),fr=document.querySelector('.more-vid-frame');if(!b||!fr)return;
+  var v=fr.querySelector('video');
+  b.addEventListener('click',function(){
+    var open=fr.hidden;fr.hidden=!open;b.setAttribute('aria-expanded',String(open));
+    b.textContent=open?'영상 닫기':'▶ 3분 영상으로 자세히 보기';
+    if(open){fr.scrollIntoView({behavior:'smooth',block:'center'});try{v.play();}catch(e){}}else{try{v.pause();}catch(e){}}
+  });
+})();
