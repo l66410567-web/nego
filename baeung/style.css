@@ -1253,3 +1253,7 @@ br.mb{display:none}
 .answer-brand .mark-lg{transform-origin:50% 50%;animation:markSpin 28s linear infinite}
 @keyframes markSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.answer-brand .mark-lg{animation:none}}
+
+/* 해답 카드: 걱정 질문을 더 크고 짙게 */
+.answer-panel .sv-q{font-size:20px!important;font-weight:600;color:#d6ccb6!important;text-decoration-color:rgba(214,204,182,.75)!important;text-decoration-thickness:2px}
+@media (max-width:600px){.answer-panel .sv-q{font-size:21px!important}}
