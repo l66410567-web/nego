@@ -2056,7 +2056,7 @@ window.__patchHall = function(hall, X){
     window.__maskSender=maskSender;
     function display(order,preview=false){
       if(!preview&&order.slot>=products[order.kind].max)return;
-      if(!preview)order=Object.assign({},order,{sender:maskSender(order.sender)});
+      
       const wreath=order.kind==='wreath';
       const q=preview?(wreath?{x:-2.02,z:13.22,side:-1}:{x:4.83,z:-1.32,side:1}):slot(order.kind,order.slot);
       const object=wreath?X.wreath(preview?'예시 · '+order.sender:order.sender,{message:order.message}):X.basket(preview?'예시 · '+order.sender:order.sender,.96,order.message);

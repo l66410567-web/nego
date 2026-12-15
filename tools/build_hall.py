@@ -159,6 +159,8 @@ rep("const name=element('input','',element('label','보내는 분',form),{requir
     "const name=element('input','',element('label','보내는 분 (리본에 적힐 이름)',form),{required:true,maxLength:18,placeholder:'성함 또는 단체명'});if(window.__guestName)name.value=window.__guestName;")
 rep("element('strong','결제 전 확인',box,{className:'fx-title'});", "element('strong','보내기 전 확인',box,{className:'fx-title'});")
 rep("row('유가족 확인','유가족 화면에서 보내신 분과 문구를 확인하실 수 있습니다');", "row('전시','빈소를 찾는 모든 조문객에게 보입니다');")
+# 실제 조문관: 화환·꽃바구니 보낸 분 이름을 가리지 않고 그대로 전시 (체험관만 ○○ 처리)
+rep("if(!preview)order=Object.assign({},order,{sender:maskSender(order.sender)});", "")
 # 테마: 모달을 열 때마다 초기화
 rep("body.replaceChildren();", "body.replaceChildren();dialog.removeAttribute('data-theme');")
 # 성함 기억 (화환 입금자 대조용)
