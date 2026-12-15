@@ -1035,3 +1035,49 @@ br.mb{display:none}
 .btn-dark-line:hover{background:#fff6e2;border-color:#9a7a36}
 .more-vid-note{margin:0;font-size:18px;color:#5d564a}
 .more-vid-frame{width:min(320px,80vw);margin-top:14px}
+
+/* ── 비용: 프리미엄 다크 카드 ── */
+.pz{background:radial-gradient(ellipse at 50% 0%,#252b25 0%,#151915 55%,#0f120f 100%);color:#f2ead8}
+.pz-eye{margin:0 0 14px;font-size:18px;font-weight:700;letter-spacing:.2em;color:var(--gold2)}
+.pz-h{margin:0;font:700 clamp(30px,4.4vw,46px)/1.4 var(--serif);color:#fffaf0}
+.pz-h u{text-decoration-color:var(--gold)}
+.pz-free{position:relative;margin:clamp(38px,5vw,54px) auto 0;max-width:760px;padding:clamp(28px,4vw,40px) clamp(22px,4vw,44px);border-radius:24px;text-align:left;
+  background:linear-gradient(160deg,#2a2618 0%,#1a1813 45%,#14130f 100%);border:1px solid rgba(226,200,142,.55);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,236,190,.18)}
+.pz-free::before{content:"";position:absolute;inset:8px;border-radius:18px;border:1px solid rgba(226,200,142,.18);pointer-events:none}
+.pz-free-top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:22px;border-bottom:1px solid rgba(226,200,142,.25)}
+.pz-free-name{font:700 clamp(22px,2.6vw,27px)/1.45 var(--serif);color:#fffaf0}
+.pz-free-val{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
+.pz-free-val b{font:800 clamp(46px,6vw,64px)/1 var(--serif);letter-spacing:.04em;background:linear-gradient(180deg,#fbe8b8 0%,#e2c88e 45%,#b88f45 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pz-free-val small{font-size:17px;color:#d9c79d}
+.pz-inc{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
+.pz-inc li{display:flex;align-items:flex-start;gap:10px;font-size:18.5px;line-height:1.55;color:#eee5d1}
+.pz-inc svg{flex:none;width:24px;height:24px;margin-top:2px;fill:none;stroke:var(--gold3);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pz-flowers{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:16px auto 0}
+.pz-fl{display:flex;align-items:stretch;gap:18px;padding:20px;border-radius:20px;background:#1c201c;border:1px solid rgba(226,200,142,.22);text-align:left}
+.pz-ph{flex:none;width:96px;border-radius:14px;display:grid;place-items:end center;padding:10px 6px 6px;background:radial-gradient(ellipse at 50% 30%,#3a3a30 0%,#202320 70%)}
+.pz-ph img{width:auto;height:118px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.pz-fl-tx{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pz-fl-tx b{font:700 21px/1.35 var(--serif);color:#fffaf0}
+.pz-fl-tx>span:not(.pz-chip){font-size:17px;line-height:1.5;color:#cfc4ab}
+.pz-fl-tx em{margin-top:auto;font:800 32px/1 var(--serif);font-style:normal;color:var(--gold3);letter-spacing:.01em}
+.pz-fl-tx em i,.pz-gift-r em i{font-style:normal;font-size:.55em;font-weight:700;margin-left:3px;color:#d9c79d}
+.pz-chip{align-self:flex-start;padding:4px 12px;border-radius:999px;border:1px solid rgba(226,200,142,.55);font-size:15px;font-weight:700;color:var(--gold3);line-height:1.4}
+.pz-chip-fam{border-color:rgba(242,234,216,.5);color:#f2ead8}
+.pz-gift{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:760px;margin:16px auto 0;padding:24px 26px;border-radius:20px;background:#1c201c;border:1px solid rgba(226,200,142,.22);text-align:left}
+.pz-gift-l{display:flex;flex-direction:column;gap:6px}
+.pz-gift-l b{font:700 22px/1.35 var(--serif);color:#fffaf0}
+.pz-gift-l>span:last-child{font-size:17px;color:#cfc4ab;line-height:1.5}
+.pz-gift-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
+.pz-gift-r em{font:800 32px/1 var(--serif);font-style:normal;color:#fffaf0}
+.pz-gift-r small{font-size:16.5px;color:var(--gold3)}
+.pz-seal{display:flex;align-items:center;gap:18px;max-width:760px;margin:34px auto 0;font:700 clamp(20px,2.4vw,23px)/1.4 var(--serif);color:var(--gold3)}
+.pz-seal::before,.pz-seal::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(226,200,142,.6))}
+.pz-seal::after{background:linear-gradient(270deg,transparent,rgba(226,200,142,.6))}
+@media (max-width:700px){
+  .pz-free-top{flex-direction:column;align-items:flex-start}
+  .pz-free-val{align-items:flex-start;text-align:left}
+  .pz-inc{grid-template-columns:1fr}
+  .pz-flowers{grid-template-columns:1fr}
+  .pz-gift{flex-direction:column;align-items:flex-start}
+  .pz-gift-r{align-items:flex-start;text-align:left}
+}
