@@ -1229,3 +1229,22 @@ br.mb{display:none}
 .hero-kinds b,.hero-kinds-m b{color:#e9dfca;font-weight:600}
 .hero-kinds{font-size:18px}
 @media (max-width:600px){.hero-kinds-m{font-size:16.5px;color:#cbbfa6}}
+
+/* 답례품 '배웅이 하는 일': 가족은 신경 쓰지 않으셔도 됩니다 — 핵심 연출 */
+.glabel-us small.gcare{display:block;margin-top:12px;padding:0;background:none;font:700 clamp(21px,2.4vw,25px)/1.45 var(--serif);color:#fffaf0;word-break:keep-all}
+.gcare em{position:relative;font-style:normal;color:var(--gold3);white-space:nowrap}
+.gcare em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-.08em;height:.32em;border-radius:3px;z-index:-1;background:linear-gradient(90deg,rgba(212,176,106,.55),rgba(230,203,143,.3));transform-origin:left;transform:scaleX(1)}
+.gcare{position:relative;z-index:0}
+.rv .gus .gcare{opacity:0;transform:translateY(12px);transition:opacity .9s ease .1s,transform .9s ease .1s}
+.rv .gus.in .gcare{opacity:1;transform:none}
+.rv .gus .gcare em::after{transform:scaleX(0);transition:transform 1s cubic-bezier(.6,0,.3,1) .7s}
+.rv .gus.in .gcare em::after{transform:scaleX(1)}
+.rv .gus .gi::after{transform:scale(0);transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+.rv .gus.in .gtasks li:nth-child(1) .gi::after{transform:scale(1);transition-delay:1.5s}
+.rv .gus.in .gtasks li:nth-child(2) .gi::after{transform:scale(1);transition-delay:1.85s}
+.rv .gus.in .gtasks li:nth-child(3) .gi::after{transform:scale(1);transition-delay:2.2s}
+.rv .gus.in .gtasks li:nth-child(4) .gi::after{transform:scale(1);transition-delay:2.55s}
+.rv .gus.in .gcare em{animation:gcareGlow 1.8s ease-out 3s both}
+@keyframes gcareGlow{0%{text-shadow:none}45%{color:#f6dea5;text-shadow:0 0 16px rgba(230,203,143,.85)}100%{color:var(--gold3);text-shadow:0 0 6px rgba(230,203,143,.3)}}
+@media (max-width:600px){.glabel-us small.gcare{font-size:21px}}
+@media (prefers-reduced-motion:reduce){.rv .gus .gcare,.rv .gus .gcare em::after,.rv .gus .gi::after{opacity:1!important;transform:none!important;transition:none!important}.rv .gus.in .gcare em{animation:none}}

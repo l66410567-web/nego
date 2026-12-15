@@ -190,7 +190,7 @@ const CONFIG = {
 
 /* 이용 순서: 하나씩 나타나기 + 진행선 */
 (function(){
-  var items=[].slice.call(document.querySelectorAll('.fs,.fs-split,#how .h3>li:not(.harrow),.who-c'));
+  var items=[].slice.call(document.querySelectorAll('.fs,.fs-split,#how .h3>li:not(.harrow),.who-c,.gus'));
   if(!items.length)return;
   function show(e){e.classList.add('in');}
   if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
