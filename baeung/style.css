@@ -1113,3 +1113,32 @@ br.mb{display:none}
 .care-tel svg{width:22px;height:22px;fill:currentColor;flex:none}
 .care-note{margin-top:26px;font-size:17.5px;color:#bdb39e}
 @media (max-width:600px){.care-pre{gap:2px}.care-lead{gap:4px}}
+
+/* 가족 이용 방법: 이용 순서 (고급·쉬운 카드형 타임라인) */
+#flow{background:linear-gradient(180deg,#f6f1e7 0%,#f1eadc 100%)}
+#flow .lead-dark{font-size:clamp(19px,2.1vw,21px)}
+.fsteps{position:relative;max-width:760px;margin:clamp(44px,6vw,64px) auto 0;padding:0;list-style:none;text-align:left;display:grid;gap:18px}
+.fsteps::before{content:"";position:absolute;left:31px;top:34px;bottom:34px;width:2px;background:linear-gradient(180deg,#c9a866 0%,#d9c597 60%,#8a9a86 100%);opacity:.75}
+.fs{position:relative;display:grid;grid-template-columns:64px 1fr;gap:22px;align-items:start}
+.fs-n{position:relative;z-index:1;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2c312b,#141813 70%);color:var(--gold3);font:700 22px/1 var(--serif);box-shadow:0 0 0 5px #f4eee2,0 0 0 6px rgba(201,168,102,.55),0 8px 18px rgba(20,24,19,.18)}
+.fs-card{padding:22px 26px 22px;border-radius:18px;background:#fffdf8;border:1px solid #e6dbc5;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 26px rgba(60,48,20,.07);transition:transform .2s,box-shadow .2s}
+.fs-card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(60,48,20,.12)}
+.fs-ph{display:inline-block;padding:3px 12px;border-radius:999px;background:#f3e7c9;color:#7a5f22;font-size:16px;font-weight:700;line-height:1.5}
+.fs-bw .fs-ph{background:#e3eadf;color:#3f5a3c}
+.fs-t{display:block;margin-top:10px;font:700 clamp(23px,2.5vw,27px)/1.35 var(--serif);color:var(--ink)}
+.fs-d{margin:8px 0 0;font-size:clamp(18px,1.9vw,19.5px);line-height:1.7;color:#3a3f3a}
+.fs-d strong{color:var(--ink);font-weight:700;background:linear-gradient(transparent 62%,rgba(226,200,142,.55) 62%)}
+.fs-bw .fs-n{background:radial-gradient(circle at 35% 30%,#3c4a3a,#1f2a1e 70%);color:#e9dfc6}
+.fs-split{display:flex;align-items:center;gap:14px;margin:10px 0 4px 0;padding-left:86px}
+.fs-split span{font-size:18px;color:#5a5f55;white-space:nowrap}
+.fs-split b{color:#3f5a3c}
+.fs-split::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(63,90,60,.45),transparent)}
+@media (max-width:600px){
+  .fsteps{gap:14px}
+  .fsteps::before{left:23px}
+  .fs{grid-template-columns:48px 1fr;gap:14px}
+  .fs-n{width:48px;height:48px;font-size:18px;box-shadow:0 0 0 4px #f4eee2,0 0 0 5px rgba(201,168,102,.55)}
+  .fs-card{padding:18px 18px}
+  .fs-split{padding-left:62px}
+  .fs-split span{font-size:17px;white-space:normal}
+}
