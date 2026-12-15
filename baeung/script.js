@@ -190,12 +190,12 @@ const CONFIG = {
 
 /* 이용 순서: 하나씩 나타나기 + 진행선 */
 (function(){
-  var items=[].slice.call(document.querySelectorAll('.fs,.fs-split,#how .h3>li:not(.harrow)'));
+  var items=[].slice.call(document.querySelectorAll('.fs,.fs-split,#how .h3>li:not(.harrow),.who-c'));
   if(!items.length)return;
   function show(e){e.classList.add('in');}
   if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
     var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var el=x.target,d=+(el.dataset.d||0);setTimeout(function(){show(el)},d);io.unobserve(el);}});},{threshold:.25,rootMargin:'0px 0px -8% 0px'});
-    var how=document.querySelectorAll('#how .h3>li:not(.harrow)');[].forEach.call(how,function(el,i){el.dataset.d=i*220;});
+    var how=document.querySelectorAll('#how .h3>li:not(.harrow)');[].forEach.call(how,function(el,i){el.dataset.d=i*220;});[].forEach.call(document.querySelectorAll('.who-c'),function(el,i){el.dataset.d=i*180;});
     items.forEach(function(el){io.observe(el);});
   }else items.forEach(show);
   var list=document.querySelector('.fsteps'),line=list&&list.querySelector('.fs-line');

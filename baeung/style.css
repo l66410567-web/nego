@@ -1194,3 +1194,33 @@ br.mb{display:none}
 @media (max-width:960px){.urgent{max-width:560px;margin-left:auto;margin-right:auto}}
 @media (max-width:420px){.urgent{padding:22px 18px}.ug-call{gap:12px;padding:14px}.ug-ic{width:48px;height:48px}.ug-go{display:none}}
 @media (prefers-reduced-motion:reduce){.urgent::before,.ug-dot::after,.ug-ic::after{animation:none;display:none}}
+
+/* ── 재기획: 첫 화면 '장례식장은 그대로' ── */
+.hero-with{margin:22px 0 0;padding-left:16px;border-left:3px solid var(--gold);font:600 clamp(20px,2.3vw,24px)/1.55 var(--serif);color:#f4ecdb;opacity:0;animation:heroRise 1.5s 7.6s ease-out forwards}
+.hero-with b{color:var(--gold3)}
+@media (max-width:600px){.hero-with{margin:16px auto 0;padding:0;border:0;text-align:center;font-size:19px}}
+@media (prefers-reduced-motion:reduce){.hero-with{opacity:1;animation:none}}
+
+/* ── 이런 분들을 위해 ── */
+.who{background:linear-gradient(180deg,#efe7d7 0%,#f5efe4 100%)}
+.who-pre{margin:0 0 12px;font-size:clamp(18px,2vw,20px);color:#6b6354}
+.who h2 u{text-decoration-color:var(--gold)}
+.who-list{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1080px;margin:clamp(40px,5vw,56px) auto 0;padding:0;list-style:none}
+.who-c{display:flex;flex-direction:column;align-items:center;gap:12px;padding:30px 20px 28px;border-radius:20px;background:#fffdf8;border:1px solid #e6dbc5;box-shadow:0 10px 26px rgba(60,48,20,.07);text-align:center}
+.who-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2c312b,#141813 70%);box-shadow:0 0 0 5px #f6f0e3,0 0 0 6px rgba(201,168,102,.55)}
+.who-ic svg{width:30px;height:30px;fill:none;stroke:#e6cb8f;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.who-c b{font:700 clamp(20px,2vw,22px)/1.4 var(--serif);color:var(--ink);word-break:keep-all}
+.who-c span:last-child{font-size:17.5px;line-height:1.55;color:#4d5249;word-break:keep-all}
+.who-end{margin:clamp(36px,5vw,48px) 0 0;font-size:clamp(20px,2.3vw,23px);line-height:1.6;color:#3a3f3a}
+.who-end b{color:var(--ink);background:linear-gradient(transparent 60%,rgba(226,200,142,.6) 60%)}
+.who .same-quote{margin-top:clamp(40px,6vw,64px)}
+@media (max-width:1000px){.who-list{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.who-list{grid-template-columns:1fr;gap:12px}.who-c{flex-direction:row;text-align:left;align-items:center;padding:18px;gap:16px}.who-c>b,.who-c>span:last-child{display:block}.who-c{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:16px;row-gap:4px}.who-ic{grid-row:1/3;width:52px;height:52px}.who-ic svg{width:26px;height:26px}}
+.rv .who-c{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.rv .who-c.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv .who-c{opacity:1!important;transform:none!important}}
+
+/* ── 홈 이용 순서 4단계 ── */
+.hi-form{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e6cb8f' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 3.5V16a2 2 0 0 1-2-2z'/%3E%3Cpath d='M8.5 9.5h7M8.5 12.5h4'/%3E%3C/svg%3E")}
+@media (min-width:1001px){.h3{grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1.35fr;gap:6px}.h3>li:not(.harrow){padding:26px 16px}.h3 p{font-size:17px}}
+.who-c .nw{white-space:nowrap}
