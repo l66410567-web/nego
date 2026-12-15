@@ -1142,3 +1142,34 @@ br.mb{display:none}
   .fs-split{padding-left:62px}
   .fs-split span{font-size:17px;white-space:normal}
 }
+
+/* ── 이용 순서 다듬기: 아이콘·진행선·나타나기 ── */
+.fs-lead b{display:inline-block;padding:0 .35em;border-radius:6px;background:#141813;color:var(--gold3);font-family:var(--serif)}
+@media (min-width:601px){.fs-lead .m-br{display:none}}
+.fsteps::before{display:none}
+.fs-line{position:absolute!important;left:31px;top:34px;bottom:34px;width:2px;display:block!important;background:rgba(201,168,102,.25);border-radius:2px;z-index:0}
+.fs-line i{position:absolute;left:0;top:0;width:100%;height:var(--fsp,100%);background:linear-gradient(180deg,#c9a866,#d9c597 70%,#7d9478);border-radius:2px}
+.fs-card{position:relative}
+.fs-ic{position:absolute;right:20px;top:20px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#f7f0e0;border:1px solid #eadbb8}
+.fs-ic svg{width:26px;height:26px;fill:none;stroke:#9a7a36;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fs-bw .fs-ic{background:#eef2ea;border-color:#d3ddcd}.fs-bw .fs-ic svg{stroke:#4f6d4b}
+.fs-t{padding-right:60px}
+.fs-d strong{background:linear-gradient(transparent 60%,rgba(226,200,142,.6) 60%) 0 0/100% 100% no-repeat}
+@media (max-width:600px){.fs-line{left:23px}.fs-ic{width:40px;height:40px;right:14px;top:16px}.fs-ic svg{width:22px;height:22px}.fs-t,.fs-d{padding-right:0}.fs-t{padding-right:48px}}
+/* 나타나기 (스크립트가 있을 때만) */
+.rv .fs{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.rv .fs.in{opacity:1;transform:none}
+.rv .fs .fs-n{transform:scale(.7);transition:transform .7s cubic-bezier(.3,1.5,.5,1) .15s}
+.rv .fs.in .fs-n{transform:scale(1)}
+.rv .fs-d strong{background-size:0 100%;transition:background-size 1.1s ease .6s}
+.rv .fs.in .fs-d strong{background-size:100% 100%}
+.rv .fs-split{opacity:0;transition:opacity 1s ease .2s}.rv .fs-split.in{opacity:1}
+/* 홈 이용 순서도 같은 문법 */
+#how .h3 .hn{color:#9a7a36;font-family:var(--serif)}
+#how .h3 .hn small{background:#f3e7c9!important;color:#7a5f22!important;border:0!important}
+#how .h3 p strong{color:var(--ink);font-weight:700;background:linear-gradient(transparent 60%,rgba(226,200,142,.6) 60%) 0 0/100% 100% no-repeat}
+.rv #how .h3>li:not(.harrow){opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.rv #how .h3>li.in{opacity:1;transform:none}
+.rv #how .h3 p strong{background-size:0 100%;transition:background-size 1.1s ease .6s}
+.rv #how .h3>li.in p strong{background-size:100% 100%}
+@media (prefers-reduced-motion:reduce){.rv .fs,.rv .fs .fs-n,.rv .fs-split,.rv #how .h3>li{opacity:1!important;transform:none!important;transition:none!important}.rv .fs-d strong,.rv #how .h3 p strong{background-size:100% 100%!important;transition:none!important}}

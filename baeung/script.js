@@ -1,3 +1,4 @@
+document.documentElement.classList.add("rv");
 /* 배웅 홈페이지 — 설정은 아래 CONFIG 한 곳에서만 바꾸세요. 빈칸('')인 항목은 화면에 〔 〕 표시로 남습니다. */
 const CONFIG = {
   phone: '1533-9459',   // 배웅 대표전화
@@ -185,4 +186,21 @@ const CONFIG = {
     b.textContent=open?'영상 닫기':'▶ 3분 영상으로 자세히 보기';
     if(open){fr.scrollIntoView({behavior:'smooth',block:'center'});try{v.play();}catch(e){}}else{try{v.pause();}catch(e){}}
   });
+})();
+
+/* 이용 순서: 하나씩 나타나기 + 진행선 */
+(function(){
+  var items=[].slice.call(document.querySelectorAll('.fs,.fs-split,#how .h3>li:not(.harrow)'));
+  if(!items.length)return;
+  function show(e){e.classList.add('in');}
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var el=x.target,d=+(el.dataset.d||0);setTimeout(function(){show(el)},d);io.unobserve(el);}});},{threshold:.25,rootMargin:'0px 0px -8% 0px'});
+    var how=document.querySelectorAll('#how .h3>li:not(.harrow)');[].forEach.call(how,function(el,i){el.dataset.d=i*220;});
+    items.forEach(function(el){io.observe(el);});
+  }else items.forEach(show);
+  var list=document.querySelector('.fsteps'),line=list&&list.querySelector('.fs-line');
+  if(list&&line&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var tick=function(){var r=list.getBoundingClientRect(),vh=innerHeight,p=(vh*.7-r.top)/r.height;p=Math.max(0,Math.min(1,p));line.style.setProperty('--fsp',(p*100).toFixed(1)+'%');};
+    addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+  }
 })();
