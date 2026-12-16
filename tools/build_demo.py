@@ -113,13 +113,6 @@ window.__demoSend=function(status,btn,app,amount,theme){
   if(!status)return;
   status.classList.remove('pay-back');
   status.textContent='실제로는 여기서 '+app+' 앱이 열리고, '+amount+'이 입력된 송금 화면으로 넘어갑니다. (체험)';
-  setTimeout(function(){
-    if(!btn||!btn.isConnected)return;
-    status.textContent='보내고 돌아오셨다면, 아래 ['+(theme==='wreath'?'입금을 마쳤습니다':'송금을 마쳤습니다')+'] 버튼을 눌러 주세요.';
-    status.classList.add('pay-back');
-    btn.classList.add(theme==='wreath'?'wr-glow':'pay-done-glow');
-    btn.scrollIntoView({block:'center',behavior:'smooth'});
-  },2200);
 };
 window.__showExit=function(){
   var c=document.getElementById('closing'),again=document.getElementById('again');
@@ -167,6 +160,11 @@ n = len(re.findall(r'"models/(\w+\.glb)":"models/\1"', s))
 if n == 0:
     sys.exit('[중단] 모델 경로를 찾지 못함')
 s = re.sub(r'"models/(\w+\.glb)":"models/\1"', r'"models/\1":"../../joomun8/models/\1"', s)
+
+# 조의금·화환 화면 2단계(보내기 → 확인)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pay_twostep
+s = pay_twostep.apply(s, True)
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUT_DIR / 'index.html').write_text(s, encoding='utf-8')

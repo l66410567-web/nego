@@ -201,7 +201,7 @@ s = s[:i] + r"""function confirmOrder(order,onExit) {
         },true);
         doneBtn.classList.add('pay-done','wr-done');
         const onBack=()=>{if(document.visibilityState!=='visible'||!sentTried||!doneBtn.isConnected)return;
-          status.textContent='보내셨으면 아래 [입금을 마쳤습니다] 버튼을 눌러 주세요.';status.classList.add('pay-back');
+          
           doneBtn.classList.add('wr-glow');setTimeout(()=>doneBtn.scrollIntoView({block:'center',behavior:'smooth'}),250);};
         document.addEventListener('visibilitychange',onBack);window.addEventListener('pageshow',onBack);
         button('리본 수정',p,()=>checkout(order.kind,onExit));
@@ -245,7 +245,7 @@ rep("button('송금을 마쳤습니다 · 조문 계속',p,e=>{e.currentTarget.d
     "window.__receipt=r.id;hasSentCondolence=true;close();submit(author);},true);"
     "doneBtn.classList.add('pay-done');"
     "const onBack=()=>{if(document.visibilityState!=='visible'||!sentTried||!doneBtn.isConnected)return;"
-    "status.textContent='보내셨으면 아래 노란 [송금을 마쳤습니다] 버튼을 눌러 주세요.';status.classList.add('pay-back');"
+    ""
     "doneBtn.classList.add('pay-done-glow');setTimeout(()=>doneBtn.scrollIntoView({block:'center',behavior:'smooth'}),250);};"
     "document.addEventListener('visibilitychange',onBack);window.addEventListener('pageshow',onBack);")
 
@@ -326,6 +326,11 @@ s = s[:k] + ';if(window.__HALL&&window.__HALL.portrait)window.memorialAssets["te
 s = re.sub(r'<title>[^<]*</title>', '<title>배웅 온라인 조문관</title>', s, count=1)
 s = s.replace('배웅 온라인 조문관 체험 (예시)', '배웅 온라인 조문관')
 s = s.replace('장례식장에 오지 못하신 분들을 위한 3D 온라인 조문 체험입니다. (예시)', '장례식장에 오지 못하신 분들을 위한 온라인 조문관입니다.')
+
+# 조의금·화환 화면 2단계(보내기 → 확인)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pay_twostep
+s = pay_twostep.apply(s, False)
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUT_DIR / 'index.html').write_text(s, encoding='utf-8')
