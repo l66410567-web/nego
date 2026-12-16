@@ -12,7 +12,7 @@ const CONFIG = {
   openTime: '',         // 상 발생 후 조문관 개설 소요 시간 안내 문장
   shipTime: '',         // 답례품 배송 기간 안내 문장
   staff: '',            // 상담 인력 소개 문장 (사실만)
-  demoUrl: 'https://xn--119-hd8l686b5tiiiqgwa.com/joomun8/',   // 체험관 주소 (배웅 도메인으로 옮기면 여기만 바꾸면 됨)
+  demoUrl: 'https://xn--119-hd8l686b5tiiiqgwa.com/baeung/demo/',   // 체험관 주소 (배웅 도메인으로 옮기면 여기만 바꾸면 됨)
   videoUrl: '',         // 유가족 안내 영상: 유튜브 주소 또는 mp4 주소
   formEndpoint: '',     // 사전신청을 받을 주소 (구글 Apps Script 웹앱 등). 비어 있으면 미리 보기용 안내만 표시
   ga4: '',              // GA4 측정 ID 예: 'G-XXXXXXX'
