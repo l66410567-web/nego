@@ -4987,3 +4987,107 @@ a.pmq-item:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(24,52,45
 #sec-bui .bx li b,#sec-faq .faq-a b{background:none;color:#1E4534;font-weight:900}
 .pk-head .pk-title em::after{display:none}
 .pk-call b,.faq-cta b{border-bottom:0;color:#1E4534;font-weight:900}
+
+/* ═══════════ 가족장(family.html) — 무빈소250과 같은 디자인 언어 ═══════════ */
+/* 히어로 */
+body.fam .phead .fm-hero-p{margin-top:12px;font-size:14.5px;line-height:1.75}
+body.fam .phead .hp{margin-top:16px}
+body.fam .phead .hp-num i{font-size:clamp(52px,16vw,88px)}
+body.fam .phead .hp-num .hq{font-size:clamp(32px,9.5vw,54px)}
+.fm-trust-line{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:6px 14px;border-radius:999px;border:1.5px solid rgba(240,216,154,.55);background:rgba(240,216,154,.1);color:#F5EACB;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.fm-trust-line i{width:8px;height:8px;border-radius:50%;background:#E6C46A;box-shadow:0 0 0 4px rgba(230,196,106,.25)}
+body.fam .phead-actions{margin-top:18px}
+@media(min-width:900px){body.fam .phead .hp-num i{font-size:112px}body.fam .phead .hp-num .hq{font-size:64px}body.fam .phead .fm-hero-p{font-size:16px}}
+
+/* 가족장이란 */
+.fm-intro .wrap-narrow>p:not(.fm-quote){padding:22px 20px;border-radius:18px;background:#fff;border:1px solid rgba(200,164,106,.5);box-shadow:0 8px 22px rgba(120,90,40,.08);font-size:15.5px!important;line-height:1.85!important;word-break:keep-all}
+.fm-intro b{color:#1E4534}
+.fm-quote{margin:20px auto 0;text-align:center;font-family:'Noto Serif KR',serif;font-size:clamp(19px,5.4vw,24px);line-height:1.5;font-weight:900;color:#16362A;letter-spacing:-.02em;word-break:keep-all}
+.fm-quote b{color:#A87C2E}
+.fm-quote span{display:block;margin-top:8px;font:700 14.5px/1.6 'Noto Sans KR',sans-serif;color:#4a4636;letter-spacing:0}
+.fm-quote span b{color:#1E4534}
+
+/* 일반 장례와 비교 */
+.fm-vs{background:var(--hanji,#F5F0E4)}
+.fm-vs-grid{display:grid;gap:14px}
+.fm-col{display:flex;flex-direction:column;gap:14px;padding:20px 18px;border-radius:20px}
+.fm-col-n{background:#fff;border:1.5px solid rgba(120,110,90,.3)}
+.fm-col-y{background:linear-gradient(180deg,#245A43,#16362A);border:2px solid #C8A46A;box-shadow:0 14px 30px rgba(18,43,32,.3);color:#F5EACB}
+.fm-tag-l{align-self:flex-start;padding:5px 14px;border-radius:999px;background:#EFE9D8;color:#5a4a2c;font-size:13.5px;font-weight:800}
+.fm-tag-y{background:linear-gradient(180deg,#F6E3AE,#D9B25A);color:#2A1E0A}
+.fm-chk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fm-chk li{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.55;font-weight:600;word-break:keep-all}
+.fm-chk .ck{flex:none;color:#A87C2E;font-weight:900}
+.fm-col-y .fm-chk .ck{color:#F0D89A}
+.fm-cost{margin-top:auto;padding:14px 14px 13px;border-radius:14px;text-align:center}
+.fm-cost b{display:block;font-family:'Noto Serif KR',serif;font-size:16px;line-height:1.45;font-weight:900;letter-spacing:-.02em;word-break:keep-all}
+.fm-cost span{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px;font-size:14px;font-weight:800}
+.fm-cost svg{width:17px;height:17px;flex:none}
+.fm-cost-n{border:1.5px dashed rgba(120,110,90,.5);color:#6a6454;background:#FAF8F2}
+.fm-cost-y{background:linear-gradient(180deg,#FFF6DC,#F6E3AE);color:#2A1E0A;border:1.5px solid #E6C46A}
+.fm-cost-y span{color:#1E4534}
+.fm-vs-note{margin:18px 0 0;text-align:center;font-size:14.5px;line-height:1.7;color:#3a3626;word-break:keep-all}
+.fm-vs-note b{color:#1E4534;font-weight:900}
+@media(min-width:760px){.fm-vs-grid{grid-template-columns:1fr 1fr;gap:20px}.fm-col{padding:26px 24px}}
+
+/* 가족장에 더해지는 것 — 사진 타일 */
+.fm-add{padding-bottom:30px}
+.fm-head-sub{margin:14px 0 0;color:#F5EACB;font-size:14.5px;font-weight:700;line-height:1.6;word-break:keep-all}
+.fm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
+.fm-tile .pk-ph{aspect-ratio:4/3}
+.fm-tag{position:absolute;left:9px;top:9px;padding:4px 10px;border-radius:999px;background:#1E4534;color:#F0D89A;font:800 11.5px/1.2 'Noto Sans KR',sans-serif;letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.28)}
+@media(min-width:760px){.fm-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+
+/* 광주 제휴망 */
+.fm-trust-sec{background:linear-gradient(180deg,#1E4534,#122B20);color:#F5EACB}
+.fm-trust-sec .sec-head h2{color:#FFF6DC}
+.fm-trust-sec .eyebrow{background:linear-gradient(180deg,#F6E3AE,#D9B25A);color:#2A1E0A}
+.fm-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 22px;padding:0}
+.fm-chips li{padding:9px 20px;border-radius:999px;border:1.5px solid rgba(240,216,154,.6);background:rgba(240,216,154,.1);color:#FFE9A8;font-size:16px;font-weight:900;letter-spacing:.02em}
+.fm-trio{display:grid;gap:12px}
+.fm-tr{padding:18px 18px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(240,216,154,.35)}
+.fm-tr-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#F3DDA3,#C9A15A);color:#2A1E0A;margin-bottom:10px}
+.fm-tr-ic svg{width:23px;height:23px}
+.fm-tr b{display:block;font-family:'Noto Serif KR',serif;font-size:18px;font-weight:900;color:#FFF3CC;letter-spacing:-.02em}
+.fm-tr p{margin:6px 0 0;font-size:14.5px;line-height:1.7;color:#E8E0C8;word-break:keep-all}
+.fm-trust-cta{margin-top:24px;text-align:center}
+.fm-trust-cta .phead-cta{margin:0 auto}
+@media(min-width:760px){.fm-trio{grid-template-columns:repeat(3,1fr);gap:16px}}
+
+/* 기존 '우리 가족만의…' 구역을 슬림하게 */
+body.fam .fv-sec{padding-top:44px;padding-bottom:44px}
+
+/* 진행 절차 */
+.fm-steps .vsteps{display:grid;gap:12px}
+.fm-steps .vstep{display:flex;gap:14px;align-items:flex-start;padding:16px 16px;border-radius:16px;background:#fff;border:1px solid rgba(200,164,106,.5);box-shadow:0 5px 14px rgba(120,90,40,.07)}
+.fm-steps .vstep-n{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(180deg,#245A43,#16362A);color:#F0D89A;font:900 15px/1 'Noto Serif KR',serif;box-shadow:0 3px 10px rgba(18,43,32,.3)}
+.fm-steps .vstep-b h4{margin:0;font-family:'Noto Serif KR',serif;font-size:16.5px;font-weight:900;color:#1E4534;letter-spacing:-.02em;line-height:1.4}
+.fm-steps .vstep-b p{margin:4px 0 0;font-size:14.5px;line-height:1.65;color:#4a4636;word-break:keep-all}
+
+/* 비용 안내 도식 */
+.fm-eq{display:grid;gap:6px;align-items:center;margin:0 0 20px}
+.fm-eq i{font-style:normal;text-align:center;font:900 22px/1 'Noto Serif KR',serif;color:#A87C2E}
+.fm-eq-i{padding:14px 16px;border-radius:16px;background:#fff;border:1.5px solid rgba(200,164,106,.6);text-align:center}
+.fm-eq-i b{display:block;font-family:'Noto Serif KR',serif;font-size:16.5px;font-weight:900;color:#1E4534;letter-spacing:-.02em;word-break:keep-all}
+.fm-eq-i span{display:block;margin-top:4px;font-size:13.5px;line-height:1.5;color:#5a5646;word-break:keep-all}
+.fm-eq-g{background:linear-gradient(180deg,#FFF6DC,#F6E3AE);border-color:#E6C46A}
+.fm-eq-r{background:linear-gradient(180deg,#245A43,#16362A);border-color:#C8A46A}
+.fm-eq-r b{color:#FFF3CC}.fm-eq-r span{color:#E8E0C8}
+@media(min-width:760px){.fm-eq{grid-template-columns:1fr auto 1fr auto 1fr;gap:10px}}
+
+/* 이런 분들께 / 비교 카드 / 통계 — 컴팩트 */
+.fm-who .g2,.fm-vs2 .g2{gap:12px}
+.fm-who .card,.fm-vs2 .card{padding:18px 18px 16px;border-radius:16px}
+.fm-who .card h3,.fm-vs2 .card h3{font-size:17px;line-height:1.4}
+.fm-who .card p,.fm-vs2 .card p{font-size:14.5px;line-height:1.7;word-break:keep-all}
+body.fam .trend-sec{padding-top:48px;padding-bottom:48px}
+
+/* 가족장 비용 안내 박스 — 무빈소250 조의금 박스와 같은 스타일 */
+#fm-cost .bx-brass{padding:0;overflow:hidden;border:2px solid #C8A46A;border-radius:20px;background:#fff;box-shadow:0 12px 30px rgba(120,90,40,.14)}
+#fm-cost .bx h3{display:flex;align-items:center;gap:10px;margin:0;padding:15px 20px;font-family:'Noto Serif KR',serif;font-size:clamp(18px,5vw,22px);font-weight:900;letter-spacing:-.02em;color:#FFF3CC;background:linear-gradient(180deg,#1E4534,#16362A)}
+#fm-cost .bx ul{display:grid;padding:6px 20px 8px;margin:0}
+#fm-cost .bx li{padding:11px 0 11px 30px;font-size:15px;font-weight:600;line-height:1.65;color:#2f2f2f;border-bottom:1px dashed rgba(200,164,106,.55);word-break:keep-all}
+#fm-cost .bx li:last-child{border-bottom:0}
+#fm-cost .bx li .ck{top:12px;color:#A87C2E}
+#fm-cost .bx li b{color:#1E4534;font-weight:900}
+#fm-cost .bx-note{margin:0;padding:14px 20px;font-size:14px;line-height:1.7;background:#FFF6DC;border-top:1.5px solid rgba(200,164,106,.6);color:#5a4a2c;word-break:keep-all}
