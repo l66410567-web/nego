@@ -4992,12 +4992,12 @@ a.pmq-item:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(24,52,45
 /* 히어로 */
 body.fam .phead .fm-hero-p{margin-top:12px;font-size:14.5px;line-height:1.75}
 body.fam .phead .hp{margin-top:16px}
-body.fam .phead .hp-num i{font-size:clamp(52px,16vw,88px)}
-body.fam .phead .hp-num .hq{font-size:clamp(32px,9.5vw,54px)}
+body.fam .phead .hp-num i{font-size:clamp(45px,13.6vw,76px)}
+body.fam .phead .hp-num .hq{font-size:clamp(28px,8.2vw,46px)}
 .fm-trust-line{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:6px 14px;border-radius:999px;border:1.5px solid rgba(240,216,154,.55);background:rgba(240,216,154,.1);color:#F5EACB;font-size:14px;font-weight:800;letter-spacing:-.01em}
 .fm-trust-line i{width:8px;height:8px;border-radius:50%;background:#E6C46A;box-shadow:0 0 0 4px rgba(230,196,106,.25)}
 body.fam .phead-actions{margin-top:18px}
-@media(min-width:900px){body.fam .phead .hp-num i{font-size:112px}body.fam .phead .hp-num .hq{font-size:64px}body.fam .phead .fm-hero-p{font-size:16px}}
+@media(min-width:900px){body.fam .phead .hp-num i{font-size:98px}body.fam .phead .hp-num .hq{font-size:56px}body.fam .phead .fm-hero-p{font-size:16px}}
 
 /* 가족장이란 */
 .fm-intro .wrap-narrow>p:not(.fm-quote){padding:22px 20px;border-radius:18px;background:#fff;border:1px solid rgba(200,164,106,.5);box-shadow:0 8px 22px rgba(120,90,40,.08);font-size:15.5px!important;line-height:1.85!important;word-break:keep-all}
@@ -5091,3 +5091,8 @@ body.fam .trend-sec{padding-top:48px;padding-bottom:48px}
 #fm-cost .bx li .ck{top:12px;color:#A87C2E}
 #fm-cost .bx li b{color:#1E4534;font-weight:900}
 #fm-cost .bx-note{margin:0;padding:14px 20px;font-size:14px;line-height:1.7;background:#FFF6DC;border-top:1.5px solid rgba(200,164,106,.6);color:#5a4a2c;word-break:keep-all}
+
+/* 히어로 큰 문구 크기 한 단계 축소 (전부 포함 / 제휴 적용) */
+.phead .hp-num i{font-size:clamp(46px,14.6vw,79px)}
+.phead .hp-num .hq{font-size:clamp(29px,8.6vw,50px)}
+@media(min-width:900px){.phead .hp-num i{font-size:102px}.phead .hp-num .hq{font-size:58px}}
