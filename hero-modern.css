@@ -5312,3 +5312,33 @@ body.hall .prereg-sec .pg-risk .pg-risk-note b{text-decoration-color:rgba(240,21
 /* 두 번째 카드: 핵심 한 문장을 크게 */
 .st-2 p b{font-size:1.14em;color:#16362A}
 @media(min-width:760px){.st-c{padding:32px 40px 30px}}
+
+/* ═══ “무료 사전등록” 강조 (히어로 부제) ═══ */
+.phead .phl-q{display:inline-block;white-space:nowrap;font-size:1.12em;font-weight:900;letter-spacing:-.02em;color:#F0D89A;
+  background:linear-gradient(100deg,#E6C46A 0%,#FFF6D6 42%,#E6C46A 84%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:hpShine 5.5s ease-in-out 1.2s infinite}
+@media(prefers-reduced-motion:reduce){.phead .phl-q{animation:none}}
+
+/* ═══ 구별 페이지(hall-*.html): 히어로 카드 + 장례식장 카드 ═══ */
+.phead .hp-num.hp-long i{font-size:clamp(42px,12.6vw,68px)}
+.phead .hp-num.hp-long .hq{font-size:clamp(26px,7.6vw,42px)}
+@media(min-width:900px){.phead .hp-num.hp-long i{font-size:88px}.phead .hp-num.hp-long .hq{font-size:50px}}
+body.hall-dist .hall-list{gap:14px}
+body.hall-dist .hall-card{padding:22px 18px 20px;border-radius:22px;border:1.5px solid rgba(200,164,106,.55);box-shadow:0 10px 26px rgba(120,90,40,.1)}
+body.hall-dist .hall-logo-strip{height:56px;margin:0 0 14px;padding-bottom:14px}
+body.hall-dist .hall-logo-strip .hall-logo{height:38px}
+body.hall-dist .hall-card-h{margin-bottom:14px}
+body.hall-dist .hall-card-h h3{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:900;letter-spacing:-.03em;color:#16362A}
+body.hall-dist .hall-meta{display:inline-block;margin-top:6px;padding:3px 11px;border-radius:999px;background:#F5EEDC;color:#7a5a1c;font-size:13.5px}
+body.hall-dist .hall-spec{gap:8px;padding:0;border:0;margin:0 0 14px}
+body.hall-dist .hall-spec li{padding:12px 4px;border-radius:14px;background:#FAF6EA;border:1px solid rgba(200,164,106,.4)}
+body.hall-dist .hall-spec li span{font-size:13.5px;font-weight:700;color:#7a6a40}
+body.hall-dist .hall-spec li b{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:900;color:#1E4534;white-space:nowrap}
+body.hall-dist .hall-addr{font-size:15px;line-height:1.55;color:#4a4636;margin-bottom:16px}
+body.hall-dist .hall-card-btns{gap:10px}
+body.hall-dist .hall-card-btns .btn{min-height:50px;font-size:16px;border-radius:14px}
+body.hall-dist .hall-card-btns .btn-pine{background:linear-gradient(180deg,#F3DDA3,#C9A15A);color:#2A1E0A;border:0;font-weight:900}
+body.hall-dist .figure-basis{font-size:13px;line-height:1.7}
+@media(min-width:900px){body.hall-dist .hall-list{gap:20px}body.hall-dist .hall-card{padding:26px 24px 22px}}
+body.hall-dist .hall-card-h{flex-direction:column;align-items:flex-start;gap:0}
+body.hall-dist .hall-meta{white-space:nowrap}
