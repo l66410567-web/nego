@@ -4759,3 +4759,16 @@ a.pmq-item:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(24,52,45
 .rvb-lab{margin-top:28px}
 }
 @media(prefers-reduced-motion:reduce){.rvb-bodywrap,.rvb-toggle svg{transition:none}}
+
+/* ── 무빈소250 페이지 정리(2026-12): 단서 문구는 읽을 수 있는 크기로 ── */
+.prod-foot{font-size:14px;line-height:1.75;color:#5b574a;margin:16px auto 0;max-width:640px;text-align:left}
+.prod-foot b{color:#1E4534}
+#mflow .svc250{margin-top:6px}
+@media(min-width:561px){
+  #mflow .svc250{grid-template-columns:repeat(3,1fr);gap:18px}
+  #mflow .svc250>.svc250-card:nth-last-child(2){grid-column:auto;display:block;text-align:center;padding:0 0 20px}
+  #mflow .svc250>.svc250-card:nth-last-child(2) .svc250-photo{margin:0 0 -22px;width:auto;border-radius:0;overflow:visible}
+  #mflow .svc250>.svc250-card:nth-last-child(2) .svc250-photo img{height:auto}
+  #mflow .svc250>.svc250-card:nth-last-child(2) .svc250-ico{margin:0 auto 8px}
+  #mflow .svc250>.svc250-card:nth-last-child(2) h3{margin:0 0 6px}
+}
