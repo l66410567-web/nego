@@ -4862,3 +4862,20 @@ a.pmq-item:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(24,52,45
 @media(min-width:900px){.phead{padding-top:14px}}
 
 @media(max-width:639px){.pk-g5 .pk-tile:last-child .pk-ph,.pk-g3 .pk-tile:last-child .pk-ph{aspect-ratio:16/9}}
+
+
+/* ═══ 올인원 메시지 중심 히어로 / 가격 숫자는 한 번만, 차분하게 ═══ */
+.phead .hp{margin-top:20px}
+.phead .hp-pre{font:800 clamp(15px,4.3vw,19px)/1.5 'Noto Sans KR',sans-serif;letter-spacing:-.01em;color:#F5EACB;opacity:1}
+.phead .hp-pre b{color:#EBCB78;font-weight:900}
+.phead .hp-num{margin:4px 0 8px;white-space:nowrap}
+.phead .hp-num i{font-size:clamp(54px,17vw,92px);line-height:1.05;letter-spacing:-.05em}
+.phead .hp-post{display:inline-flex;align-items:center;gap:10px;margin-top:2px;padding:9px 18px 9px 10px;border-radius:16px;border:2px solid #C8A46A;background:linear-gradient(180deg,#FFFDF7,#F5EEDC);
+  font:800 clamp(14.5px,4vw,18px)/1.4 'Noto Sans KR',sans-serif;color:#2A1E0A;letter-spacing:-.01em;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.phead .hp-post b{color:#1E4534;font-weight:900}
+@media(min-width:900px){.phead .hp{margin-top:26px}.phead .hp-num i{font-size:118px}.phead .hp-pre{font-size:22px}.phead .hp-post{font-size:20px}}
+.prod-price b{font-size:clamp(40px,11.5vw,56px)}
+.prod-price span{font-size:clamp(20px,5.5vw,28px)}
+@media(min-width:900px){.prod-price b{font-size:64px}.prod-price span{font-size:30px}}
+.pk-total-l{font-size:15px;letter-spacing:.02em}
+.pk-total-p{font-size:clamp(34px,10vw,48px)}
