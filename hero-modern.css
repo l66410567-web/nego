@@ -5149,3 +5149,27 @@ body.fam .trend-lead{font-size:clamp(16.5px,4.4vw,19px)}
 body.fam .trend-card p{font-size:17px}
 .fm-quote,.fm-cost b,.fm-eq-i b,body.fam .sec-head h2{text-wrap:balance}
 .fm-quote{font-size:clamp(22px,6.4vw,34px)}
+
+/* ═══ 가족장: 통계 섹션 압축 + 사전등록 혜택 안내 ═══ */
+body.fam .trend-sec .sec-head h2{color:#FFF6DC}
+body.fam .trend-sec{padding-top:44px;padding-bottom:44px}
+body.fam .trend-sec .sec-head{margin-bottom:14px}
+body.fam .trend-lead{margin-bottom:22px}
+body.fam .trend-grid{gap:12px;margin-bottom:0}
+body.fam .trend-card{padding:18px 18px 14px}
+body.fam .trend-card .trend-num{font-size:34px;line-height:1.1}
+body.fam .trend-card p{font-size:16.5px;line-height:1.55;margin-top:6px}
+@media(min-width:760px){body.fam .trend-grid{grid-template-columns:repeat(3,1fr)}body.fam .trend-grid .trend-card:last-child:nth-child(odd){grid-column:auto}}
+body.fam .pgstrip{padding:30px 24px;gap:22px}
+body.fam .pgstrip-tag{font-size:12.5px}
+body.fam .pgstrip-ttl{font-size:clamp(22px,6vw,28px);line-height:1.4;text-decoration:none}
+.fm-bn{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fm-bn li{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(240,216,154,.35);color:#F5EACB;font-size:14.5px;font-weight:600;line-height:1.4;word-break:keep-all}
+.fm-bn li svg{flex:none;width:18px;height:18px;padding:3px;border-radius:50%;background:#E6C46A;color:#1E4534}
+.fm-bn li b{color:#FFE9A8;font-weight:900}
+body.fam .pgstrip-sub{font-size:14px;margin-top:14px;line-height:1.7}
+body.fam .pgstrip-btn{height:56px;font-size:17px}
+body.fam .pgstrip-micro{font-size:13px}
+@media(max-width:420px){.fm-bn li{font-size:13.5px;padding:9px 9px;gap:6px}}
+@media(min-width:900px){.fm-bn{grid-template-columns:repeat(4,auto);justify-content:start}body.fam .pgstrip{padding:34px 36px}}
+@media(max-width:560px){.fm-bn{grid-template-columns:1fr;gap:7px}.fm-bn li{font-size:15px;padding:10px 14px;gap:10px}.fm-bn li svg{width:20px;height:20px}}
