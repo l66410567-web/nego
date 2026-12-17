@@ -4772,3 +4772,34 @@ a.pmq-item:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(24,52,45
   #mflow .svc250>.svc250-card:nth-last-child(2) .svc250-ico{margin:0 auto 8px}
   #mflow .svc250>.svc250-card:nth-last-child(2) h3{margin:0 0 6px}
 }
+
+
+/* ═══ 무빈소250: 가격 숫자 크게 + 연출 ═══ */
+/* 히어로 — 250만원이 첫 화면의 주인공 */
+.phead .hp{margin:16px 0 0;display:flex;flex-direction:column;align-items:flex-start;line-height:1;animation:hpIn .9s cubic-bezier(.2,.7,.2,1) both}
+.phead .hp-pre{font:800 18px 'Noto Sans KR',sans-serif;letter-spacing:.08em;color:#F5EACB;opacity:.9}
+.phead .hp-num{display:flex;align-items:baseline;gap:6px;margin:2px 0 4px;font-family:'Noto Serif KR',serif;font-weight:900;letter-spacing:-.04em;
+  background:linear-gradient(100deg,#B98A2E 0%,#F6E3AE 28%,#FFF6D6 38%,#E6C46A 52%,#B98A2E 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 18px rgba(230,196,106,.28));animation:hpShine 5.5s ease-in-out 1.2s infinite}
+.phead .hp-num i{font-style:normal;font-size:clamp(84px,27vw,132px);line-height:.95}
+.phead .hp-num u{text-decoration:none;font-size:clamp(34px,10.5vw,50px);line-height:1;letter-spacing:-.02em}
+.phead .hp-post{font:700 clamp(17px,4.9vw,22px)/1.4 'Noto Serif KR',serif;color:#F5EACB;letter-spacing:-.01em}
+.phead .hp-post b{color:#EBCB78}
+@keyframes hpIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes hpShine{0%,55%{background-position:100% 0}100%{background-position:-120% 0}}
+@media(min-width:900px){.phead .hp{margin-top:22px}.phead .hp-num i{font-size:148px}.phead .hp-num u{font-size:56px}.phead .hp-post{font-size:24px}}
+
+/* 가격 카드 — 큰 숫자 + 완료 시 살짝 튕김 */
+.prod-price{padding:34px 0 8px;position:relative}
+.prod-price b{display:inline-block;font-family:'Noto Serif KR',serif;font-size:clamp(54px,16.5vw,92px);line-height:1;font-weight:900;letter-spacing:-.045em;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#2F7050 0%,#1E4534 60%,#122B20 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.prod-price span{font-size:clamp(24px,7vw,38px);font-weight:900;color:#1E4534;margin-left:6px}
+.prod-price::after{content:"";display:block;width:84px;height:3px;margin:16px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,#C8A46A,transparent)}
+.prod-price.pop b{animation:pricePop .55s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pricePop{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
+@media(min-width:900px){.prod-price b{font-size:92px}}
+
+/* 스크롤 등장 */
+.rv-on .rv{opacity:0;transform:translateY(24px);transition:opacity .75s ease var(--rvd,0ms),transform .75s cubic-bezier(.2,.7,.2,1) var(--rvd,0ms)}
+.rv-on .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.phead .hp,.phead .hp-num,.prod-price.pop b{animation:none}.rv-on .rv{opacity:1;transform:none;transition:none}}
