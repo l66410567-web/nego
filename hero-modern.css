@@ -4945,3 +4945,10 @@ a.pmq-item:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(24,52,45
 #sec-guide .figure-basis{font-size:12.5px;line-height:1.6;padding:0 6px}
 #sec-guide .sec-head h2,#sec-bui .sec-head h2,#sec-faq .sec-head h2{word-break:keep-all}
 #sec-guide .sec-head h2{font-size:clamp(20px,5.4vw,30px)}
+
+/* 히어로: 장례식장·유골함 강조 / 가격 부기 */
+.phead .hp-pre{text-wrap:balance}
+.phead .hp-pre .hp-key{color:#FFE9A8;padding:0 3px;background:linear-gradient(transparent 62%,rgba(235,203,120,.38) 62%);font-weight:900}
+.urnx-b h3 small{display:inline-block;margin:0 0 0 7px;font-size:11px;font-weight:600;color:#8A866F;vertical-align:middle}
+.pk-tile p small.pk-val{display:inline;font-size:11px;font-weight:600;color:#8a7a5c;white-space:nowrap}
+.pk-gh h4 .opt{white-space:nowrap}
