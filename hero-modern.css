@@ -5195,3 +5195,100 @@ body.fam .phead .hp-post{font-size:clamp(14.5px,4vw,18px)}
 .phead h1 .hl{text-wrap:balance}
 @media(max-width:380px){.no-hall-links .phead h1{font-size:25px}}
 @media(max-width:380px){.no-hall-links .phead h1.ph-ul-red{font-size:22.5px;letter-spacing:-.045em}}
+
+/* ═══════════ 장례식장 혜택(hall.html) — 무빈소250·가족장과 같은 디자인 언어 ═══════════ */
+body.hall .phead .fm-hero-p{margin-top:12px;font-size:14.5px;line-height:1.75}
+body.hall .phead .hp{margin-top:20px}
+.fm-quote-line{font-size:14px;line-height:1.5}
+.fm-quote-line b{color:#F0D89A;font-weight:900}
+@media(min-width:900px){body.hall .phead .fm-hero-p{font-size:16px}}
+body.hall .sec-head h2{font-size:clamp(27px,7.6vw,42px);font-weight:900;letter-spacing:-.035em;line-height:1.3;color:#16362A;text-wrap:balance}
+body.hall .sec-head .eyebrow{font-size:15px;padding:7px 18px}
+body.hall .sec-head .hl{background:none;box-shadow:none;color:#A87C2E}
+body.hall .sec-head .hl::after{display:none}
+
+/* 무료 사전등록 영역 */
+body.hall .pg-title{font-size:clamp(27px,7.6vw,42px);line-height:1.32;text-wrap:balance}
+body.hall .pg-hl::after{display:none}
+body.hall .pg-hl{color:#A87C2E}
+body.hall .pg-lead{font-size:clamp(16px,4.2vw,18px);line-height:1.8}
+body.hall .pg-card{border-radius:20px;border:1.5px solid rgba(200,164,106,.6);box-shadow:0 10px 26px rgba(120,90,40,.1)}
+body.hall .pg-card-lab{font-size:15px}
+body.hall .pg-zero i{font-size:30px}
+body.hall .pg-zero span{font-size:14px}
+body.hall .pg-risk-note{font-size:14px}
+body.hall .pg-benefits li{gap:14px;padding:15px 0;align-items:center}
+body.hall .pg-b-num{display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;background:linear-gradient(180deg,#245A43,#16362A);color:#F0D89A}
+body.hall .pg-b-num svg{width:16px;height:16px}
+body.hall .pg-b-tx b{font-size:clamp(16px,4.3vw,18px)}
+body.hall .pg-b-tx small{font-size:14px}
+body.hall .pg-who{border-radius:18px}
+body.hall .pg-who-lab{font-size:14.5px}
+body.hall .pg-who-list span{font-size:14.5px;padding:8px 14px}
+body.hall .pg-btn{min-height:58px;font-size:18px}
+body.hall .pg-cta-micro{font-size:14px}
+body.hall .pg-cta-tel{font-size:14.5px}
+body.hall .pg-foot{font-size:13px}
+
+/* 지원 확인 띠 */
+body.hall .alert .alert-title{font-size:clamp(17px,4.6vw,21px)}
+body.hall .alert .alert-note{font-size:13.5px}
+
+/* 상담 한 번으로 받으시는 것 — 타일 */
+.hl-ben{padding-bottom:34px}
+.hl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.hl-tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:18px 12px 16px;border-radius:18px;background:#fff;border:1.5px solid rgba(200,164,106,.6);box-shadow:0 8px 20px rgba(120,90,40,.1)}
+.hl-ic{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;background:linear-gradient(180deg,#245A43,#16362A);color:#F0D89A;box-shadow:0 3px 10px rgba(18,43,32,.3)}
+.hl-ic svg{width:25px;height:25px}
+.hl-t{margin:0;font-size:15.5px;line-height:1.45;font-weight:700;color:#2a2a2a;word-break:keep-all}
+.hl-v{margin:0;font-size:15px;font-weight:700;color:#4a4636}
+.hl-v b{display:block;font-family:'Noto Serif KR',serif;font-size:clamp(22px,6vw,26px);line-height:1.2;font-weight:900;color:#1E4534;letter-spacing:-.03em}
+.hl-note{margin:18px 0 0;text-align:center;font-size:14.5px;line-height:1.7;color:#5a5646;word-break:keep-all}
+@media(min-width:760px){.hl-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.hl-tile{padding:24px 16px 20px}}
+
+/* 패키지 */
+body.hall .pkg{border-radius:22px;padding:30px 22px 24px;border:1.5px solid rgba(200,164,106,.55)}
+body.hall .pkg.pick{border:2.5px solid #C8A46A;box-shadow:0 18px 40px rgba(200,164,106,.28)}
+body.hall .pkg-pick-tag{font-size:14px;padding:6px 16px}
+body.hall .pkg-size{font-size:14.5px;font-weight:700;color:#7a6a40}
+body.hall .pkg h3{font-size:25px;font-weight:900;letter-spacing:-.03em}
+body.hall .pkg li{font-size:16px;line-height:1.55}
+body.hall .pkg-cond{font-size:13px}
+body.hall .pkg .btn{min-height:52px;font-size:16.5px}
+body.hall .pkg-grid{gap:16px}
+@media(min-width:900px){body.hall .pkg.pick{transform:scale(1.035)}body.hall .pkg.pick:hover{transform:scale(1.035) translateY(-6px)}}
+body.hall .pkg-notice{margin-top:22px;border-radius:16px;border:1.5px dashed rgba(168,124,46,.55);background:#FFFDF7;overflow:hidden}
+body.hall .pkg-notice>summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:15px 18px;font-size:16px;font-weight:900;color:#1E4534;list-style:none}
+body.hall .pkg-notice>summary::-webkit-details-marker{display:none}
+body.hall .pkg-notice>summary::after{content:"＋";margin-left:auto;font-size:20px;color:#A87C2E}
+body.hall .pkg-notice[open]>summary::after{content:"－"}
+body.hall .pkg-notice>ul{margin:0;padding:2px 18px 6px 36px;display:grid;gap:8px}
+body.hall .pkg-notice li{font-size:15px;line-height:1.7}
+body.hall .pkg-notice-f{margin:0;padding:6px 18px 16px;font-size:13.5px;line-height:1.7;color:#6a6454}
+
+/* 신뢰의 근거 */
+.hl-why{margin-bottom:30px}
+.hl-why-h{margin:0 0 16px;text-align:center;font-family:'Noto Serif KR',serif;font-size:clamp(20px,5.4vw,26px);font-weight:900;letter-spacing:-.03em;line-height:1.4;color:#16362A;text-wrap:balance}
+.hl-why-h .hl{background:none;color:#A87C2E}
+.hl-why-g{display:grid;gap:12px}
+.hl-why-c{display:flex;gap:14px;align-items:flex-start;padding:18px 16px;border-radius:18px;background:#fff;border:1.5px solid rgba(200,164,106,.6);box-shadow:0 8px 20px rgba(120,90,40,.1)}
+.hl-why-c p{margin:0;font-size:16px;line-height:1.7;color:#3a3a3a;word-break:keep-all}
+.hl-why-c b{color:#1E4534;font-weight:900}
+.hl-why .bx-note{margin-top:16px;font-size:14.5px;line-height:1.7}
+@media(min-width:860px){.hl-why-g{grid-template-columns:1fr 1fr;gap:16px}}
+body.hall .dist-nav{gap:10px}
+body.hall .dist-nav-a{font-size:16px;font-weight:800;padding:12px 22px}
+
+/* 맨 아래 사전등록 띠 */
+body.hall .pgstrip{padding:30px 24px;gap:22px}
+body.hall .pgstrip-tag{font-size:12.5px}
+body.hall .pgstrip-ttl{font-size:clamp(22px,6vw,28px);line-height:1.4;text-decoration:none}
+body.hall .pgstrip-sub{font-size:14px;margin-top:14px;line-height:1.7}
+body.hall .pgstrip-btn{height:56px;font-size:17px}
+body.hall .pgstrip-micro{font-size:13px}
+@media(min-width:900px){body.hall .pgstrip{padding:34px 36px}}
+/* 사전등록 영역 밑줄: 거친 빨간색 → 얇은 금색으로 통일 */
+body.hall .pg-title{text-decoration-color:rgba(200,164,106,.9);text-decoration-thickness:2px;text-underline-offset:9px}
+body.hall .pg-hl{text-decoration:none;color:#A87C2E}
+body.hall .prereg-sec .pg-risk .pg-risk-note b{text-decoration-color:rgba(240,216,154,.8);text-decoration-thickness:1.5px}
+@media(max-width:640px){body.hall .pg-title{text-decoration-thickness:1.5px;text-underline-offset:6px}}
