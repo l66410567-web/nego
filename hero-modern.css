@@ -4981,3 +4981,9 @@ a.pmq-item:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(24,52,45
 @media(min-width:640px){.pk-head{padding:40px 24px 50px}.pk-head .pk-title{font-size:44px}.pk-head .pk-eyebrow{font-size:15px}.pk-arrows svg{width:40px;height:24px}}
 .pk-arrows svg{width:40px;height:24px}
 .pk-head .pk-title em{display:inline-block;margin:4px 0 2px}
+
+/* 밑줄·형광펜 강조 제거 — 색/굵기로만 강조 */
+.phead .hp-pre .hp-key{background:none;padding:0;color:#FFD97A;font-weight:900;font-size:1.06em}
+#sec-bui .bx li b,#sec-faq .faq-a b{background:none;color:#1E4534;font-weight:900}
+.pk-head .pk-title em::after{display:none}
+.pk-call b,.faq-cta b{border-bottom:0;color:#1E4534;font-weight:900}
