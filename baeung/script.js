@@ -204,3 +204,13 @@ const CONFIG = {
     addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
   }
 })();
+
+/* 휴대폰 메뉴 열기·닫기 */
+(function(){
+  var btn=document.querySelector('.m-menu-btn'),menu=document.getElementById('m-menu');if(!btn||!menu)return;
+  function open(){menu.hidden=false;btn.setAttribute('aria-expanded','true');document.documentElement.style.overflow='hidden';var c=menu.querySelector('.m-menu-close');c&&c.focus();}
+  function close(){menu.hidden=true;btn.setAttribute('aria-expanded','false');document.documentElement.style.overflow='';}
+  btn.addEventListener('click',open);
+  menu.addEventListener('click',function(e){if(e.target===menu||e.target.closest('.m-menu-close')||e.target.closest('a'))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){close();btn.focus();}});
+})();
