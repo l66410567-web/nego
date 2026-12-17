@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20260927-m1">
-<link rel="stylesheet" href="hero-modern.css?v=20270117-m5">
+<link rel="stylesheet" href="hero-modern.css?v=20270117-m7">
 <!-- 네이버 전환추적 공통 스크립트 -->
 <script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
 <script type="text/javascript">
@@ -144,7 +144,7 @@ if(window.wcs){wcs.inflow();wcs_do(_nasa);}
 <div class="urnx-grid">
 <article class="urnx-c">
 <div class="urnx-ph urnx-pair"><img class="pa" src="svc250/pro-jar2.jpg" alt="고급 진공 유골함 — 은빛 학 문양" width="360" height="360" loading="lazy"><img class="pb" src="svc250/pro-jar1.jpg" alt="고급 진공 유골함 — 연분홍 꽃 문양" width="360" height="360" loading="lazy"><span class="urnx-no">01</span></div>
-<div class="urnx-b"><span class="urnx-tag">봉안당 안치</span><h3>고급 진공 유골함</h3><p>품격을 갖춘 프리미엄 진공 유골함을 기본으로 모십니다. 저가 유골함은 쓰지 않으며, 함 비용을 따로 받지 않습니다.</p></div>
+<div class="urnx-b"><span class="urnx-tag">봉안당 안치</span><h3>고급 진공 유골함</h3><p>품격을 갖춘 프리미엄 진공 유골함을 기본으로 모십니다. 저가 유골함은 쓰지 않으며, 함 비용을 <b>따로 받지 않습니다.</b></p></div>
 </article>
 <article class="urnx-c">
 <div class="urnx-ph urnx-pair"><img class="pa" src="svc250/pro-hanji1.jpg?v=2" alt="명인 수제 한지봉안함 — 초록 한지함" width="360" height="360" loading="lazy"><img class="pb" src="svc250/pro-hanji3.jpg" alt="명인 수제 한지봉안함 — 연꽃 자수 한지함" width="720" height="720" loading="lazy"><span class="urnx-no">02</span></div>
@@ -466,7 +466,7 @@ if(window.wcs){wcs.inflow();wcs_do(_nasa);}
 <p class="sbx-foot">병원·지인 소개가 없어도 더 나은 조건으로 안내합니다.</p>
 </div>
 </section>
-<section class="sec" style="background:var(--hanji)">
+<section class="sec" id="sec-bui" style="background:var(--hanji)">
 <div class="wrap-narrow">
 <div class="sec-head">
 <span class="eyebrow">가장 많이 묻는 질문</span>
@@ -487,21 +487,22 @@ if(window.wcs){wcs.inflow();wcs_do(_nasa);}
 <div class="obit-wrap">
 <h3 class="obit-title">“무빈소 장례, 부고 문자는 이렇게 쓰세요”</h3>
 <p class="obit-lead">빈소가 없어도 소식은 이렇게 전하실 수 있습니다. 아래 <b>무빈소 부고 문자 예시</b>를 그대로 참고해 쓰시고, 상황에 맞게 바꾸시면 됩니다.</p>
+<p class="obit-hint" aria-hidden="true">옆으로 넘겨 네 가지 예시를 보세요 <i>→</i></p>
 <div class="obit-grid">
 <div class="obit-msg">
-<div class="obit-msg-h">예시 ① · 조문 사양 + 조의금 계좌 안내</div>
+<div class="obit-msg-h"><span>예시 ① · 조문 사양 + 조의금 계좌 안내</span><button type="button" class="obit-copy">문구 복사</button></div>
 <div class="obit-msg-b">[부고]<br><br>아버님 <span class="ph">故 홍○○</span> 님께서<br><span class="ph">2026년 O월 O일</span> 별세하셨습니다.<br><br>고인과 유가족의 뜻에 따라<br>빈소 없이 가족끼리 조용히 모시며,<br><b>조문은 정중히 사양</b>합니다.<br><br>멀리서 마음 전해 주실 분들을 위해<br>아래 계좌를 남깁니다.<br><span class="ph">△△은행 000-0000-0000 홍○○</span><br><br>따뜻한 마음에 깊이 감사드립니다.<br>상주 <span class="ph">홍○○</span> 올림<br>문의 <span class="ph">010-0000-0000</span></div>
 </div>
 <div class="obit-msg">
-<div class="obit-msg-h">예시 ② · 조문·부의금 모두 정중히 사양</div>
+<div class="obit-msg-h"><span>예시 ② · 조문·부의금 모두 정중히 사양</span><button type="button" class="obit-copy">문구 복사</button></div>
 <div class="obit-msg-b">[부고]<br><br>어머님 <span class="ph">故 김○○</span> 님께서<br><span class="ph">2026년 O월 O일</span> 별세하셨습니다.<br><br>고인의 뜻에 따라 <b>빈소 없이</b><br>가족장으로 조용히 모시게 되었습니다.<br><br><b>조문과 부의금은 정중히 사양</b>하오니<br>너그러이 헤아려 주시기 바랍니다.<br><br>그동안 베풀어 주신 정에<br>깊이 감사드립니다.<br>상주 <span class="ph">김○○</span> 올림</div>
 </div>
 <div class="obit-msg">
-<div class="obit-msg-h">예시 ③ · 간단·정중형 (계좌 포함)</div>
+<div class="obit-msg-h"><span>예시 ③ · 간단·정중형 (계좌 포함)</span><button type="button" class="obit-copy">문구 복사</button></div>
 <div class="obit-msg-b">[부고]<br><br><span class="ph">故 홍○○</span> 님(<span class="ph">홍○○</span>의 부친)께서<br><span class="ph">2026년 O월 O일</span> 별세하셨습니다.<br><br>빈소 없이 가족장으로 조용히 모시며,<br><b>조문은 정중히 사양</b>합니다.<br><br>마음 전해 주실 분은 아래로 부탁드립니다.<br><span class="ph">△△은행 000-0000-0000 홍○○</span><br><br>감사합니다.<br>상주 <span class="ph">홍○○</span> · <span class="ph">010-0000-0000</span></div>
 </div>
 <div class="obit-msg">
-<div class="obit-msg-h">예시 ④ · 장례를 마친 뒤 알리는 부고</div>
+<div class="obit-msg-h"><span>예시 ④ · 장례를 마친 뒤 알리는 부고</span><button type="button" class="obit-copy">문구 복사</button></div>
 <div class="obit-msg-b">[부고 · 사후 인사]<br><br>아버님 <span class="ph">故 홍○○</span> 님을<br><span class="ph">2026년 O월 O일</span>,<br>고인의 뜻에 따라 <b>빈소 없이</b><br>가족끼리 조용히 모셨습니다.<br><br>경황이 없어 미처 알려드리지 못한 점<br>너그러이 양해 부탁드립니다.<br><br>생전에 베풀어 주신 정에<br>깊이 감사드립니다.<br>상주 <span class="ph">홍○○</span> 올림</div>
 </div>
 </div>
@@ -509,7 +510,7 @@ if(window.wcs){wcs.inflow();wcs_do(_nasa);}
 </div>
 </div>
 </section>
-<section class="sec">
+<section class="sec" id="sec-faq">
 <div class="wrap">
 <div class="sec-head">
 <span class="eyebrow">자주 묻는 질문</span>
@@ -523,15 +524,15 @@ if(window.wcs){wcs.inflow();wcs_do(_nasa);}
 </div>
 <div class="faq-i">
 <button class="faq-q">무빈소 전용 장례식장을 이용하면 무엇이 좋은가요? 비용은 따로 드나요?<span class="pm-i">＋</span></button>
-<div class="faq-a"><p>무빈소 전용 장례식장은 안치·염습·입관 등 무빈소 절차에 맞춰 운영되어 전문적이고 진행이 편리합니다. 빛고을 무빈소250은 전용 장례식장 이용 비용을 250만원에 포함해 추가비용이 없습니다. 다만 화장장 사용료와 장지(봉안당·자연장) 시설 비용은 공공요금·실비로 별도입니다.</p></div>
+<div class="faq-a"><p>무빈소 전용 장례식장은 안치·염습·입관 등 무빈소 절차에 맞춰 운영되어 전문적이고 진행이 편리합니다. 빛고을 무빈소250은 전용 장례식장 이용 비용을 250만원에 포함해 <b>추가비용이 없습니다.</b> 다만 <b>화장장 사용료와 장지(봉안당·자연장) 시설 비용은 공공요금·실비로 별도</b>입니다.</p></div>
 </div>
 <div class="faq-i">
 <button class="faq-q">무빈소 장례에 추가로 드는 비용은 없나요? ‘저렴하게’ 광고가 걱정돼요.<span class="pm-i">＋</span></button>
-<div class="faq-a"><p>안치·염습·입관, 관·수의·직계상복, 운구 차량, 의전 진행까지 무빈소에 필요한 항목은 저희 비용에 대부분 포함해 합리적인 정찰 비용으로 모십니다. 성격상 별도인 것은 화장장 사용료(공공요금)·유골함·봉안당/수목장 등 장지 비용뿐이며, 이 부분도 상담에서 총액으로 먼저 투명하게 안내드려 진행 중 갑자기 늘어나는 청구가 없습니다. ‘가장 싼 금액’만 보고 정하면 추가청구로 총액이 더 커지는 곳이 많으니, 추가비용까지 포함한 총액과 예우를 함께 비교하세요.</p></div>
+<div class="faq-a"><p>안치·염습·입관, 관·수의·직계상복, 운구 차량, 의전 진행까지 무빈소에 필요한 항목은 저희 비용에 대부분 포함해 합리적인 정찰 비용으로 모십니다. 성격상 별도인 것은 <b>화장장 사용료(공공요금)·유골함·봉안당/수목장 등 장지 비용뿐</b>이며, 이 부분도 상담에서 총액으로 먼저 투명하게 안내드려 <b>진행 중 갑자기 늘어나는 청구가 없습니다.</b> ‘가장 싼 금액’만 보고 정하면 추가청구로 총액이 더 커지는 곳이 많으니, 추가비용까지 포함한 총액과 예우를 함께 비교하세요.</p></div>
 </div>
 <div class="faq-i">
 <button class="faq-q">온라인 조문관은 무엇인가요? 비용이 따로 드나요?<span class="pm-i">＋</span></button>
-<div class="faq-a"><p>빈소가 없어도 조문하고 싶은 분들이 링크 하나로 헌화하고 글을 남길 수 있는 온라인 공간입니다. 담당 장례지도사가 만들어 드리며 무빈소250에 포함되어 있어 따로 받지 않습니다. 링크를 받은 분만 볼 수 있고, 발인 후 49일까지 열어 두었다가 비공개로 전환합니다. 부의금은 상주 본인 계좌로 직접 전달되며 빛고을장례119는 받거나 보관하지 않습니다.</p></div>
+<div class="faq-a"><p>빈소가 없어도 조문하고 싶은 분들이 링크 하나로 헌화하고 글을 남길 수 있는 온라인 공간입니다. 담당 장례지도사가 만들어 드리며 무빈소250에 포함되어 있어 따로 받지 않습니다. 링크를 받은 분만 볼 수 있고, 발인 후 49일까지 열어 두었다가 비공개로 전환합니다. 부의금은 상주 본인 계좌로 직접 전달되며 <b>빛고을장례119는 받거나 보관하지 않습니다.</b></p></div>
 </div>
 <div class="faq-i">
 <button class="faq-q">손님이 없어 서운하거나 예의에 어긋나지 않을까 걱정돼요.<span class="pm-i">＋</span></button>
@@ -539,7 +540,7 @@ if(window.wcs){wcs.inflow();wcs_do(_nasa);}
 </div>
 <div class="faq-i">
 <button class="faq-q">무빈소 장례를 하면 부의금(조의금)을 못 받나요?<span class="pm-i">＋</span></button>
-<div class="faq-a"><p>아닙니다. 무빈소 장례여도 부의금(조의금)은 받으실 수 있습니다. 부고에 조의금 계좌를 함께 안내하면 오시지 못하는 분도 마음을 전하실 수 있고, 조문은 사양하고 소식만 전하는 것도 가능합니다. 반대로 가족 뜻에 따라 받지 않기로 하셔도 됩니다. ‘무빈소 = 부의금 못 받음’은 오해이며, 받을지 여부는 가족의 선택입니다.</p></div>
+<div class="faq-a"><p><b>아닙니다. 무빈소 장례여도 부의금(조의금)은 받으실 수 있습니다.</b> 부고에 조의금 계좌를 함께 안내하면 오시지 못하는 분도 마음을 전하실 수 있고, 조문은 사양하고 소식만 전하는 것도 가능합니다. 반대로 가족 뜻에 따라 받지 않기로 하셔도 됩니다. ‘무빈소 = 부의금 못 받음’은 오해이며, 받을지 여부는 가족의 선택입니다.</p></div>
 </div>
 <div class="faq-more" id="faqMore" hidden>
 <div class="faq-i">
@@ -611,11 +612,12 @@ if(window.wcs){wcs.inflow();wcs_do(_nasa);}
 <div class="faq-a"><p>네. 생계·의료·주거급여 기초생활수급자가 사망하면 장제를 치른 분에게 장제급여(1구당 약 80만 원)가 지급됩니다. 광주광역시는 별도로 「복지장례(공영장례) 지원 조례」를 운영해 저소득층·무연고자의 장례를 지원합니다. 신청은 사망자 주소지 행정복지센터(주민센터)에서 하며, 저희가 확인을 도와드립니다.</p></div>
 </div>
 </div>
+<p class="faq-cta">원하시는 답을 못 찾으셨나요? <a href="tel:15339657">24시간 <b>1533-9657</b></a> 로 바로 물어보세요.</p>
 <div class="faq-more-wrap"><button type="button" class="faq-more-btn" id="faqMoreBtn" aria-expanded="false" aria-controls="faqMore" onclick="var m=document.getElementById('faqMore');var o=m.hasAttribute('hidden');if(o){m.removeAttribute('hidden')}else{m.setAttribute('hidden','')}this.setAttribute('aria-expanded',o?'true':'false');this.firstChild.nodeValue=o?'질문 접기':'질문 더 보기 (17)'">질문 더 보기 (17)</button></div>
 </div>
 </div>
 </section>
-<section class="sec" style="background:var(--hanji)">
+<section class="sec" id="sec-guide" style="background:var(--hanji)">
 <div class="wrap-narrow">
 <div class="sec-head">
 <span class="eyebrow">꼭 알아두실 안내</span>
@@ -625,7 +627,7 @@ if(window.wcs){wcs.inflow();wcs_do(_nasa);}
 <div class="guide-grid">
 <div class="guide-card">
 <div class="guide-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-<h3>사망 후 24시간이 지나야 화장할 수 있습니다</h3>
+<span class="guide-tag">법으로 정해진 시간</span><h3>사망 후 24시간이 지나야 화장할 수 있습니다</h3>
 <p>「장사 등에 관한 법률」 제6조에 따라 <b>사망(또는 사산)한 때부터 24시간이 지난 뒤</b>에야 화장·매장을 할 수 있습니다. 무빈소 장례라도 이 시간은 지켜야 하므로, 화장장 예약 일정을 함께 조율해 <b>절차가 지체되지 않도록</b> 준비해 드립니다.</p>
 <span class="guide-em">단, <b>감염병으로 사망</b>해 시장·군수·구청장이 확산 방지를 위해 긴급 조치가 필요하다고 인정한 경우, 임신 7개월 미만의 사산아 등은 <b>24시간 이내에도 화장이 가능</b>합니다.</span>
 <p>광주 지역은 <b>영락공원 등 공설 화장시설</b>을 이용하며, 예약은 e하늘 장사정보시스템을 통해 진행됩니다. 예약과 일정 조율을 저희가 도와드립니다.</p>
@@ -633,9 +635,9 @@ if(window.wcs){wcs.inflow();wcs_do(_nasa);}
 </div>
 <div class="guide-card">
 <div class="guide-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10Z"/><path d="M9 11l2 2 4-4"/></svg></div>
-<h3>기초생활수급자는 광주광역시 장례 지원을 받을 수 있습니다</h3>
+<span class="guide-tag">받을 수 있는 지원</span><h3>기초생활수급자는 광주광역시 장례 지원을 받을 수 있습니다</h3>
 <p>생계·의료·주거급여 <b>기초생활수급자</b>가 사망하면, 장제를 실제로 치른 분에게 「국민기초생활보장법」에 따른 <b>장제급여(1구당 약 80만 원)</b>가 지급됩니다.</p>
-<span class="guide-em">광주광역시는 여기에 더해 <b>「광주광역시 복지장례(공영장례) 지원 조례」</b>를 운영합니다. 무연고자·저소득층(기초수급·차상위 등)이 빈소 마련과 장례 절차를 안정적으로 치를 수 있도록 <b>공영장례를 지원</b>합니다.</p>
+<span class="guide-em">광주광역시는 여기에 더해 <b>「광주광역시 복지장례(공영장례) 지원 조례」</b>를 운영합니다. 무연고자·저소득층(기초수급·차상위 등)이 빈소 마련과 장례 절차를 안정적으로 치를 수 있도록 <b>공영장례를 지원</b>합니다.</span>
 <p>신청은 <b>사망자 주소지의 읍·면·동 행정복지센터</b>에서 하며, 사망진단서·신분증·통장 사본 등이 필요합니다. 지원 대상·금액은 연도와 자치구에 따라 달라질 수 있어, 저희가 상담 시 <b>해당 구청·주민센터 확인을 함께 도와드립니다.</b></p>
 <p class="guide-src">근거: 국민기초생활보장법 제14조(장제급여) · 광주광역시 복지장례 지원 조례</p>
 </div>
@@ -863,6 +865,20 @@ if(window.wcs){wcs.inflow();wcs_do(_nasa);}
     },{threshold:.6});
     po.observe(priceEl);
   }
+})();
+</script>
+<script>
+/* 부고 문구 복사 */
+(function(){
+  function plain(el){ return (el.innerText||el.textContent||'').replace(/\n{3,}/g,'\n\n').trim(); }
+  document.querySelectorAll('.obit-copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=plain(btn.closest('.obit-msg').querySelector('.obit-msg-b'));
+      var done=function(){ var o=btn.textContent; btn.textContent='복사됨 ✓'; btn.classList.add('ok'); setTimeout(function(){ btn.textContent=o; btn.classList.remove('ok'); },1600); };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,function(){ fb(); }); } else { fb(); }
+      function fb(){ var a=document.createElement('textarea'); a.value=t; a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(a); done(); }
+    });
+  });
 })();
 </script>
 </body>
