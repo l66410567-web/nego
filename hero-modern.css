@@ -5173,3 +5173,25 @@ body.fam .pgstrip-micro{font-size:13px}
 @media(max-width:420px){.fm-bn li{font-size:13.5px;padding:9px 9px;gap:6px}}
 @media(min-width:900px){.fm-bn{grid-template-columns:repeat(4,auto);justify-content:start}body.fam .pgstrip{padding:34px 36px}}
 @media(max-width:560px){.fm-bn{grid-template-columns:1fr;gap:7px}.fm-bn li{font-size:15px;padding:10px 14px;gap:10px}.fm-bn li svg{width:20px;height:20px}}
+
+/* ═══ 히어로 정리: 핵심 문구를 한 장의 카드로 모으기 (무빈소250 · 가족장 공통) ═══ */
+.phead h1.ph-ul-red{text-decoration-color:rgba(230,196,106,.85);text-decoration-thickness:2px;text-underline-offset:9px}
+@media(max-width:640px){.phead h1.ph-ul-red{text-decoration-thickness:1.5px;text-underline-offset:6px}}
+.phead .hp{align-items:center;text-align:center;width:100%;max-width:640px;margin-top:22px;padding:20px 16px 16px;border-radius:22px;border:1.5px solid rgba(230,196,106,.5);background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.03));box-shadow:0 14px 34px -18px rgba(0,0,0,.6)}
+.phead .hp-pre{font-size:clamp(13.5px,3.7vw,16px);font-weight:700;opacity:.88}
+.phead .hp-num{justify-content:center;margin:6px 0 10px;filter:none}
+.phead .hp-post{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:2px;padding:14px 4px 0;border:0;border-top:1px solid rgba(240,216,154,.3);border-radius:0;background:none;box-shadow:none;font:700 clamp(15px,4.2vw,18px)/1.45 'Noto Sans KR',sans-serif;color:#F5EACB;text-align:left}
+.phead .hp-post b{color:#FFE9A8;font-weight:900}
+.phead .hp-post .hero-vow-ico{width:26px;height:26px;background:linear-gradient(180deg,#F3DDA3,#C9A15A);box-shadow:none}
+.phead .hp-post .hero-vow-ico svg{width:15px;height:15px;stroke:#1E4534}
+body.fam .phead .hp-post{text-align:center}
+.fm-trust-line{display:block;margin:10px 0 0;padding:0;border:0;background:none;border-radius:0;font-size:13.5px;font-weight:700;color:#CFC3A0;letter-spacing:-.01em}
+.fm-trust-line i{display:inline-block;width:7px;height:7px;margin-right:7px;vertical-align:middle;box-shadow:none}
+body.fam .phead .hp{margin-top:20px}
+.phead .phead-actions{margin-top:22px}
+@media(min-width:900px){.phead .hp{padding:26px 28px 20px;max-width:680px}.phead .hp-pre{font-size:18px}.phead .hp-post{font-size:20px}}
+.phead .hp-post>span:last-child{text-wrap:balance}
+body.fam .phead .hp-post{font-size:clamp(14.5px,4vw,18px)}
+.phead h1 .hl{text-wrap:balance}
+@media(max-width:380px){.no-hall-links .phead h1{font-size:25px}}
+@media(max-width:380px){.no-hall-links .phead h1.ph-ul-red{font-size:22.5px;letter-spacing:-.045em}}
