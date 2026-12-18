@@ -74,6 +74,7 @@ left = []
 for p in DST.rglob('*'):
     if p.suffix in ('.html', '.js', '.xml', '.txt') and '.git' not in p.parts:
         t = p.read_text(encoding='utf-8', errors='ignore')
+        t = re.sub(r'<script>\(function\(\)\{var h=location\.hostname;.*?</script>', '', t)  # 옛 주소 이동 스크립트는 제외
         for k in ('xn--119-hd8l686b5tiiiqgwa.com', '〔배웅 도메인〕', '../../joomun8'):
             if k in t:
                 left.append(f'{p.relative_to(DST)}: {k}')
