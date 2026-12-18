@@ -161,6 +161,10 @@ if n == 0:
     sys.exit('[중단] 모델 경로를 찾지 못함')
 s = re.sub(r'"models/(\w+\.glb)":"models/\1"', r'"models/\1":"../../joomun8/models/\1"', s)
 
+# 옛 주소(빛고을장례119.com/baeung/…) → baeung.net 자동 이동  BAEUNG_MOVE
+_m = re.search(r'<head[^>]*>', s)
+s = s[:_m.end()] + '\n' + "<script>(function(){var h=location.hostname;if(h==='xn--119-hd8l686b5tiiiqgwa.com'||h==='www.xn--119-hd8l686b5tiiiqgwa.com'||h==='빛고을장례119.com'){location.replace('http://baeung.net'+location.pathname.replace(/^\\/baeung/,'')+location.search+location.hash);}})();</script>" + s[_m.end():]
+
 # 조의금·화환 화면 2단계(보내기 → 확인)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pay_twostep
