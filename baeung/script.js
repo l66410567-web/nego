@@ -51,7 +51,7 @@ const CONFIG = {
   document.addEventListener('click', e => { const t = e.target.closest('[data-track]'); if (t) track(t.dataset.track); });
 
   /* 3) 조문관 체험 — 누를 때만 불러옴 (약 3MB) */
-  const modal = $('#demo'), frame = $('.demo-frame', modal);
+  const modal = $('#demo'), frame = modal ? $('.demo-frame', modal) : null;
   let lastFocus = null;
   function openDemo() {
     lastFocus = document.activeElement;
@@ -69,12 +69,14 @@ const CONFIG = {
     frame.innerHTML = '';                 // 닫으면 소리·3D 정지
     if (lastFocus) lastFocus.focus();
   }
+  if (modal) {
   $$('.js-demo').forEach(b => b.addEventListener('click', openDemo));
   $('.demo-x', modal).addEventListener('click', closeDemo);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeDemo(); });
+  }
 
   /* 4) 유가족 안내 영상 */
-  if (CONFIG.videoUrl) {
+  if (CONFIG.videoUrl && $('#video-box')) {
     const box = $('#video-box'); const u = CONFIG.videoUrl;
     const yt = u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
     const ph = $('.video-ph', box);
@@ -109,7 +111,7 @@ const CONFIG = {
     try {
       if (CONFIG.formEndpoint) {
         await fetch(CONFIG.formEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ ...d, agree: true, at: new Date().toISOString(), page: location.href }) });
+          body: JSON.stringify({ action: 'apply', ...d, agree: true, at: new Date().toISOString(), page: location.href }) });
       }
       $$('.f, .f2, .agree, button[type=submit]', form).forEach(x => x.hidden = true);
       const done = $('.f-done', form); done.hidden = false;

@@ -161,6 +161,7 @@ function setup() {
 function doPost(e) {
   try {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (d.action === 'prereg' || d.action === 'apply') return json_(addPrereg_(d));   // 홈페이지 사전등록·상담 신청 (공개 양식)
     if (d.secret !== SECRET) return json_({ ok: false, error: 'auth' });
     if (d.action === 'address') return json_(setAddress_(d));
     if (d.action === 'wreath') return json_(addWreath_(d));
@@ -370,4 +371,24 @@ function notify_(msg) {
 
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+
+/* ───────── 홈페이지 사전등록·상담 신청 ─────────
+   pre.html(사전등록)과 index.html(상담 신청) 양식이 보내는 내용을 '사전등록' 탭에 적습니다. */
+const PRE_NAME = '사전등록';
+const PRE_HEADERS = ['접수 시각', '구분', '신청자 이름', '휴대폰', '지역', '장례 형태', '유입', '보낸 페이지', '처리 상태', '메모'];
+function addPrereg_(d) {
+  const clean = (v, n) => String(v == null ? '' : v).replace(/[\r\n\t]/g, ' ').trim().slice(0, n);
+  const name = clean(d.name, 20), tel = clean(d.tel, 20).replace(/[^\d-]/g, '');
+  if (name.length < 2 || !/^01[016789]-?\d{3,4}-?\d{4}$/.test(tel) || d.agree !== true) return { ok: false, error: 'invalid' };
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const ss = SpreadsheetApp.getActive();
+    let sh = ss.getSheetByName(PRE_NAME);
+    if (!sh) { sh = ss.insertSheet(PRE_NAME); sh.appendRow(PRE_HEADERS); sh.setFrozenRows(1); }
+    sh.appendRow([new Date(), d.action === 'prereg' ? '사전등록' : '상담 신청', name, "'" + tel,
+      clean(d.region, 10), clean(d.type, 10), clean(d.src, 40), clean(d.page, 200), '새 신청', '']);
+  } finally { lock.releaseLock(); }
+  return { ok: true };
 }
