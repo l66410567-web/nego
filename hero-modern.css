@@ -5353,3 +5353,6 @@ body.hall-dist .hall-meta{white-space:nowrap}
 .phead .hp-post .ul-red{text-underline-offset:6px}
 /* 장례식장 혜택(hall.html) 히어로: “무료 사전등록” 빨강 */
 body.hall:not(.hall-dist) .phead .phl-q{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#FF8272;color:#FF8272;animation:none;text-shadow:0 1px 10px rgba(255,130,114,.25)}
+/* “무료 사전등록” 강조: 모든 페이지 히어로 부제 + 메인 1번 슬라이드 → 빨강 */
+.phead .phl-q{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#FF8272;color:#FF8272;animation:none;text-shadow:0 1px 10px rgba(255,130,114,.25)}
+.hslide-1 .promise-hl-red b{color:#FF8272;text-shadow:0 1px 10px rgba(255,130,114,.25)}
