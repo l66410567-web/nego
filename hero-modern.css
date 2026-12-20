@@ -5356,3 +5356,21 @@ body.hall:not(.hall-dist) .phead .phl-q{background:none;-webkit-background-clip:
 /* “무료 사전등록” 강조: 모든 페이지 히어로 부제 + 메인 1번 슬라이드 → 빨강 */
 .phead .phl-q{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#FF8272;color:#FF8272;animation:none;text-shadow:0 1px 10px rgba(255,130,114,.25)}
 .hslide-1 .promise-hl-red b{color:#FF8272;text-shadow:0 1px 10px rgba(255,130,114,.25)}
+
+/* ═══ 장례식장 상세 페이지(hall-detail-*.html) ═══ */
+body.hall-det .detail-logo-wrap{margin:6px 0 10px}
+body.hall-det .phead h1{font-family:'Noto Serif KR',serif;font-weight:900;letter-spacing:-.03em;font-size:clamp(27px,7.4vw,44px);line-height:1.25;text-wrap:balance}
+body.hall-det .dt-spec{display:flex;gap:8px;margin:0 0 18px;padding:0;border:0;list-style:none}
+body.hall-det .dt-spec li{flex:1;padding:14px 4px;border-radius:16px;background:#FAF6EA;border:1px solid rgba(200,164,106,.4);text-align:center}
+body.hall-det .dt-spec li span{display:block;font-size:13.5px;font-weight:700;color:#7a6a40;margin-bottom:4px}
+body.hall-det .dt-spec li b{font-family:'Noto Serif KR',serif;font-size:clamp(17px,5vw,22px);font-weight:900;color:#1E4534;white-space:nowrap}
+body.hall-det .spec-tbl{border:1.5px solid rgba(200,164,106,.55);border-radius:18px;overflow:hidden;border-collapse:separate;border-spacing:0;background:#fff;box-shadow:0 8px 22px rgba(120,90,40,.08)}
+body.hall-det .spec-tbl th{background:#F5EEDC;color:#16362A;font-size:15.5px}
+body.hall-det .spec-tbl td{font-size:16px;font-weight:600}
+body.hall-det .spec-tbl td a{color:#1E4534;font-weight:900;text-decoration:none;border-bottom:2px solid #C8A46A}
+body.hall-det .src-note{font-size:13px}
+body.hall-det .detail-cta{margin-top:0;border:1.5px solid rgba(200,164,106,.6);border-radius:22px}
+body.hall-det .detail-cta-hook .cta-q{font-size:clamp(20px,5.6vw,26px)}
+body.hall-det .detail-cta-hook .cta-sub{font-size:15.5px}
+body.hall-det .detail-cta-call{background:linear-gradient(180deg,#F3DDA3,#C9A15A);color:#2A1E0A;border:0;font-weight:900;border-radius:14px}
+body.hall-det .detail-cta-ask{border-radius:14px;font-weight:800}
