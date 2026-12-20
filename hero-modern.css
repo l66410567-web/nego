@@ -5374,3 +5374,24 @@ body.hall-det .detail-cta-hook .cta-q{font-size:clamp(20px,5.6vw,26px)}
 body.hall-det .detail-cta-hook .cta-sub{font-size:15.5px}
 body.hall-det .detail-cta-call{background:linear-gradient(180deg,#F3DDA3,#C9A15A);color:#2A1E0A;border:0;font-weight:900;border-radius:14px}
 body.hall-det .detail-cta-ask{border-radius:14px;font-weight:800}
+
+/* ═══ 메인 슬라이드2(무빈소250) PC: 사전등록 행동 유도 문구 + 버튼 강조 ═══ */
+.hs2-nudge{display:none}
+@media(min-width:901px){
+  .hslide-2 .hs2-nudge{display:flex;flex-direction:column;gap:3px;flex:1 1 100%;margin:0 0 10px;padding:12px 18px;border-radius:14px;
+    background:linear-gradient(180deg,#FFF9E8,#F7EBCB);border:1.5px solid #C8A46A;box-shadow:0 6px 16px rgba(120,90,40,.12);position:relative}
+  .hslide-2 .hs2-nudge::after{content:"";position:absolute;left:96px;bottom:-9px;width:16px;height:16px;transform:rotate(45deg);background:#F7EBCB;border-right:1.5px solid #C8A46A;border-bottom:1.5px solid #C8A46A}
+  .hslide-2 .hs2-nudge-t{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.4;color:#16362A}
+  .hslide-2 .hs2-nudge-t b{color:#B3322A}
+  .hslide-2 .hs2-nudge-t u{text-decoration:underline;text-decoration-color:#D23B32;text-decoration-thickness:2px;text-underline-offset:5px}
+  .hslide-2 .hs2-nudge-s{font-size:14.5px;font-weight:700;color:#6B5A34;letter-spacing:-.02em}
+  .hslide-2 .hs2-row2 .hs2-reg{background:linear-gradient(180deg,#F3DDA3,#C9A15A);color:#2A1E0A;border:0;font-weight:900;font-size:17px;box-shadow:0 8px 18px rgba(150,110,45,.35)}
+}
+
+/* 아주 짧은 행동 유도 문구 (슬라이드2 PC 보강 · 무빈소250 히어로 모바일+PC) */
+@media(min-width:901px){.hslide-2 .hs2-nudge{padding:9px 18px}.hslide-2 .hs2-nudge-t{font-size:18px}}
+.phead .ph-nudge{margin:14px auto 0;padding:9px 16px;max-width:640px;text-align:center;border-radius:999px;background:linear-gradient(180deg,#FFF9E8,#F7EBCB);border:1.5px solid #C8A46A;
+  font-family:'Noto Serif KR',serif;font-size:clamp(15.5px,4.3vw,19px);font-weight:900;letter-spacing:-.03em;color:#16362A;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.phead .ph-nudge b{color:#B3322A}
+.phead .ph-nudge u{text-decoration:underline;text-decoration-color:#D23B32;text-decoration-thickness:2px;text-underline-offset:5px}
+.phead .ph-nudge+.phead-actions{margin-top:10px}
