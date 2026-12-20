@@ -5351,3 +5351,5 @@ body.hall-dist .hall-meta{white-space:nowrap}
 .prod-sub .prod-sub-u{text-decoration-color:#FF7F70}
 .phead .hp .ul-red{text-underline-offset:7px;text-decoration-thickness:2px}
 .phead .hp-post .ul-red{text-underline-offset:6px}
+/* 장례식장 혜택(hall.html) 히어로: “무료 사전등록” 빨강 */
+body.hall:not(.hall-dist) .phead .phl-q{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#FF8272;color:#FF8272;animation:none;text-shadow:0 1px 10px rgba(255,130,114,.25)}
