@@ -5342,3 +5342,9 @@ body.hall-dist .figure-basis{font-size:13px;line-height:1.7}
 @media(min-width:900px){body.hall-dist .hall-list{gap:20px}body.hall-dist .hall-card{padding:26px 24px 22px}}
 body.hall-dist .hall-card-h{flex-direction:column;align-items:flex-start;gap:0}
 body.hall-dist .hall-meta{white-space:nowrap}
+
+/* ═══ 무빈소250 '모두 포함' 박스·사전등록 띠: 빨강 밑줄(가늘고 단정하게) ═══ */
+.ul-red{text-decoration:underline;text-decoration-color:#FF7F70;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-skip-ink:none}
+.ul-red-lt{text-decoration-color:#D23B32;text-underline-offset:4px}
+.pk-total-p{white-space:nowrap}
+.pk-total-r{letter-spacing:.01em}
