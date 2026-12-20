@@ -5349,3 +5349,5 @@ body.hall-dist .hall-meta{white-space:nowrap}
 .pk-total-p{white-space:nowrap}
 .pk-total-r{letter-spacing:.01em}
 .prod-sub .prod-sub-u{text-decoration-color:#FF7F70}
+.phead .hp .ul-red{text-underline-offset:7px;text-decoration-thickness:2px}
+.phead .hp-post .ul-red{text-underline-offset:6px}
