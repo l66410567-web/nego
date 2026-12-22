@@ -156,7 +156,7 @@ const CONFIG = {
   document.querySelectorAll('.hero-phone').forEach(function(box){
     var fr=box.querySelector('.vframe'),v=box.querySelector('video');if(!fr||!v)return;
     function play(){fr.classList.add('playing');try{v.play();}catch(e){}if(window.innerWidth<=900)fr.scrollIntoView({behavior:'smooth',block:'center'});}
-    box.querySelectorAll('.vguide,.vplay').forEach(function(b){b.addEventListener('click',play);});
+    box.querySelectorAll('.vguide,.vplay,.vside').forEach(function(b){b.addEventListener('click',play);});
     v.addEventListener('play',function(){fr.classList.add('playing');});
   });
 })();

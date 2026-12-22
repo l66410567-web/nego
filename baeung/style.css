@@ -1292,3 +1292,22 @@ br.mb{display:none}
 .photo-tip p strong{color:#1f2023}
 .photo-tip .pt-s{margin-top:8px;color:#5c574d}
 @media (max-width:640px){.photo-tip{padding:18px;gap:14px}.photo-tip .pt-ic{width:48px;height:48px}.photo-tip b{font-size:1.18rem}}
+
+/* 가족 이용 방법 첫 화면: 가운데 빈 공간에서 영상 쪽으로 이끄는 안내 (넓은 화면만) */
+.vside{display:none}
+@media (min-width:1100px){
+  .fam-hero .hero-phone{position:relative}
+  .fam-hero .vguide{visibility:hidden}
+  .vside{all:unset;cursor:pointer;position:absolute;right:calc(100% + 34px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;text-align:right;width:max-content;max-width:clamp(180px,16vw,260px)}
+  .vside .vs-a{font-size:19px;color:#d9cfba;line-height:1.4}
+  .vside .vs-b{font:700 clamp(24px,2vw,30px)/1.38 var(--serif);color:var(--gold3);margin-top:4px}
+  .vside .vs-arrow{display:flex;align-items:center;margin-top:16px;width:100%;justify-content:flex-end}
+  .vside .vs-arrow i{display:block;height:2px;width:min(150px,100%);background:linear-gradient(90deg,rgba(226,189,106,0),rgba(226,189,106,.9));transform-origin:right;transform:scaleX(0);animation:vsDraw 1.2s 6.6s ease-out forwards}
+  .vside .vs-arrow svg{width:26px;height:26px;margin-left:-6px;fill:none;stroke:var(--gold2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;animation:vsHead .5s 7.6s ease-out forwards,vsNudge 2.6s 8.2s ease-in-out infinite}
+  .vside:hover .vs-b,.vside:focus-visible .vs-b{text-decoration:underline;text-underline-offset:7px}
+  .vside:focus-visible{outline:2px solid var(--gold2);outline-offset:8px;border-radius:6px}
+}
+@keyframes vsDraw{to{transform:scaleX(1)}}
+@keyframes vsHead{to{opacity:1}}
+@keyframes vsNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){.vside .vs-arrow i{transform:none;animation:none}.vside .vs-arrow svg{opacity:1;animation:none}}
