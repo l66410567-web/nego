@@ -1281,3 +1281,14 @@ br.mb{display:none}
 .m-menu-cta{display:flex;align-items:center;justify-content:center;min-height:58px;margin-top:22px;border-radius:14px;background:linear-gradient(180deg,#f3dc9f,#d4b06a);color:#17160f;font-size:19px;font-weight:800;text-decoration:none}
 .m-menu-tel{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:10px;border-radius:14px;border:1px solid rgba(212,176,106,.55);color:#f3dc9f;font-size:18px;font-weight:700;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.m-menu-in{animation:none}}
+
+/* 가족 이용 방법: 사진 한 장 안내 */
+.photo-tip{display:flex;gap:18px;align-items:flex-start;max-width:760px;margin:28px auto 0;padding:22px 24px;background:#fffaf0;border:1.5px solid #d9bf86;border-radius:18px;text-align:left;box-shadow:0 10px 30px rgba(120,90,30,.08)}
+.photo-tip .pt-ic{flex:none;width:58px;height:58px;border-radius:16px;background:#1f2023;display:grid;place-items:center}
+.photo-tip .pt-ic svg{width:34px;height:34px;fill:none;stroke:#e2bd6a;stroke-width:2.2;stroke-linejoin:round}
+.photo-tip b{display:block;font-size:1.3rem;color:#1f2023;margin-bottom:6px}
+.photo-tip b u{text-decoration:none;background:linear-gradient(transparent 62%,rgba(226,189,106,.55) 0)}
+.photo-tip p{color:#3d3a34;font-size:1.06rem;line-height:1.65;margin:0}
+.photo-tip p strong{color:#1f2023}
+.photo-tip .pt-s{margin-top:8px;color:#5c574d}
+@media (max-width:640px){.photo-tip{padding:18px;gap:14px}.photo-tip .pt-ic{width:48px;height:48px}.photo-tip b{font-size:1.18rem}}
