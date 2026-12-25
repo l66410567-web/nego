@@ -73,7 +73,7 @@
     <div class="hero-phone">
       <button class="vguide" type="button" data-track="vguide"><span class="vg-a">가족 이용 순서를</span><b class="vg-b">1분 영상으로 먼저 보세요</b><svg class="vg-arrow" viewBox="0 0 64 76" aria-hidden="true"><path class="vg-line" d="M34 4 C 52 22, 14 38, 32 66"/><path class="vg-head" d="M22 56 L32 68 L42 56"/></svg></button>
       <button class="vside" type="button" data-track="vside" aria-label="1분 영상 보기"><span class="vs-a">처음이시라면</span><b class="vs-b">1분 영상으로<br>먼저 보세요</b><span class="vs-arrow" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg></span></button>
-      <div class="vframe vframe-hero"><button class="vplay" type="button" aria-label="영상 재생"><span>▶</span></button><video src="media/family-1min.mp4" poster="media/family-1min-poster.webp" controls playsinline preload="none"></video></div>
+      <div class="vframe vframe-hero"><button class="vplay" type="button" aria-label="영상 재생"><span>▶</span></button><video src="media/family-1min.mp4?v=1225" poster="media/family-1min-poster.webp?v=1225" controls playsinline preload="none"></video></div>
       <p class="phone-cap">1분 영상 · 소리 없이 보셔도 됩니다</p>
     </div>
   </div>
@@ -113,7 +113,8 @@
         <p class="pt-s">사진 보내실 곳은 통화 때 안내해 드립니다. 빈소를 차리지 않으셨다면 전화로 말씀만 해 주셔도 됩니다.</p>
       </div>
     </div>
-    <div class="more-vid">
+    <!-- 3분 영상: 먼길 새 영상이 나올 때까지 숨김 (옛 영상에 배웅 로고·음성) -->
+    <div class="more-vid" hidden>
       <button class="btn btn-dark-line btn-xl more-vid-btn" type="button" aria-expanded="false" data-track="more_vid">▶ 3분 영상으로 자세히 보기</button>
       <p class="more-vid-note">순서마다 조금 더 자세히 설명해 드립니다.</p>
       <div class="vframe more-vid-frame" hidden><video src="media/family.mp4" poster="media/family-poster.webp" controls playsinline preload="none"></video></div>
