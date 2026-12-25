@@ -14,7 +14,7 @@ const CONFIG = {
   staff: '',            // 상담 인력 소개 문장 (사실만)
   demoUrl: 'https://xn--119-hd8l686b5tiiiqgwa.com/baeung/demo/',   // 체험관 주소 (새 도메인으로 옮기면 여기만 바꾸면 됨)
   videoUrl: '',         // 유가족 안내 영상: 유튜브 주소 또는 mp4 주소
-  formEndpoint: '',     // 사전신청을 받을 주소 (구글 Apps Script 웹앱 등). 비어 있으면 미리 보기용 안내만 표시
+  formEndpoint: 'https://script.google.com/macros/s/AKfycbyvV6yUy_zbrwQvhwNqurj1AqfKIxAG8-93uQzBBxGrHnyUmxqt75sXo5zGODemhN16sg/exec',     // 사전신청·상담 신청을 받는 구글 시트 주소 (조의금 시트와 같은 주소)
   ga4: '',              // GA4 측정 ID 예: 'G-XXXXXXX'
   clarity: ''           // Microsoft Clarity 프로젝트 ID
 };
@@ -110,8 +110,10 @@ const CONFIG = {
     const btn = $('button[type=submit]', form); btn.disabled = true; btn.textContent = '보내는 중…';
     try {
       if (CONFIG.formEndpoint) {
-        await fetch(CONFIG.formEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        const r = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action: 'apply', ...d, agree: true, at: new Date().toISOString(), page: location.href }) });
+        const j = await r.json();          // 시트가 저장했다고 답해야만 '접수'로 보여 줌
+        if (!j || !j.ok) throw new Error(j && j.error || 'fail');
       }
       $$('.f, .f2, .agree, button[type=submit]', form).forEach(x => x.hidden = true);
       const done = $('.f-done', form); done.hidden = false;
@@ -119,7 +121,7 @@ const CONFIG = {
       track('apply_done');
     } catch (x) {
       btn.disabled = false; btn.textContent = '무료로 미리 신청하기';
-      err.textContent = '전송하지 못했습니다. 잠시 뒤 다시 시도하시거나 전화로 연락 주세요.'; err.hidden = false;
+      err.textContent = '접수되지 않았습니다. 번거로우시겠지만 1533-9459로 전화 주시면 바로 도와드리겠습니다.'; err.hidden = false;
     }
   });
 

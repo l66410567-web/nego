@@ -147,7 +147,7 @@ footer a{color:#a9a091}
 </footer>
 </div>
 
-<script src="script.js?v=12221545"></script>
+<script src="script.js?v=12251330"></script>
 <script>
 (function(){
   var C = (typeof CONFIG !== 'undefined') ? CONFIG : {};
@@ -175,12 +175,13 @@ footer a{color:#a9a091}
     if (!C.formEndpoint) { form.hidden = true; var w = document.getElementById('wait'); w.hidden = false; w.focus(); track('pre_no_endpoint'); return; }
     var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = '보내는 중…';
     try {
-      await fetch(C.formEndpoint, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      var r = await fetch(C.formEndpoint, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
         body: JSON.stringify({ action:'prereg', name:d.name.trim(), tel:d.tel, agree:true, at:new Date().toISOString(), page:location.href, src:(function(q){return [q.get('utm_source'),q.get('utm_content')].filter(Boolean).join('/');})(new URLSearchParams(location.search)) }) });
+      var j = await r.json(); if (!j || !j.ok) throw new Error((j && j.error) || 'fail');   // 시트가 저장했다고 답해야만 완료 표시
       form.hidden = true; var dn = document.getElementById('done'); dn.hidden = false; dn.focus(); track('pre_done');
     } catch (x) {
       btn.disabled = false; btn.textContent = '사전등록 하기';
-      err.textContent = '전송하지 못했습니다. 잠시 뒤 다시 시도하시거나 1533-9459로 전화 주세요.'; err.hidden = false;
+      err.textContent = '접수되지 않았습니다. 번거로우시겠지만 1533-9459로 전화 주시면 바로 도와드리겠습니다.'; err.hidden = false;
     }
   });
 })();

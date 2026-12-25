@@ -1,6 +1,6 @@
 /** @OnlyCurrentDoc */
 /**
- * 배웅 조의금 명단 — Google Apps Script
+ * 온라인조문관 먼길 조의금 명단 — Google Apps Script
  * ------------------------------------------------------------
  * 하는 일
  *  1) 시트 양식 만들기: '조의금명단' 탭(전체 기록) + '가족확인명단' 탭(주소 뺀 확인용)
@@ -8,12 +8,12 @@
  *  3) 발송이 끝났거나 입금이 확인되지 않은 분의 주소·연락처 지우기 (개인정보 정리)
  *
  * 붙여 넣는 곳: 구글 시트 > 확장 프로그램 > Apps Script
- * 처음 한 번: 시트 위 메뉴 [배웅] > [① 처음 설정하기]
+ * 처음 한 번: 시트 위 메뉴 [먼길] > [① 처음 설정하기]
  */
 
 const SHEET_NAME = '조의금명단';
 const CHECK_NAME = '가족확인명단';
-// 조문관 페이지와 같은 값을 써야 저장됩니다. 바꾸시면 배웅 담당자(Claude)에게 알려 주세요.
+// 조문관 페이지와 같은 값을 써야 저장됩니다. 바꾸시면 먼길 담당자(Claude)에게 알려 주세요.
 const SECRET = 'baeung-2026-condolence';
 
 const HEADERS = ['접수번호', '조문관', '고인', '조문객', '관계', '확인 코드', '금액', '보낸 방법',
@@ -27,12 +27,12 @@ const HALL_NAME = '조문관목록';
 const HALL_HEADERS = ['조문관 코드', '운영', '고인 성함', '상주', '장례식장·호실', '입관', '발인', '장지',
                       '예금주', '은행', '계좌번호', '카카오페이 송금 링크', '영정 사진 주소', '메모'];
 const HCOL = name => HALL_HEADERS.indexOf(name) + 1;
-const HALL_PAGE = 'https://xn--119-hd8l686b5tiiiqgwa.com/baeung/hall/?h=';
+const HALL_PAGE = 'https://meongil.kr/hall/?h=';
 
-// 화환: 대금은 상주가 아니라 배웅(주식회사 푸르미르) 계좌로 받습니다. B열만 채우시면 됩니다.
+// 화환: 대금은 상주가 아니라 먼길(주식회사 푸르미르) 계좌로 받습니다. B열만 채우시면 됩니다.
 const WSET_NAME = '화환설정';
 const WSET = [
-  ['받는 곳 표시', '배웅(주식회사 푸르미르)'],
+  ['받는 곳 표시', '먼길(주식회사 푸르미르)'],
   ['예금주', '주식회사 푸르미르'],
   ['은행', ''],
   ['계좌번호', ''],
@@ -48,9 +48,9 @@ const WSTATUS_COLORS = { '확인 대기': '#fff4cc', '입금 확인': '#d9ead3',
 const WCOL = name => WHEADERS.indexOf(name) + 1;
 const WKIND = { wreath: '근조화환', basket: '꽃바구니' };
 
-/* 시트를 열 때 위쪽에 [배웅] 메뉴를 만듭니다 */
+/* 시트를 열 때 위쪽에 [먼길] 메뉴를 만듭니다 */
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('배웅')
+  SpreadsheetApp.getUi().createMenu('먼길')
     .addItem('① 처음 설정하기', 'setup')
     .addItem('새 조문관 만들기 (코드 발급)', 'newHall')
     .addItem('시험용 1줄 넣어 보기', 'testInsert')
@@ -174,7 +174,7 @@ function doPost(e) {
 /* 주소창으로 열어 봤을 때 연결 확인용 */
 function doGet(e) {
   const code = String((e && e.parameter && e.parameter.h) || '').trim().toUpperCase();
-  if (!code) return json_({ ok: true, service: '배웅 조의금 명단', time: new Date().toISOString() });
+  if (!code) return json_({ ok: true, service: '먼길 조의금 명단', time: new Date().toISOString() });
   if (!/^[A-Z0-9]{4,12}$/.test(code)) return json_({ ok: false, error: 'notfound' });
   const hs = SpreadsheetApp.getActive().getSheetByName(HALL_NAME);
   if (!hs || hs.getLastRow() < 2) return json_({ ok: false, error: 'notfound' });
@@ -239,7 +239,7 @@ function wreathSettings_() {
   const num = k => Math.floor(Number(String(m[k] || '').replace(/[^0-9]/g, ''))) || 0;
   const link = m['카카오페이 송금 링크 (없으면 비워 두기)'] || '';
   const w = {
-    payee: m['받는 곳 표시'] || '배웅(주식회사 푸르미르)', holder: m['예금주'] || '',
+    payee: m['받는 곳 표시'] || '먼길(주식회사 푸르미르)', holder: m['예금주'] || '',
     bank: m['은행'] || '', accountNo: m['계좌번호'] || '',
     kakaoLink: /^https:\/\//.test(link) ? link : '',
     wreathPrice: num('근조화환 금액'), basketPrice: num('꽃바구니 금액')
@@ -381,7 +381,7 @@ const PRE_HEADERS = ['접수 시각', '구분', '신청자 이름', '휴대폰',
 function addPrereg_(d) {
   const clean = (v, n) => String(v == null ? '' : v).replace(/[\r\n\t]/g, ' ').trim().slice(0, n);
   const name = clean(d.name, 20), tel = clean(d.tel, 20).replace(/[^\d-]/g, '');
-  if (name.length < 2 || !/^01[016789]-?\d{3,4}-?\d{4}$/.test(tel) || d.agree !== true) return { ok: false, error: 'invalid' };
+  if (name.length < 2 || !/^(01[016789]-?\d{3,4}-?\d{4}|0\d{1,2}-?\d{3,4}-?\d{4})$/.test(tel) || d.agree !== true) return { ok: false, error: 'invalid' };
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     const ss = SpreadsheetApp.getActive();
