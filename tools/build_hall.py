@@ -334,9 +334,9 @@ s = s.replace('<meta property="og:title" content="온라인조문관 먼길 · �
 s = s.replace('온라인조문관 먼길 체험 (예시)', '온라인조문관 먼길')
 s = s.replace('장례식장에 오지 못하신 분들을 위한 3D 온라인 조문 체험입니다. (예시)', '장례식장에 오지 못하신 분들을 위한 온라인 조문관입니다.')
 
-# 옛 주소(빛고을장례119.com/baeung/…) → baeung.net 자동 이동  BAEUNG_MOVE
+# 옛 주소(빛고을장례119.com/baeung/…) → meongil.kr 자동 이동  BAEUNG_MOVE
 _m = re.search(r'<head[^>]*>', s)
-_R = "<script>(function(){var h=location.hostname;if(h==='xn--119-hd8l686b5tiiiqgwa.com'||h==='www.xn--119-hd8l686b5tiiiqgwa.com'||h==='빛고을장례119.com'){location.replace('http://baeung.net'+location.pathname.replace(/^\\/baeung/,'')+location.search+location.hash);}})();</script>"
+_R = "<script>(function(){var h=location.hostname;if(h==='xn--119-hd8l686b5tiiiqgwa.com'||h==='www.xn--119-hd8l686b5tiiiqgwa.com'||h==='빛고을장례119.com'){location.replace('https://meongil.kr'+location.pathname.replace(/^\\/baeung/,'')+location.search+location.hash);}})();</script>"
 s = s[:_m.end()] + '\n' + _R + s[_m.end():]
 
 # 조의금·화환 화면 2단계(보내기 → 확인)
@@ -401,12 +401,12 @@ p{font-size:19px;line-height:1.75;color:#d9cfba;margin:0 0 10px}.sm{font-size:17
 print('완성:', OUT_DIR / 'index.html', len(s), '자')
 
 
-# 옛 주소 → baeung.net 자동 이동 (load.html · bye.html)  BAEUNG_MOVE2
+# 옛 주소 → meongil.kr 자동 이동 (load.html · bye.html)  BAEUNG_MOVE2
 for _f in ('load.html', 'bye.html'):
     _p = OUT_DIR / _f
     if _p.exists():
         _t = _p.read_text(encoding='utf-8')
-        if 'http://baeung.net' not in _t:
+        if 'https://meongil.kr' not in _t:
             _m = re.search(r'<head[^>]*>', _t)
             _t = _t[:_m.end()] + '\n' + _R + _t[_m.end():]
             _p.write_text(_t, encoding='utf-8')
