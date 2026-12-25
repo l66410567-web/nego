@@ -365,7 +365,7 @@ p{font-size:19px;line-height:1.7;color:#d9cfba;margin:0 0 8px}a{color:#e6cb8f;fo
 (async function(){
   var q=new URLSearchParams(location.search),c=(q.get('h')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
   function fail(msg){document.getElementById('t').textContent=msg;
-    document.getElementById('m').innerHTML='링크를 다시 확인해 주세요.<br>도움이 필요하시면<br><a href="tel:15339459">먼길 1533-9459</a>';}
+    document.getElementById('m').innerHTML='링크를 다시 확인해 주세요.<br>도움이 필요하시면<br><a href="tel:15339459">온라인조문관 먼길<br>1533-9459</a>';}
   if(!c){fail('조문관을 찾을 수 없습니다');return;}
   for(var t=0;t<2;t++){
     try{
