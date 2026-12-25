@@ -53,7 +53,7 @@ boot = r'''<meta name="robots" content="noindex,nofollow">
   H.hallLabel='故 '+H.deceased+' · '+H.code;
   H.place=H.place||'빈소';
   window.__HALL=H;
-  document.title='故 '+H.deceased+' 님 · 배웅 온라인 조문관';
+  document.title='故 '+H.deceased+' 님 · 온라인조문관 먼길';
   /* 영정 사진: 시트에 주소가 있으면 그 사진, 없으면 국화 그림 자리 */
   function placeholder(){
     var cv=document.createElement('canvas');cv.width=600;cv.height=800;var x=cv.getContext('2d');
@@ -96,18 +96,19 @@ s = s[:m.end()] + apply_lobby + s[m.end():]
 rep("text(ctx,'故 홍길동 님',", "text(ctx,'故 '+" + H + ".deceased+' 님',")
 rep('"故 홍 길 동 님"', '"故 "+' + H + '.deceasedSpaced+" 님"')
 rep('"상주  홍철수 · 홍영희"', '"상주  "+' + H + '.mourners')
-rep('"장지  배웅추모공원"', '"장지  "+' + H + '.jangji')
-rep('I(be,[["\\uBC30\\uC6C5\\uAD00","600 30px "', 'I(be,[[' + H + '.place,"600 30px "')
-rep('y("","\\uBC30\\uC6C5 \\uCD94\\uBAA8\\uAD00 \\xB7 \\u6545 \\uD64D\\uAE38\\uB3D9 \\uB2D8 \\uBE48\\uC18C \\uBC30\\uC6C5\\uAD00")',
+rep('"장지  ○○추모공원"', '"장지  "+' + H + '.jangji')
+rep('I(be,[["\\uB9C8\\uC74C\\uAD00","600 30px "', 'I(be,[[' + H + '.place,"600 30px "')
+rep('y("","\\uC628\\uB77C\\uC778\\uC870\\uBB38\\uAD00 \\uBA3C\\uAE38 \\xB7 \\u6545 \\uD64D\\uAE38\\uB3D9 \\uB2D8 \\uBE48\\uC18C \\uB9C8\\uC74C\\uAD00")',
     'y("","故 "+' + H + '.deceased+" 님 빈소 · "+' + H + '.place)')
-rep("plaque(lobby,'배웅관','정면으로 이동',", "plaque(lobby," + H + ".place,'정면으로 이동',")
-rep("text(ctx,'배웅관  |  가상 부고',", "text(ctx," + H + ".place+'  |  부고',")
-rep("modal('배웅관 고인 안내',", "modal('고인 안내',")
+rep("plaque(lobby,'마음관','정면으로 이동',", "plaque(lobby," + H + ".place,'정면으로 이동',")
+rep("text(ctx,'마음관  |  가상 부고',", "text(ctx," + H + ".place+'  |  부고',")
+rep("modal('마음관 고인 안내',", "modal('고인 안내',")
 rep("element('p','화면의 성함과 일정은 가상 부고 예시입니다.',p);", "")
 rep("button('영정 사진 맞춤 체험',p,portraitEditor);", "")
-# 남은 '배웅관'(안내 문구 속) → '빈소'
-s = s.replace('\\uBC30\\uC6C5\\uAD00', '\\uBE48\\uC18C')
-s = s.replace('배웅관', '빈소')
+# 남은 '마음관'(체험관 이름) → '빈소'. 실제 조문관에는 '마음관'이 나오면 안 됨 (맨 아래에서 한 번 더 확인)
+s = s.replace('\\uB9C8\\uC74C\\uAD00', '\\uBE48\\uC18C')
+s = s.replace('\\uB9C8 \\uC74C \\uAD00', '\\uBE48 \\uC18C')   # 문 위 작은 간판(띄어 쓴 글자)
+s = s.replace('마음관', '빈소')
 
 # ── 4) 가짜 내용 끄기: 예시 화환 보낸 분, 전광판 예시 이름, 휴게실 예시 인물, 대기 체험 ──
 rep(r'var ii=\[[^\]]*\]', 'var ii=[]', regex=True)
@@ -133,7 +134,7 @@ rep("el('p', {class: 'ga-demo'}, '체험판에서는 입력하신 정보가 저�
     "el('p', {class: 'ga-demo'}, '입력하신 주소는 답례품 발송에만 사용합니다.', wrap);")
 rep('처음부터 다시 체험하기', '처음으로')
 
-# ── 5) 화환·꽃바구니: 대금은 배웅(주식회사 푸르미르) 계좌로. 조의금 화면과 완전히 분리 ──
+# ── 5) 화환·꽃바구니: 대금은 먼길(주식회사 푸르미르) 계좌로. 조의금 화면과 완전히 분리 ──
 # 체험관 예시 화환(○○주식회사) 끄기, 이 조문관 전용 저장 칸
 rep("display({kind:'wreath',slot:4,sender:'○○주식회사 이○○',message:'함께한 시간을 오래 기억하겠습니다'},true);", "")
 rep("const storeKey = 'bitgoeul-exhibition-v3';", "const storeKey = 'baeung-hall-'+(" + H + ".code||'x');")
@@ -165,7 +166,7 @@ rep("if(!preview)order=Object.assign({},order,{sender:maskSender(order.sender)})
 rep("body.replaceChildren();", "body.replaceChildren();dialog.removeAttribute('data-theme');")
 # 성함 기억 (화환 입금자 대조용)
 rep("nameField.placeholder='성함 (예: 홍길동)';", "nameField.placeholder='성함 (예: 홍길동)';nameField.addEventListener('input',()=>{window.__guestName=nameField.value.trim();});")
-# 결제 확인 → 배웅 계좌로 보내는 화면
+# 결제 확인 → 먼길 계좌로 보내는 화면
 i = s.index("function confirmOrder(order,onExit) {")
 j = s.index("function receipt(order,onExit=null,persisted=true){", i)
 s = s[:i] + r"""function confirmOrder(order,onExit) {
@@ -209,7 +210,7 @@ s = s[:i] + r"""function confirmOrder(order,onExit) {
     }
     """ + s[j:]
 rep("element('p',persisted?'가상 결제 완료 · 전시 완료 · 이 기기의 가족 기록에 추가됨':'가상 전시 완료 · 브라우저 설정으로 재방문 저장이 제한됩니다.',p);",
-    "element('p','빈소에 올려 드렸습니다. 배웅에서 입금을 확인합니다. 입금이 확인되지 않으면 내려질 수 있습니다.',p);")
+    "element('p','빈소에 올려 드렸습니다. 먼길에서 입금을 확인합니다. 입금이 확인되지 않으면 내려질 수 있습니다.',p);")
 
 # ── 6) 상주 계좌: 시트에서 불러온 실제 계좌 ──
 rep(r"const FAMILY_ACCOUNT=\{demo:true[^}]*\};",
@@ -229,9 +230,9 @@ rep("          row('보낼 금액',won(value),'pay-amt');",
 rep("modal('조의금 보내기',p=>{\n          const box=element('div','',p,{className:'pay-acct'});",
     "modal('조의금 보내기',p=>{\n          dialog.dataset.theme='gift';"
     "const hd=element('div','',p,{className:'gf-head'});element('span','받는 분',hd);element('b','상주 '+A.holder,hd);"
-    "element('p','조의금은 배웅을 거치지 않고 상주 계좌로 바로 갑니다.',hd);\n          const box=element('div','',p,{className:'pay-acct'});")
+    "element('p','조의금은 먼길을 거치지 않고 상주 계좌로 바로 갑니다.',hd);\n          const box=element('div','',p,{className:'pay-acct'});")
 rep("          row('받는 분','상주 '+A.holder);\n", "")
-rep("element('p','조의금은 배웅을 거치지 않고 상주 계좌로 바로 갑니다. 수수료가 없습니다.',p,{className:'pay-note'});",
+rep("element('p','조의금은 먼길을 거치지 않고 상주 계좌로 바로 갑니다. 수수료가 없습니다.',p,{className:'pay-note'});",
     "element('p','수수료가 없습니다.',p,{className:'pay-note'});")
 rep("            copyAcct(true);\n            location.href='supertoss://send",
     "            method='토스';sentTried=true;copyAcct(true);\n            location.href='supertoss://send")
@@ -323,8 +324,9 @@ k = s.index('</script>', m.end())
 s = s[:k] + ';if(window.__HALL&&window.__HALL.portrait)window.memorialAssets["textures/sample-portrait.jpg"]=window.__HALL.portrait;' + s[k:]
 
 # 제목·설명
-s = re.sub(r'<title>[^<]*</title>', '<title>배웅 온라인 조문관</title>', s, count=1)
-s = s.replace('배웅 온라인 조문관 체험 (예시)', '배웅 온라인 조문관')
+s = re.sub(r'<title>[^<]*</title>', '<title>온라인조문관 먼길</title>', s, count=1)
+s = s.replace('<meta property="og:title" content="온라인조문관 먼길 · 체험관">', '<meta property="og:title" content="온라인조문관 먼길">')
+s = s.replace('온라인조문관 먼길 체험 (예시)', '온라인조문관 먼길')
 s = s.replace('장례식장에 오지 못하신 분들을 위한 3D 온라인 조문 체험입니다. (예시)', '장례식장에 오지 못하신 분들을 위한 온라인 조문관입니다.')
 
 # 옛 주소(빛고을장례119.com/baeung/…) → baeung.net 자동 이동  BAEUNG_MOVE
@@ -337,12 +339,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pay_twostep
 s = pay_twostep.apply(s, False)
 
+for _bad in ('마음관', '\\uB9C8\\uC74C\\uAD00', '\\uB9C8 \\uC74C'):
+    if _bad in s:
+        sys.exit('실제 조문관에 체험관 이름(마음관)이 남아 있습니다: ' + _bad)
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUT_DIR / 'index.html').write_text(s, encoding='utf-8')
 
 load = '''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>배웅 온라인 조문관</title>
+<meta name="robots" content="noindex,nofollow"><title>온라인조문관 먼길</title>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#141813;color:#f3eee4;font-family:'Noto Sans KR',sans-serif;text-align:center}
 .box{padding:32px 24px;max-width:420px}.flower{font-size:54px;color:#d4b06a}h1{font-size:24px;font-weight:600;margin:14px 0 10px}
@@ -355,7 +360,7 @@ p{font-size:19px;line-height:1.7;color:#d9cfba;margin:0 0 8px}a{color:#e6cb8f;fo
 (async function(){
   var q=new URLSearchParams(location.search),c=(q.get('h')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
   function fail(msg){document.getElementById('t').textContent=msg;
-    document.getElementById('m').innerHTML='링크를 다시 확인해 주세요.<br>도움이 필요하시면<br><a href="tel:15339459">배웅 1533-9459</a>';}
+    document.getElementById('m').innerHTML='링크를 다시 확인해 주세요.<br>도움이 필요하시면<br><a href="tel:15339459">먼길 1533-9459</a>';}
   if(!c){fail('조문관을 찾을 수 없습니다');return;}
   for(var t=0;t<2;t++){
     try{
@@ -373,18 +378,18 @@ p{font-size:19px;line-height:1.7;color:#d9cfba;margin:0 0 8px}a{color:#e6cb8f;fo
 (OUT_DIR / 'load.html').write_text(load, encoding='utf-8')
 bye = """<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>배웅 온라인 조문관</title>
+<meta name="robots" content="noindex,nofollow"><title>온라인조문관 먼길</title>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111312;color:#f3eee4;font-family:'Noto Sans KR',sans-serif;text-align:center}
 .box{padding:36px 26px;max-width:440px}.f{font-size:56px;color:#d4b06a;line-height:1}
 h1{font-family:'Noto Serif KR',serif;font-size:28px;font-weight:600;margin:22px 0 14px;letter-spacing:.04em}
 p{font-size:19px;line-height:1.75;color:#d9cfba;margin:0 0 10px}.sm{font-size:17px;color:#b9b09b;margin-top:22px}
-.logo{margin-top:34px;font-size:26px;font-weight:700;letter-spacing:.3em}.tel{margin-top:8px;font-size:17px;color:#cfc6b3}.tel a{color:#e6cb8f}
+.logo{margin-top:34px}.logo img{height:64px;width:auto}.tel{margin-top:8px;font-size:17px;color:#cfc6b3}.tel a{color:#e6cb8f}
 </style></head><body><div class="box"><div class="f">✿</div>
 <h1>조문해 주셔서 감사합니다</h1>
 <p>보내 주신 마음은<br>유가족께 잘 전하겠습니다.</p>
 <p class="sm">이제 이 화면을 닫으셔도 됩니다.<br>카카오톡에서 여셨다면 화면 위 <b>X</b>(닫기)를 눌러 주세요.</p>
-<div class="logo">배 웅</div><div class="tel">문의 <a href="tel:15339459">1533-9459</a></div>
+<div class="logo"><img src="../img/logo/meongil-header-dark.svg" width="206" height="92" alt="온라인조문관 먼길"></div><div class="tel">문의 <a href="tel:15339459">1533-9459</a></div>
 </div></body></html>
 """
 (OUT_DIR / 'bye.html').write_text(bye, encoding='utf-8')

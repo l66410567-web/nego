@@ -1,7 +1,7 @@
 document.documentElement.classList.add("rv");
-/* 배웅 홈페이지 — 설정은 아래 CONFIG 한 곳에서만 바꾸세요. 빈칸('')인 항목은 화면에 〔 〕 표시로 남습니다. */
+/* 온라인조문관 먼길 홈페이지 — 설정은 아래 CONFIG 한 곳에서만 바꾸세요. 빈칸('')인 항목은 화면에 〔 〕 표시로 남습니다. */
 const CONFIG = {
-  phone: '1533-9459',   // 배웅 대표전화
+  phone: '1533-9459',   // 먼길 대표전화
   kakao: '',            // 카카오톡 채널 주소 예: 'https://pf.kakao.com/_xxxx'
   email: 'prumirinfo@gmail.com',
   ceo: '이정록',         // 대표자명
@@ -12,7 +12,7 @@ const CONFIG = {
   openTime: '',         // 상 발생 후 조문관 개설 소요 시간 안내 문장
   shipTime: '',         // 답례품 배송 기간 안내 문장
   staff: '',            // 상담 인력 소개 문장 (사실만)
-  demoUrl: 'https://xn--119-hd8l686b5tiiiqgwa.com/baeung/demo/',   // 체험관 주소 (배웅 도메인으로 옮기면 여기만 바꾸면 됨)
+  demoUrl: 'https://xn--119-hd8l686b5tiiiqgwa.com/baeung/demo/',   // 체험관 주소 (새 도메인으로 옮기면 여기만 바꾸면 됨)
   videoUrl: '',         // 유가족 안내 영상: 유튜브 주소 또는 mp4 주소
   formEndpoint: '',     // 사전신청을 받을 주소 (구글 Apps Script 웹앱 등). 비어 있으면 미리 보기용 안내만 표시
   ga4: '',              // GA4 측정 ID 예: 'G-XXXXXXX'
@@ -57,7 +57,7 @@ const CONFIG = {
     lastFocus = document.activeElement;
     if (!frame.firstChild) {
       const f = document.createElement('iframe');
-      f.src = CONFIG.demoUrl; f.title = '배웅 온라인 조문관 체험';
+      f.src = CONFIG.demoUrl; f.title = '온라인조문관 먼길 체험';
       f.allow = 'autoplay; fullscreen'; f.setAttribute('allowfullscreen', '');
       frame.appendChild(f);
     }

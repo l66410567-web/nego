@@ -25,7 +25,7 @@ window.__payTwoStep=function(kind,demo){
   (copy||first).after(nx);
   var s2=document.createElement('div');s2.className='pay-s2';s2.hidden=true;
   var q=kind==='wreath'?'화환 대금을 보내셨나요?':'조의금을 보내셨나요?';
-  var sub=kind==='wreath'?('배웅(주식회사 푸르미르) · '+amt):(who.replace(/ 님께$/,'')+' 님께 · '+amt);
+  var sub=kind==='wreath'?('먼길(주식회사 푸르미르) · '+amt):(who.replace(/ 님께$/,'')+' 님께 · '+amt);
   s2.innerHTML='<div class="pay-ok" aria-hidden="true">✓</div><p class="pay-q"></p><p class="pay-qs"></p>';
   s2.querySelector('.pay-q').textContent=q;s2.querySelector('.pay-qs').textContent=sub;
   done.textContent=kind==='wreath'?'네, 보냈습니다 · 화환 올리기':'네, 보냈습니다 · 조문 계속';

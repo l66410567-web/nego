@@ -55,9 +55,9 @@ rep("modal('조의금 보내기',p=>{\n          const box=element('div','',p,{c
     "modal('조의금 보내기',p=>{\n          dialog.dataset.theme='gift';"
     "element('p','체험 화면 · 실제로 송금되지 않습니다',p,{className:'demo-tag'});"
     "const hd=element('div','',p,{className:'gf-head'});element('span','받는 분',hd);element('b','상주 '+A.holder,hd);"
-    "element('p','조의금은 배웅을 거치지 않고 상주 계좌로 바로 갑니다.',hd);\n          const box=element('div','',p,{className:'pay-acct'});")
+    "element('p','조의금은 먼길을 거치지 않고 상주 계좌로 바로 갑니다.',hd);\n          const box=element('div','',p,{className:'pay-acct'});")
 rep("          row('받는 분','상주 '+A.holder);\n", "")
-rep("element('p','조의금은 배웅을 거치지 않고 상주 계좌로 바로 갑니다. 수수료가 없습니다.',p,{className:'pay-note'});",
+rep("element('p','조의금은 먼길을 거치지 않고 상주 계좌로 바로 갑니다. 수수료가 없습니다.',p,{className:'pay-note'});",
     "element('p','수수료가 없습니다.',p,{className:'pay-note'});")
 rep("if(A.demo){status.textContent='실제 조문관에서는 이 버튼을 누르면 토스 앱이 열리고, 상주 계좌와 '+won(value)+'이 입력된 송금 화면으로 이동합니다.';return;}",
     "if(A.demo){window.__demoSend(status,doneBtn,'토스',won(value),'gift');return;}")
@@ -79,7 +79,7 @@ rep("row('유가족 확인','유가족 화면에서 보내신 분과 문구를 �
 i = s.index("function confirmOrder(order,onExit) {")
 j = s.index("function receipt(order,onExit=null,persisted=true){", i)
 s = s[:i] + r"""function confirmOrder(order,onExit) {
-      const P=products[order.kind], amt=P.price, payee='배웅(주식회사 푸르미르)', acct='""" + FAKE_ACCT + ' ' + FAKE_NO + r"""';
+      const P=products[order.kind], amt=P.price, payee='먼길(주식회사 푸르미르)', acct='""" + FAKE_ACCT + ' ' + FAKE_NO + r"""';
       let doneBtn=null;
       modal(P.label+' 대금 보내기',p=>{
         dialog.dataset.theme='wreath';
@@ -93,7 +93,7 @@ s = s[:i] + r"""function confirmOrder(order,onExit) {
         const status=element('p','',p,{className:'pay-status',role:'status'});
         const toss=button('토스로 보내기',p,()=>window.__demoSend(status,doneBtn,'토스',won(amt),'wreath'));
         toss.classList.add('pay-toss');
-        const copy=button('계좌번호 복사',p,()=>{try{navigator.clipboard.writeText(acct);}catch(e){}status.textContent='체험용 가짜 계좌번호를 복사했습니다. 실제 조문관에서는 배웅 계좌번호가 복사됩니다.';});
+        const copy=button('계좌번호 복사',p,()=>{try{navigator.clipboard.writeText(acct);}catch(e){}status.textContent='체험용 가짜 계좌번호를 복사했습니다. 실제 조문관에서는 먼길 계좌번호가 복사됩니다.';});
         copy.classList.add('pay-copy');
         doneBtn=button('입금을 마쳤습니다 · 화환 올리기',p,()=>{
           if(saved.orders.some(item=>item.id===order.id))return;
@@ -118,7 +118,7 @@ window.__showExit=function(){
   var c=document.getElementById('closing'),again=document.getElementById('again');
   if(!c||!again||document.getElementById('hall-exit'))return;
   var w=document.createElement('div');w.id='hall-exit';
-  w.innerHTML='<button type="button" class="hall-exit-btn">체험관 나가기</button><p class="hall-exit-note">누르시면 배웅 홈페이지로 돌아갑니다.</p>';
+  w.innerHTML='<button type="button" class="hall-exit-btn">체험관 나가기</button><p class="hall-exit-note">누르시면 먼길 홈페이지로 돌아갑니다.</p>';
   again.before(w);
   w.querySelector('button').addEventListener('click',function(){location.href='../experience.html';});
 };

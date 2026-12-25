@@ -1,4 +1,4 @@
-/* 배웅 BAEUNG — 홈페이지 (영상과 같은 화법: 큰 글씨, 한 장면에 한 메시지, 금색 밑줄 강조) */
+/* 온라인조문관 먼길 — 홈페이지 (영상과 같은 화법: 큰 글씨, 한 장면에 한 메시지, 금색 밑줄 강조) */
 :root{
   --ink:#141813; --ink2:#1b1e1c; --ink3:#232724;
   --gold:#d4b06a; --gold2:#c9a866; --gold3:#e6cb8f;
@@ -410,7 +410,7 @@ br.mb{display:none}
 :root{--text2:#2f342f}
 .lead-dark{color:#2f342f}
 
-/* 1) 답례품: 가족은 하나만 / 배웅이 다 */
+/* 1) 답례품: 가족은 하나만 / 먼길에서 다 */
 #gift .big-dark{font-size:clamp(30px,4.8vw,52px);line-height:1.4}
 #gift .one{font-style:normal;color:#9a7a36;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:.08em;text-underline-offset:.18em;font-size:1.12em}
 #gift .all{font-weight:900;color:var(--ink)}
@@ -664,7 +664,7 @@ br.mb{display:none}
 .hero-lead,.hero-free,.hero-m,.cta-row,.hero-kinds,.hero-phone{opacity:0;animation:heroRise 1.3s 5.9s ease-out forwards}
 @keyframes heroRise{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){.hero h1 .h1a,.hero h1 .h1b,.hero-lead,.hero-free,.hero-m,.cta-row,.hero-kinds,.hero-phone{opacity:1;animation:none}}
-/* 로고: 배웅 / 온라인 조문관 — 같은 폭으로 위아래 정렬 */
+/* (옛 로고 글자 정렬 — 새 로고는 그림 파일이라 쓰이지 않음) */
 .site-head .brand .head-brand{display:inline-flex;flex-direction:column;align-items:stretch;gap:5px}
 .site-head .brand .head-brand b{display:block;letter-spacing:0;text-align:justify;text-align-last:justify;line-height:1}
 .site-head .brand .head-brand small{text-align:justify;text-align-last:justify;letter-spacing:.06em;font-size:10.5px;white-space:nowrap}
@@ -887,7 +887,7 @@ br.mb{display:none}
 }
 @media (prefers-reduced-motion:reduce){.vg-line{stroke-dashoffset:0;animation:none}.vg-head{opacity:1;animation:none}.vg-arrow,.vplay span{animation:none}}
 @media (min-width:901px){.vg-arrow{width:56px;height:64px;stroke-width:2.6}.vguide .vg-a{font-size:20px}.vguide .vg-b{font-size:25px}}
-/* 가족 이용 방법 — '가족께서 하실 일 / 배웅이 하는 일' 제목 밑줄 */
+/* 가족 이용 방법 — '가족께서 하실 일 / 먼길에서 하는 일' 제목 밑줄 */
 .role-t{display:inline-block;padding-bottom:8px;margin-bottom:20px;border-bottom:3px solid var(--gold2)}
 .role-us .role-t{border-bottom-color:#b8924a}
 
@@ -1230,7 +1230,7 @@ br.mb{display:none}
 .hero-kinds{font-size:18px}
 @media (max-width:600px){.hero-kinds-m{font-size:16.5px;color:#cbbfa6}}
 
-/* 답례품 '배웅이 하는 일': 가족은 신경 쓰지 않으셔도 됩니다 — 핵심 연출 */
+/* 답례품 '먼길에서 하는 일': 가족은 신경 쓰지 않으셔도 됩니다 — 핵심 연출 */
 .glabel-us small.gcare{display:block;margin-top:12px;padding:0;background:none;font:700 clamp(21px,2.4vw,25px)/1.45 var(--serif);color:#fffaf0;word-break:keep-all}
 .gcare em{position:relative;font-style:normal;color:var(--gold3);white-space:nowrap}
 .gcare em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-.08em;height:.32em;border-radius:3px;z-index:-1;background:linear-gradient(90deg,rgba(212,176,106,.55),rgba(230,203,143,.3));transform-origin:left;transform:scaleX(1)}
@@ -1315,3 +1315,13 @@ br.mb{display:none}
 /* 가족 이용 방법 첫 화면은 더 빨리 보이게 */
 .fam-hero .hero-lead,.fam-hero .cta-row{animation-delay:.6s}
 .fam-hero .hero-phone{animation-delay:1s}
+
+/* ── 온라인조문관 먼길 로고 (첨부 로고 파일 그대로 사용) ── */
+.brand .brand-logo{height:58px;width:auto;display:block}
+.site-foot .brand-lg .brand-logo{height:76px}
+.demo-top img.mark{width:24px;height:26px;display:inline-block;vertical-align:-5px}
+.answer-brand .answer-logo{height:76px;width:auto;display:block;margin:0 auto}
+.answer-one .answer-brand .answer-logo,.answer-panel .answer-brand .answer-logo{margin:0}
+.hero-name{margin:22px 0 0;font:600 19px/1.6 var(--serif);color:#e6cb8f;letter-spacing:.01em;word-break:keep-all}
+@media (max-width:900px){.brand .brand-logo{height:46px}}
+@media (max-width:600px){.site-foot .brand-lg .brand-logo{height:64px}.hero-name{font-size:17px;margin-top:18px}}
