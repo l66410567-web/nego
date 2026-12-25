@@ -315,6 +315,11 @@ rep('.pay-demo{', '.pay-code{margin:4px 0 12px;padding:14px 16px;border-radius:1
     '#closing #again{margin-top:30px!important;min-height:44px;padding:0 18px;font-size:16px;opacity:.85;background:transparent;border:1px solid #5b564a}'
     '.pay-demo{')
 
+# ── 8-2) 로딩 그림: 체험관 그림(마음관·예시 고인)이 아니라, 실제 조문관용 그림(간판 '빈소', 안내판 흐림) ──
+import base64 as _b64
+_hp = 'data:image/jpeg;base64,' + _b64.b64encode((Path(__file__).resolve().parent / 'hall_poster.jpg').read_bytes()).decode()
+rep(r'(<img alt="온라인조문관 먼길 로비" fetchpriority="high" src=")data:image/[a-z]+;base64,[A-Za-z0-9+/=]+(")', lambda m: m.group(1) + _hp + m.group(2), regex=True)
+
 # ── 9) 3D 모델·영정 경로 ──
 s = re.sub(r'"models/(\w+\.glb)":"models/\1"', r'"models/\1":"../../joomun8/models/\1"', s)
 m = re.search(r'<script>window\.memorialAssets=\{.*?\}', s, re.S)
