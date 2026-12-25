@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-체험관(baeung/demo) 만들기 — 원본 joomun8/index.html 은 고치지 않습니다.
+체험관(meongil/demo) 만들기 — 원본 joomun8/index.html 은 고치지 않습니다.
 실제 조문관(build_hall.py)과 같은 화면 흐름을 '체험 모드'로 넣습니다.
 - 돈이 움직이지 않음: 토스·카카오페이 버튼은 안내만, 계좌는 모두 가짜
 - 시트로 아무것도 보내지 않음
@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'joomun8' / 'index.html'
-OUT_DIR = ROOT / 'baeung' / 'demo'
+OUT_DIR = ROOT / 'meongil' / 'demo'
 s = SRC.read_text(encoding='utf-8')
 
 
@@ -161,9 +161,9 @@ if n == 0:
     sys.exit('[중단] 모델 경로를 찾지 못함')
 s = re.sub(r'"models/(\w+\.glb)":"models/\1"', r'"models/\1":"../../joomun8/models/\1"', s)
 
-# 옛 주소(빛고을장례119.com/baeung/…) → meongil.kr 자동 이동  BAEUNG_MOVE
+# 옛 주소(빛고을장례119.com/baeung/…, /meongil/…) → meongil.kr 자동 이동  MEONGIL_MOVE
 _m = re.search(r'<head[^>]*>', s)
-s = s[:_m.end()] + '\n' + "<script>(function(){var h=location.hostname;if(h==='xn--119-hd8l686b5tiiiqgwa.com'||h==='www.xn--119-hd8l686b5tiiiqgwa.com'||h==='빛고을장례119.com'){location.replace('https://meongil.kr'+location.pathname.replace(/^\\/baeung/,'')+location.search+location.hash);}})();</script>" + s[_m.end():]
+s = s[:_m.end()] + '\n' + "<script>(function(){var h=location.hostname;if(h==='xn--119-hd8l686b5tiiiqgwa.com'||h==='www.xn--119-hd8l686b5tiiiqgwa.com'||h==='빛고을장례119.com'){location.replace('https://meongil.kr'+location.pathname.replace(/^\\/(meongil|baeung)/,'')+location.search+location.hash);}})();</script>" + s[_m.end():]
 
 # 조의금·화환 화면 2단계(보내기 → 확인)
 sys.path.insert(0, str(Path(__file__).resolve().parent))

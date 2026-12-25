@@ -2,7 +2,7 @@
 """옛 주소 baeung.net 저장소를 '이동 전용'으로 만들기.
 어떤 경로로 들어와도 같은 경로·?h=코드·#까지 그대로 https://meongil.kr 로 보냅니다.
 (이미 가족에게 보낸 조문관 링크 …/hall/?h=코드 가 끊기지 않게)
-사용: python3 tools/make_baeung_redirect.py /home/claude/baeung
+사용: python3 tools/make_old_domain_redirect.py /home/claude/baeung
 """
 import sys, shutil
 from pathlib import Path

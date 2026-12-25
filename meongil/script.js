@@ -12,7 +12,7 @@ const CONFIG = {
   openTime: '',         // 상 발생 후 조문관 개설 소요 시간 안내 문장
   shipTime: '',         // 답례품 배송 기간 안내 문장
   staff: '',            // 상담 인력 소개 문장 (사실만)
-  demoUrl: 'https://xn--119-hd8l686b5tiiiqgwa.com/baeung/demo/',   // 체험관 주소 (새 도메인으로 옮기면 여기만 바꾸면 됨)
+  demoUrl: 'https://meongil.kr/demo/',   // 체험관 주소 (새 도메인으로 옮기면 여기만 바꾸면 됨)
   videoUrl: '',         // 유가족 안내 영상: 유튜브 주소 또는 mp4 주소
   formEndpoint: 'https://script.google.com/macros/s/AKfycbyvV6yUy_zbrwQvhwNqurj1AqfKIxAG8-93uQzBBxGrHnyUmxqt75sXo5zGODemhN16sg/exec',     // 사전신청·상담 신청을 받는 구글 시트 주소 (조의금 시트와 같은 주소)
   ga4: '',              // GA4 측정 ID 예: 'G-XXXXXXX'

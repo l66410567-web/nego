@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""체험관(joomun8/index.html) → 실제 조문관 틀(baeung/hall/index.html) 만들기.
+"""체험관(joomun8/index.html) → 실제 조문관 틀(meongil/hall/index.html) 만들기.
 
 실제 조문관은 링크의 ?h=코드 로 구글 시트 '조문관목록'에서 고인·상주·일정·계좌를 읽어 와 표시합니다.
 체험용 가짜 내용(예시 화환 보낸 분, 휴게실 예시 인물, 대기 체험, 가짜 결제)은 모두 끕니다.
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'joomun8' / 'index.html'
-OUT_DIR = ROOT / 'baeung' / 'hall'
+OUT_DIR = ROOT / 'meongil' / 'hall'
 ENDPOINT = 'https://script.google.com/macros/s/AKfycbyvV6yUy_zbrwQvhwNqurj1AqfKIxAG8-93uQzBBxGrHnyUmxqt75sXo5zGODemhN16sg/exec'
 SECRET = 'baeung-2026-condolence'
 
@@ -334,9 +334,9 @@ s = s.replace('<meta property="og:title" content="온라인조문관 먼길 · �
 s = s.replace('온라인조문관 먼길 체험 (예시)', '온라인조문관 먼길')
 s = s.replace('장례식장에 오지 못하신 분들을 위한 3D 온라인 조문 체험입니다. (예시)', '장례식장에 오지 못하신 분들을 위한 온라인 조문관입니다.')
 
-# 옛 주소(빛고을장례119.com/baeung/…) → meongil.kr 자동 이동  BAEUNG_MOVE
+# 옛 주소(빛고을장례119.com/baeung/…, /meongil/…) → meongil.kr 자동 이동  MEONGIL_MOVE
 _m = re.search(r'<head[^>]*>', s)
-_R = "<script>(function(){var h=location.hostname;if(h==='xn--119-hd8l686b5tiiiqgwa.com'||h==='www.xn--119-hd8l686b5tiiiqgwa.com'||h==='빛고을장례119.com'){location.replace('https://meongil.kr'+location.pathname.replace(/^\\/baeung/,'')+location.search+location.hash);}})();</script>"
+_R = "<script>(function(){var h=location.hostname;if(h==='xn--119-hd8l686b5tiiiqgwa.com'||h==='www.xn--119-hd8l686b5tiiiqgwa.com'||h==='빛고을장례119.com'){location.replace('https://meongil.kr'+location.pathname.replace(/^\\/(meongil|baeung)/,'')+location.search+location.hash);}})();</script>"
 s = s[:_m.end()] + '\n' + _R + s[_m.end():]
 
 # 조의금·화환 화면 2단계(보내기 → 확인)
@@ -401,7 +401,7 @@ p{font-size:19px;line-height:1.75;color:#d9cfba;margin:0 0 10px}.sm{font-size:17
 print('완성:', OUT_DIR / 'index.html', len(s), '자')
 
 
-# 옛 주소 → meongil.kr 자동 이동 (load.html · bye.html)  BAEUNG_MOVE2
+# 옛 주소 → meongil.kr 자동 이동 (load.html · bye.html)  MEONGIL_MOVE2
 for _f in ('load.html', 'bye.html'):
     _p = OUT_DIR / _f
     if _p.exists():
