@@ -4,17 +4,16 @@
 if(window.__mgPop) return;
 window.__mgPop = true;
 
-var HIDE = 'mg_hide_until', SEEN = 'mg_closed';
+var HIDE = 'mg_hide_until';
 var SITE = 'https://meongil.kr/';
 var Q = '?utm_source=bitgoeul&utm_medium=card&utm_content=main';
 
 function hidden(){
   try { if((+localStorage.getItem(HIDE) || 0) > Date.now()) return true; } catch(e) {}
-  try { if(sessionStorage.getItem(SEEN)) return true; } catch(e) {}
   return false;
 }
+/* '닫기'는 이번만 닫고, '오늘 하루 보지 않기'를 체크했을 때만 숨깁니다 */
 function remember(today){
-  try { sessionStorage.setItem(SEEN, '1'); } catch(e) {}
   if(!today) return;
   var end = new Date(); end.setHours(24, 0, 0, 0);
   try { localStorage.setItem(HIDE, String(end.getTime())); } catch(e) {}
@@ -22,7 +21,7 @@ function remember(today){
 
 var css = document.createElement('link');
 css.rel = 'stylesheet';
-css.href = 'mg-card.css?v=7';
+css.href = 'mg-card.css?v=8';
 document.head.appendChild(css);
 
 function icon(d){

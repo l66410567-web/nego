@@ -103,5 +103,45 @@
 @media(max-height:690px){.mg-hero{height:156px}.mg-copy{margin-top:-6px}.mg-pop .mg-over{display:none}.mg-pop .mg-h{margin:0}.mg-pop .mg-sl{margin-top:2px}.mg-body{padding:7px 16px 14px}.mg-pop .mg-lead{font-size:15px;line-height:1.8}.mg-ic{display:none}.mg-pop .mg-feat{margin-top:8px;padding:8px 0;border-radius:12px;background:#FAF5EA}.mg-pop .mg-main{min-height:50px;margin-top:11px;font-size:17.5px}.mg-main i{width:28px;height:28px}}
 @media(max-width:380px){.mg-body{padding-left:16px;padding-right:16px}.mg-feat li{font-size:12.5px;letter-spacing:-.05em;white-space:nowrap}}
 @media(max-height:700px){.mg-v2 .mg-body{padding-top:16px}.mg-pop .mg-v2 .mg-eyebrow{display:none}.mg-pop .mg-g-h{font-size:20px;margin:6px 48px 10px 0}.mg-box{margin-top:7px;padding:10px 11px}.mg-two{margin-top:7px;gap:6px}.mg-two>div{padding:9px}.mg-pop .mg-two p{margin-top:3px;font-size:13px;line-height:1.45}.mg-pop .mg-box>p{margin-top:3px;font-size:14px;line-height:1.5}.mg-pop .mg-fine{margin-top:7px;font-size:12.5px;line-height:1.55}.mg-pop .mg-v2 .mg-main{min-height:46px;margin-top:8px;font-size:16px}.mg-sub{margin-top:0}.mg-pop .mg-sub button,.mg-pop .mg-sub a{min-height:34px}}
+/* 휴대폰: 작게, 뒤 화면이 더 보이게 */
+@media(max-width:480px){
+.mg-wrap{padding:12px 24px}
+.mg-pop{width:308px;border-radius:22px}
+.mg-x{top:8px;right:8px;width:38px;height:38px;font-size:15px}
+.mg-hero{height:150px}
+.mg-logo{top:10px;left:14px;width:78px;height:36px}
+.mg-chrys{width:66px;right:-10px;bottom:6px}
+.mg-copy{margin-top:-14px;padding:0 10px}
+.mg-pop .mg-over{font-size:12px;padding:3px 11px 3px 4px}
+.mg-over i{padding:2px 7px;font-size:10px}
+.mg-pop .mg-h{margin-top:7px}
+.mg-h1{font-size:17px}
+.mg-h2{font-size:33px}
+.mg-pop .mg-sl{margin-top:3px;gap:7px;font-size:14px}
+.mg-sl::before,.mg-sl::after{width:11px}
+.mg-body{padding:8px 14px 13px}
+.mg-pop .mg-lead{font-size:14.5px;line-height:1.8}
+.mg-lead span{text-underline-offset:5px}
+.mg-pop .mg-feat{margin-top:9px}
+.mg-feat li{gap:4px;font-size:12px}
+.mg-ic{width:36px;height:36px}
+.mg-feat svg{width:20px;height:20px}
+.mg-pop .mg-main{min-height:46px;margin-top:11px;gap:9px;border-radius:14px;font-size:16.5px}
+.mg-main i{width:25px;height:25px;font-size:14px}
+.mg-bottom{padding:0 6px 0 16px}
+.mg-today{min-height:42px;font-size:13px}
+.mg-close{min-width:66px;min-height:40px;font-size:14px}
+.mg-v2 .mg-body{padding-top:18px}
+.mg-pop .mg-g-h{margin:4px 42px 8px 0;font-size:19px}
+.mg-box{margin-top:7px;padding:10px 11px}
+.mg-pop .mg-box h3{font-size:15px}
+.mg-pop .mg-box>p{margin-top:4px;font-size:13.5px;line-height:1.55}
+.mg-two{margin-top:7px;gap:6px}
+.mg-two>div{padding:9px}
+.mg-two b{font-size:13.5px}
+.mg-pop .mg-two p{margin-top:3px;font-size:12.5px;line-height:1.5}
+.mg-pop .mg-fine{margin-top:8px;font-size:12.5px;line-height:1.55}
+.mg-pop .mg-sub button,.mg-pop .mg-sub a{min-height:36px;font-size:13.5px}
+}
 @media(prefers-reduced-motion:reduce){.mg-wrap,.mg-pop{transition:none;transform:none}.mg-in .mg-r,.mg-h2 em,.mg-main::after,.mg-main i{animation:none}.mg-main::after{display:none}.mg-h2 em{background:none;color:#C4232B}}
 @media print{.mg-wrap{display:none}}
