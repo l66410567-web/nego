@@ -22,29 +22,46 @@ function remember(today){
 
 var css = document.createElement('link');
 css.rel = 'stylesheet';
-css.href = 'mg-card.css?v=2';
+css.href = 'mg-card.css?v=3';
 document.head.appendChild(css);
+
+function icon(d){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+}
+var I_BOW = icon('<path d="M12 11c-2-2.500-2-5 0-8 2 3 2 5.500 0 8z"/><path d="M12 11c-3 0-5.500-1-7-3.500 3-.500 5.500.500 7 3.500zM12 11c3 0 5.500-1 7-3.500-3-.500-5.500.500-7 3.500z"/><path d="M12 11v10"/>');
+var I_PEN = icon('<path d="M4 20l4-1L19 8a2.100 2.100 0 0 0-3-3L5 16l-1 4z"/><path d="M14 7l3 3M13 20h7"/>');
+var I_GIFT = icon('<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/><path d="M12 7c-1.500-4-6-4-5-1 .500 1 2.500 1 5 1zm0 0c1.500-4 6-4 5-1-.500 1-2.500 1-5 1z"/>');
 
 var HTML =
 '<div class="mg-pop" role="dialog" aria-modal="true" aria-label="온라인조문관 안내" tabindex="-1">' +
   '<button type="button" class="mg-x" aria-label="닫기" data-track="mg_card_close">&#10005;</button>' +
   '<div class="mg-scroll">' +
     '<section class="mg-v mg-v1">' +
-      '<div class="mg-top">' +
-        '<img class="mg-logo" src="' + SITE + 'img/logo/meongil-horizontal-light.svg" alt="온라인조문관 먼길" width="112" height="52">' +
-        '<h2 class="mg-h">온라인조문관 <b>먼길</b> <em>론칭!</em></h2>' +
-        '<img class="mg-photo" src="mg-popup-hall.webp" alt="온라인 조문관 화면. 나를 대신한 모습이 빈소로 들어갑니다." width="640" height="442">' +
+      '<div class="mg-hero">' +
+        '<img class="mg-bg" src="mg-popup-bg.webp" alt="" width="880" height="714">' +
+        '<img class="mg-logo" src="' + SITE + 'img/logo/meongil-horizontal-dark.svg" alt="온라인조문관 먼길" width="108" height="50">' +
+        '<img class="mg-chrys" src="mg-chrys.webp" alt="" width="620" height="620">' +
+        '<div class="mg-copy">' +
+          '<p class="mg-eyebrow">빛고을장례119 새 서비스</p>' +
+          '<h2 class="mg-h">멀리 계신 분의<br>마음까지 모십니다</h2>' +
+          '<p class="mg-launch"><i class="mg-new">NEW</i><span class="mg-shine">온라인조문관 먼길 <b>론칭!</b></span></p>' +
+        '</div>' +
       '</div>' +
       '<div class="mg-body">' +
-        '<div class="mg-lead"><h3>직접 찾아뵙기 어려운 분도</h3>' +
-          '<p>휴대전화로 분향·헌화·재배를 하고<br>유가족에게 위로의 마음을 전할 수 있습니다.</p></div>' +
-        '<div class="mg-promise"><p><b>빛고을장례119</b>는 먼 곳에 계신 분들도<br>고인의 마지막 길에 함께하실 수 있도록<br><strong>정성을 다하겠습니다.</strong></p></div>' +
-        '<button type="button" class="mg-main mg-to-guide">온라인조문 이용 안내 <i aria-hidden="true">&#8250;</i></button>' +
+        '<p class="mg-lead">직접 찾아뵙기 어려운 분도 휴대전화로<br>유가족에게 위로의 마음을 전합니다.</p>' +
+        '<ul class="mg-feat">' +
+          '<li>' + I_BOW + '<span>분향·헌화·재배</span></li>' +
+          '<li>' + I_PEN + '<span>위로의 글</span></li>' +
+          '<li>' + I_GIFT + '<span>식사 대신 답례품</span></li>' +
+        '</ul>' +
+        '<button type="button" class="mg-main mg-to-guide">온라인조문 이용 안내 <i aria-hidden="true">&#8594;</i></button>' +
+        '<p class="mg-promise"><b>빛고을장례119</b>는 먼 곳에 계신 분들도 고인의 마지막 길에 함께하실 수 있도록 정성을 다하겠습니다.</p>' +
         '<p class="mg-by">온라인조문관 운영: 주식회사 푸르미르</p>' +
       '</div>' +
     '</section>' +
     '<section class="mg-v mg-v2" hidden>' +
       '<div class="mg-body">' +
+        '<p class="mg-eyebrow">빛고을장례119</p>' +
         '<h2 class="mg-g-h">온라인조문 이용 안내</h2>' +
         '<div class="mg-box"><h3>무빈소250 <span>둘 중 하나를 고르세요</span></h3>' +
           '<div class="mg-two">' +
@@ -55,7 +72,7 @@ var HTML =
         '<div class="mg-box"><h3>가족장 · 제휴 장례식장</h3>' +
           '<p><b>부고 문자 대신</b> 온라인조문관 먼길을 선택하실 수 있습니다.</p></div>' +
         '<p class="mg-fine">먼길 개설·이용 무료 · 조의금은 상주 계좌로 바로<br>답례품 값은 가족 부담입니다.</p>' +
-        '<a class="mg-main" target="_blank" rel="noopener" data-track="mg_card_experience" href="' + SITE + 'experience.html' + Q + '">먼길 체험해 보기 <i aria-hidden="true">&#8250;</i></a>' +
+        '<a class="mg-main" target="_blank" rel="noopener" data-track="mg_card_experience" href="' + SITE + 'experience.html' + Q + '">먼길 체험해 보기 <i aria-hidden="true">&#8594;</i></a>' +
         '<div class="mg-sub">' +
           '<button type="button" class="mg-back">&#8249; 처음으로</button>' +
           '<a target="_blank" rel="noopener" data-track="mg_card_family" href="' + SITE + 'family.html' + Q + '">가족 이용 방법</a>' +
