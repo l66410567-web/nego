@@ -22,7 +22,7 @@ function remember(today){
 
 var css = document.createElement('link');
 css.rel = 'stylesheet';
-css.href = 'mg-card.css?v=5';
+css.href = 'mg-card.css?v=7';
 document.head.appendChild(css);
 
 function icon(d){
@@ -43,18 +43,18 @@ var HTML =
         '<img class="mg-chrys" src="mg-chrys.webp" alt="" width="620" height="620">' +
       '</div>' +
       '<div class="mg-copy">' +
-        '<p class="mg-eyebrow">빛고을장례119 새 서비스</p>' +
-        '<h2 class="mg-h">멀리 계신 분의<br>마음까지 모십니다</h2>' +
-        '<p class="mg-launch"><i class="mg-new">NEW</i><span class="mg-shine">온라인조문관 먼길 <b>론칭!</b></span></p>' +
+        '<p class="mg-over mg-r"><i>NEW</i>빛고을장례119 새 서비스</p>' +
+        '<h2 class="mg-h mg-r"><span class="mg-h1">온라인조문관</span> <span class="mg-h2"><span class="mg-q">&ldquo;</span>먼길<span class="mg-q">&rdquo;</span> <em>론칭</em></span></h2>' +
+        '<p class="mg-sl mg-r">멀리 계신 분의 마음까지 모십니다</p>' +
       '</div>' +
       '<div class="mg-body">' +
-        '<p class="mg-lead"><span>직접 찾아뵙기 어려운 분도 휴대전화로</span><br><span>유가족에게 위로의 마음을 전합니다.</span></p>' +
-        '<ul class="mg-feat">' +
-          '<li>' + I_BOW + '<span>분향·헌화·재배</span></li>' +
-          '<li>' + I_PEN + '<span>위로의 글</span></li>' +
-          '<li>' + I_GIFT + '<span>식사 대신 답례품</span></li>' +
+        '<p class="mg-lead mg-r"><span>직접 찾아뵙기 어려운 분도 휴대전화로</span><br><span>유가족에게 위로의 마음을 전합니다.</span></p>' +
+        '<ul class="mg-feat mg-r">' +
+          '<li><i class="mg-ic">' + I_BOW + '</i><span>분향·헌화·재배</span></li>' +
+          '<li><i class="mg-ic">' + I_PEN + '</i><span>위로의 글</span></li>' +
+          '<li><i class="mg-ic">' + I_GIFT + '</i><span>식사 대신 답례품</span></li>' +
         '</ul>' +
-        '<button type="button" class="mg-main mg-to-guide"><span>온라인조문 이용 안내</span><i aria-hidden="true">&#8594;</i></button>' +
+        '<button type="button" class="mg-main mg-to-guide mg-r"><span>온라인조문 이용 안내</span><i aria-hidden="true">&#8594;</i></button>' +
       '</div>' +
     '</section>' +
     '<section class="mg-v mg-v2" hidden>' +
