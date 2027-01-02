@@ -67,7 +67,7 @@ var HTML =
             '<div class="mg-b"><b>온라인조문관 먼길</b><p>나를 대신한 아바타가 분향·헌화·절을 올리고,<br>못 오신 분께는 식사 대신 답례품</p></div>' +
           '</div>' +
         '</div>' +
-        '<div class="mg-box"><h3>가족장 · 제휴 장례식장</h3>' +
+        '<div class="mg-box"><h3>가족장320 · 제휴 장례식장</h3>' +
           '<p><b>부고 문자 대신</b> 온라인조문관 먼길을 선택하실 수 있습니다.</p></div>' +
         '<p class="mg-fine">먼길 개설·이용 무료 · 조의금은 상주 계좌로 바로<br>답례품 값은 가족 부담입니다.</p>' +
         '<a class="mg-main" target="_blank" rel="noopener" data-track="mg_card_experience" href="' + SITE + 'experience.html' + Q + '"><span>먼길 체험해 보기</span><i aria-hidden="true">&#8594;</i></a>' +

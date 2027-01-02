@@ -5567,3 +5567,13 @@ body.fam .phead .phead-in.pa-cols .ph-right .hp .hp-post,body.hall-dist .phead .
 @media(min-width:1000px){.phead .phead-in.pa-cols .ph-right .hp .hp-pre:has(.pc-only){font-size:clamp(15.5px,1.55vw,20px)}}
 @media(max-width:374px){.phead .phead-in.pa-cols .ph-right .hp .hp-pre:has(.pc-only){font-size:13px}}
 @media(max-width:640px){body.fam .phead .hp-post .br-m{display:inline}body.fam .phead .hp-post{text-align:center;gap:10px}}
+
+/* 중간 폭 PC: 상단 전화번호가 잘리지 않게 메뉴 간격 줄임 */
+@media(min-width:1081px) and (max-width:1239px){
+.nav-in{gap:10px!important;padding-left:12px!important;padding-right:12px!important}
+.gnb{gap:9px!important}
+.gnb>a,.gnb-more-btn{font-size:14.5px!important;letter-spacing:-.03em!important}
+.gnb .gnb-emergency{padding-left:10px!important;padding-right:10px!important}
+.nav .logo-img{height:38px!important;width:auto!important}
+.nav .tel-lab{display:none!important}
+}
