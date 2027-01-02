@@ -22,7 +22,7 @@ function remember(today){
 
 var css = document.createElement('link');
 css.rel = 'stylesheet';
-css.href = 'mg-card.css?v=4';
+css.href = 'mg-card.css?v=5';
 document.head.appendChild(css);
 
 function icon(d){
@@ -41,22 +41,20 @@ var HTML =
         '<img class="mg-bg" src="mg-popup-hall.webp" alt="" width="640" height="442">' +
         '<img class="mg-logo" src="' + SITE + 'img/logo/meongil-horizontal-light.svg" alt="온라인조문관 먼길" width="108" height="50">' +
         '<img class="mg-chrys" src="mg-chrys.webp" alt="" width="620" height="620">' +
-        '<div class="mg-copy">' +
-          '<p class="mg-eyebrow">빛고을장례119 새 서비스</p>' +
-          '<h2 class="mg-h">멀리 계신 분의<br>마음까지 모십니다</h2>' +
-          '<p class="mg-launch"><i class="mg-new">NEW</i><span class="mg-shine">온라인조문관 먼길 <b>론칭!</b></span></p>' +
-        '</div>' +
+      '</div>' +
+      '<div class="mg-copy">' +
+        '<p class="mg-eyebrow">빛고을장례119 새 서비스</p>' +
+        '<h2 class="mg-h">멀리 계신 분의<br>마음까지 모십니다</h2>' +
+        '<p class="mg-launch"><i class="mg-new">NEW</i><span class="mg-shine">온라인조문관 먼길 <b>론칭!</b></span></p>' +
       '</div>' +
       '<div class="mg-body">' +
-        '<p class="mg-lead">직접 찾아뵙기 어려운 분도 휴대전화로<br>유가족에게 위로의 마음을 전합니다.</p>' +
+        '<p class="mg-lead"><span>직접 찾아뵙기 어려운 분도 휴대전화로</span><br><span>유가족에게 위로의 마음을 전합니다.</span></p>' +
         '<ul class="mg-feat">' +
           '<li>' + I_BOW + '<span>분향·헌화·재배</span></li>' +
           '<li>' + I_PEN + '<span>위로의 글</span></li>' +
           '<li>' + I_GIFT + '<span>식사 대신 답례품</span></li>' +
         '</ul>' +
-        '<button type="button" class="mg-main mg-to-guide">온라인조문 이용 안내 <i aria-hidden="true">&#8594;</i></button>' +
-        '<p class="mg-promise"><b>빛고을장례119</b>는 먼 곳에 계신 분들도 고인의 마지막 길에 함께하실 수 있도록 정성을 다하겠습니다.</p>' +
-        '<p class="mg-by">온라인조문관 운영: 주식회사 푸르미르</p>' +
+        '<button type="button" class="mg-main mg-to-guide"><span>온라인조문 이용 안내</span><i aria-hidden="true">&#8594;</i></button>' +
       '</div>' +
     '</section>' +
     '<section class="mg-v mg-v2" hidden>' +
@@ -72,7 +70,7 @@ var HTML =
         '<div class="mg-box"><h3>가족장 · 제휴 장례식장</h3>' +
           '<p><b>부고 문자 대신</b> 온라인조문관 먼길을 선택하실 수 있습니다.</p></div>' +
         '<p class="mg-fine">먼길 개설·이용 무료 · 조의금은 상주 계좌로 바로<br>답례품 값은 가족 부담입니다.</p>' +
-        '<a class="mg-main" target="_blank" rel="noopener" data-track="mg_card_experience" href="' + SITE + 'experience.html' + Q + '">먼길 체험해 보기 <i aria-hidden="true">&#8594;</i></a>' +
+        '<a class="mg-main" target="_blank" rel="noopener" data-track="mg_card_experience" href="' + SITE + 'experience.html' + Q + '"><span>먼길 체험해 보기</span><i aria-hidden="true">&#8594;</i></a>' +
         '<div class="mg-sub">' +
           '<button type="button" class="mg-back">&#8249; 처음으로</button>' +
           '<a target="_blank" rel="noopener" data-track="mg_card_family" href="' + SITE + 'family.html' + Q + '">가족 이용 방법</a>' +
