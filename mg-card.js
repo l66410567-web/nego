@@ -22,7 +22,7 @@ function remember(today){
 
 var css = document.createElement('link');
 css.rel = 'stylesheet';
-css.href = 'mg-card.css?v=3';
+css.href = 'mg-card.css?v=4';
 document.head.appendChild(css);
 
 function icon(d){
@@ -38,8 +38,8 @@ var HTML =
   '<div class="mg-scroll">' +
     '<section class="mg-v mg-v1">' +
       '<div class="mg-hero">' +
-        '<img class="mg-bg" src="mg-popup-bg.webp" alt="" width="880" height="714">' +
-        '<img class="mg-logo" src="' + SITE + 'img/logo/meongil-horizontal-dark.svg" alt="온라인조문관 먼길" width="108" height="50">' +
+        '<img class="mg-bg" src="mg-popup-hall.webp" alt="" width="640" height="442">' +
+        '<img class="mg-logo" src="' + SITE + 'img/logo/meongil-horizontal-light.svg" alt="온라인조문관 먼길" width="108" height="50">' +
         '<img class="mg-chrys" src="mg-chrys.webp" alt="" width="620" height="620">' +
         '<div class="mg-copy">' +
           '<p class="mg-eyebrow">빛고을장례119 새 서비스</p>' +
